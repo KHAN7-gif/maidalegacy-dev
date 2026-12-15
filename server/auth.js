@@ -5,10 +5,10 @@
 const rateLimit = require('express-rate-limit');
 
 function apiKeyAuth(req, res, next) {
-  if (!process.env.API_SHARED_KEY) {
-    return res.status(500).json({ error: 'server misconfigured: API_SHARED_KEY not set' });
+  if (!process.env.DEV_API_SHARED_KEY) {
+    return res.status(500).json({ error: 'server misconfigured: DEV_API_SHARED_KEY not set' });
   }
-  if (req.header('X-API-Key') !== process.env.API_SHARED_KEY) {
+  if (req.header('X-API-Key') !== process.env.DEV_API_SHARED_KEY) {
     return res.status(401).json({ error: 'unauthorized' });
   }
   next();
