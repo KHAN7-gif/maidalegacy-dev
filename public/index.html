@@ -3398,6 +3398,11 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 
 @media screen and (min-width:1024px){
 }
+
+@media screen and (min-width:1024px){
+ .mde-fin-scope .mde-overview-right{display:grid;gap:16px;align-self:start;min-width:0}
+ .mde-fin-scope .mde-overview-right .mde-performance-insights{margin:0;padding:18px 22px;background:#e9eaec;border:0;border-radius:22px}
+}
 </style>
 <script>
 // ================================================================
@@ -12743,7 +12748,7 @@ function buildDesktopCashFlow(){
     }).join('');
     return '<div class="mde-cf-view mde-cf-'+key+'"><p class="mde-cf-sub">'+(incoming?'Total inflow':'Total outflow')+' · '+({hariini:'Today','7hari':'Last 7 days',bulanini:'This month','30hari':'Last 30 days','3bulan':'Last 3 months','6bulan':'Last 6 months','12bulan':'Last 12 months',semua:'All time'}[homePeriod]||'Selected period')+'</p><div class="mde-cf-amount">'+_rmFmt(incoming?totals.inc:totals.exp)+'</div><div class="mde-cf-meta"><span>'+ ('Monthly Trend · Jan–Dec')+'</span><strong>'+ (high>0?_rmFmt(high):'No records')+'</strong></div><div class="mde-cf-plot" style="--mde-cf-count:'+monthCount+'">'+columns+'</div>'+(incoming?buildDesktopCashBreakdown(totals,true):'')+'</div>';
   }).join('');
-  return '<section class="fin-card mde-desktop-cash" aria-label="Cash Flow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-inc" type="radio" value="inc" checked aria-label="Inflow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-exp" type="radio" value="exp" aria-label="Outflow"><div class="mde-cf-head"><strong>Cash Flow</strong><div class="mde-cf-pills"><label data-cf="inc" for="mde-cf-inc">Inflow</label><label data-cf="exp" for="mde-cf-exp">Outflow</label></div></div>'+views+buildMdePerformanceInsights(totals)+'</section>';
+  return '<section class="fin-card mde-desktop-cash" aria-label="Cash Flow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-inc" type="radio" value="inc" checked aria-label="Inflow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-exp" type="radio" value="exp" aria-label="Outflow"><div class="mde-cf-head"><strong>Cash Flow</strong><div class="mde-cf-pills"><label data-cf="inc" for="mde-cf-inc">Inflow</label><label data-cf="exp" for="mde-cf-exp">Outflow</label></div></div>'+views+'</section>';
 }
 // Blok penuh Analitik Kewangan
 function buildDesktopMetricBar(s=periodStats()){
@@ -12770,7 +12775,7 @@ function buildDesktopOverview(s=periodStats()){
     '<div class="mde-overview-kpis">'+
     '<section class="mde-overview-kpi in"><header>Total Inflow <i aria-hidden="true">↙</i></header><strong>'+_rmFmt(s.inc)+'</strong><span class="mde-kpi-months">'+monthName+' · month '+month+'/12<span class="mde-kpi-month-marks" aria-hidden="true">'+marks+'</span></span></section>'+
     '<section class="mde-overview-kpi out"><header>Total Outflow <i aria-hidden="true">↗</i></header><strong>'+_rmFmt(s.exp)+'</strong><span class="mde-kpi-months">Spending in selected period<i class="mde-out-line" aria-hidden="true"></i></span></section></div>'+
-    '<div class="mde-featured-trend">'+(buildTrendChart(true)||'<div class="fin-card">'+(mdeFinanceLang==='en'?'No income records for this period.':'Tiada rekod pendapatan untuk tempoh ini.')+'</div>')+'</div></div>'+buildDesktopCashFlow()+'</div>';
+    '<div class="mde-featured-trend">'+(buildTrendChart(true)||'<div class="fin-card">'+(mdeFinanceLang==='en'?'No income records for this period.':'Tiada rekod pendapatan untuk tempoh ini.')+'</div>')+'</div></div><div class="mde-overview-right">'+buildDesktopCashFlow()+buildMdePerformanceInsights(s)+'</div></div>';
 }
 
 let mdeFinanceLang='en';
