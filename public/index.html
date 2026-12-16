@@ -3398,17 +3398,6 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 
 @media screen and (min-width:1024px){
 }
-
-.mde-fin-views,.mde-fin-panel{display:none}
-@media screen and (min-width:1024px){
- .mde-fin-scope .mde-fin-views{display:inline-flex;gap:3px;padding:3px;margin:2px 0 0;background:#e6e7ea;border-radius:999px}
- .mde-fin-views button{border:0;padding:8px 13px;border-radius:999px;background:transparent;color:#35363b;font-size:12px;font-weight:750;cursor:pointer}
- .mde-fin-views button[aria-pressed=true]{color:#fff;background:#242428}
- .mde-fin-views button:focus-visible{outline:2px solid #a14325;outline-offset:2px}
- .mde-fin-scope .mde-fin-panel:not([hidden]){display:block}
- .mde-fin-insights-tab .mde-performance-insights{margin:14px 0 0;border:0;background:#e9eaec;border-radius:22px;padding:20px 22px}
- .mde-fin-insights-tab .mde-performance-insights ul{gap:9px;font-size:14px}
-}
 </style>
 <script>
 // ================================================================
@@ -12754,7 +12743,7 @@ function buildDesktopCashFlow(){
     }).join('');
     return '<div class="mde-cf-view mde-cf-'+key+'"><p class="mde-cf-sub">'+(incoming?'Total inflow':'Total outflow')+' · '+({hariini:'Today','7hari':'Last 7 days',bulanini:'This month','30hari':'Last 30 days','3bulan':'Last 3 months','6bulan':'Last 6 months','12bulan':'Last 12 months',semua:'All time'}[homePeriod]||'Selected period')+'</p><div class="mde-cf-amount">'+_rmFmt(incoming?totals.inc:totals.exp)+'</div><div class="mde-cf-meta"><span>'+ ('Monthly Trend · Jan–Dec')+'</span><strong>'+ (high>0?_rmFmt(high):'No records')+'</strong></div><div class="mde-cf-plot" style="--mde-cf-count:'+monthCount+'">'+columns+'</div>'+(incoming?buildDesktopCashBreakdown(totals,true):'')+'</div>';
   }).join('');
-  return '<section class="fin-card mde-desktop-cash" aria-label="Cash Flow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-inc" type="radio" value="inc" checked aria-label="Inflow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-exp" type="radio" value="exp" aria-label="Outflow"><div class="mde-cf-head"><strong>Cash Flow</strong><div class="mde-cf-pills"><label data-cf="inc" for="mde-cf-inc">Inflow</label><label data-cf="exp" for="mde-cf-exp">Outflow</label></div></div>'+views+'</section>';
+  return '<section class="fin-card mde-desktop-cash" aria-label="Cash Flow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-inc" type="radio" value="inc" checked aria-label="Inflow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-exp" type="radio" value="exp" aria-label="Outflow"><div class="mde-cf-head"><strong>Cash Flow</strong><div class="mde-cf-pills"><label data-cf="inc" for="mde-cf-inc">Inflow</label><label data-cf="exp" for="mde-cf-exp">Outflow</label></div></div>'+views+buildMdePerformanceInsights(totals)+'</section>';
 }
 // Blok penuh Analitik Kewangan
 function buildDesktopMetricBar(s=periodStats()){
@@ -12831,25 +12820,6 @@ function buildMdeLangControl(){
  return '<div class="mde-fin-lang" role="group" aria-label="'+(mdeFinanceLang==='ms'?'Bahasa':'Language')+'">'+
  [['ms','BM','Bahasa Melayu'],['en','EN','English']].map(([k,l,name])=>'<button type="button" aria-label="'+name+'" aria-pressed="'+(k===mdeFinanceLang)+'" onclick="setMdeFinanceLang(\''+k+'\')">'+l+'</button>').join('')+'</div>';
 }
-
-let mdeFinanceView='overview';
-function setMdeFinanceView(view){
-  if(view!=='overview'&&view!=='insights')return;
-  const dashboard=document.querySelector('.mde-fin-scope');
-  if(!dashboard)return;
-  mdeFinanceView=view;
-  dashboard.querySelectorAll('[data-mde-fin-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mdeFinView===view)));
-  dashboard.querySelectorAll('[data-mde-fin-panel]').forEach(p=>p.hidden=p.dataset.mdeFinPanel!==view);
-}
-function buildMdeFinanceViews(){
-  const bm=mdeFinanceLang==='ms', views=[
-    ['overview',bm?'Ringkasan':'Overview'],
-    ['insights',bm?'Insight Prestasi':'Performance Insights']
-  ];
-  return '<div class="mde-fin-views" role="group" aria-label="'+(bm?'Bahagian kewangan':'Financial sections')+'">'+views.map(([k,l])=>'<button type="button" data-mde-fin-view="'+k+'" aria-controls="mde-fin-panel-'+k+'" aria-pressed="'+(mdeFinanceView===k)+'" onclick="setMdeFinanceView(\''+k+'\')">'+l+'</button>').join('')+'</div>'+
-    '<div class="mde-fin-panel" id="mde-fin-panel-overview" data-mde-fin-panel="overview"'+(mdeFinanceView==='overview'?'':' hidden')+'>'+buildDesktopOverview()+'</div>'+
-    '<div class="mde-fin-panel mde-fin-insights-tab" id="mde-fin-panel-insights" data-mde-fin-panel="insights"'+(mdeFinanceView==='insights'?'':' hidden')+'>'+buildMdePerformanceInsights()+'</div>';
-}
 function buildFinanceAnalytics(enhanced=false){
   return `<div class="fin-wrap${enhanced?' mde-fin-scope':''}">
     <div class="fin-head">
@@ -12861,7 +12831,7 @@ function buildFinanceAnalytics(enhanced=false){
       ${enhanced?buildMdeLangControl():''}
     </div>
     ${enhanced?buildDesktopMetricBar():''}
-    ${enhanced?buildMdeFinanceViews():''}
+    ${enhanced?buildDesktopOverview():''}
     ${enhanced?`<button type="button" class="mde-show-legacy" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">Detailed Reports</button>`:''}
     <div class="mde-fin-previous">
     <div class="mde-legacy-kpis">${buildKpiCards()}</div>
