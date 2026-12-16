@@ -4180,7 +4180,6 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 @media (orientation:landscape) and (min-width:760px){
   #root:has(>.mde-ps-booking.mde-book-panel-active)>.mde-page-head,
   #root:has(>.mde-psov)>.mde-page-head{padding-block:0 5px}
-  #root:has(>.mde-psov) .mde-page-title{font-size:clamp(29px,4.1vw,52px)}
   #root .mde-book-panel-active .ps-body{padding-top:5px}
   #root .mde-book-panel>.mde-ps-section-head{min-height:34px;padding-block:5px;margin-bottom:6px}
   #root .mde-book-panel .mde-book-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
@@ -4273,6 +4272,23 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root:is([data-mde-route="dokumen"],[data-mde-route="gaji"],[data-mde-route="syer"],[data-mde-route="settings"],[data-mde-route="analytic"])>:is([style^="padding:0 12px "],[style^="padding:0 14px "],[style^="padding:0 16px "]){padding-inline:var(--mde-page-edge)!important}
 @media(orientation:landscape) and (min-width:760px){
  #root[data-mde-route="ps_booking"]:has(>.mde-book-panel-active),#root[data-mde-route="ps_overlay"]{--mde-page-title-gap:5px}
+}
+
+/* Financial Overview is the typography reference for every top-level tab. */
+#root[data-mde-route]{--mde-header-size:clamp(30px,7.1vw,44px);--mde-header-line:1.04}
+@media(min-width:1024px){#root[data-mde-route]{--mde-header-size:clamp(38px,4.8vw,72px);--mde-header-line:1.02}}
+#root[data-mde-route]>.mde-page-head>.mde-page-title,
+#root[data-mde-route]>.mde-fin-scope .fin-title :is(.mde-fin-title-mobile,.mde-fin-title-desktop){
+  font-family:Arial,sans-serif;font-size:var(--mde-header-size);line-height:var(--mde-header-line);
+  font-weight:500;letter-spacing:-.06em;color:#50535b;
+}
+#root[data-mde-route]>.mde-page-head>.mde-page-title strong,
+#root[data-mde-route]>.mde-fin-scope .fin-title :is(.mde-fin-title-mobile,.mde-fin-title-desktop) strong{
+  font-size:inherit;line-height:inherit;color:#151517;font-weight:650;
+}
+@media(prefers-contrast:more){
+ #root[data-mde-route]>.mde-page-head>.mde-page-title,
+ #root[data-mde-route]>.mde-fin-scope .fin-title :is(.mde-fin-title-mobile,.mde-fin-title-desktop){color:#34373d}
 }
 </style>
 <script>
