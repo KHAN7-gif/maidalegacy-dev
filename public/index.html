@@ -2967,72 +2967,60 @@ body.amenu-open .ps-mob-nav{ display:none !important }
         <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-linecap="round"/></svg></div>
         <span>Analitik</span>
       </div>
-<!-- ===== DESKTOP: Grouped nav ===== -->
-
-      <!-- 🏠 Utama -->
-      <div class="nav-group-hdr nav-grp-first">UTAMA</div>
-      <div class="tab desk-only" data-tab="home">
-        <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M3 9L12 3l9 6v11a1 1 0 01-1 1H5a1 1 0 01-1-1V9z" stroke="currentColor"/><path d="M9 22V12h6v10" stroke="currentColor"/></svg></div>
-        <span>Home</span>
+<!-- ===== DESKTOP: MDE+ grouped nav ===== -->
+<button id="mdeDesktopQuickTx" class="mde-nav-quick mde-desk-only" type="button" onclick="mdeQuickNewTransaction()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Transaksi baharu</span></button>
+<section class="mde-nav-section" data-mde-section="transaksi"><div class="nav-group-hdr nav-grp-first"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4"/></svg>Transaksi</div><div class="tab desk-only" data-tab="calendar" title="Kalendar">
+        <div class="tab-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="2" stroke="currentColor"/><path d="M8 3v3M16 3v3M3 10h18" stroke="currentColor"/></svg></div>
+        <span>Kalendar</span>
       </div>
-      <!-- 💰 Jualan & Operasi -->
-      <div class="nav-group-hdr">💰 Jualan &amp; Operasi</div>
-      <div class="tab desk-only" data-tab="ops">
+<div class="tab desk-only" data-tab="record" title="Senarai Rekod">
+        <div class="tab-ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor"/><path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-linecap="round"/></svg></div>
+        <span>Senarai Rekod</span>
+      </div></section>
+<section class="mde-nav-section" data-mde-section="operasi"><div class="nav-group-hdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10c2 0 3 1 4 4l1 4c0 2-2 3-3 2l-3-2H8l-3 2c-2 1-3 0-3-2l1-4c1-3 2-4 4-4ZM8 10v5m-2-2.5h4m5 0h1m2-2h1"/></svg>Operasi PS</div><div class="tab desk-only" data-tab="ops" title="Dashboard Operasi">
         <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M3 13h4l3 7 4-16 3 9h4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <span>Dashboard Operasi</span>
       </div>
-<div class="tab desk-only" data-tab="finance_analytics">
-        <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3" stroke="currentColor" stroke-linecap="round"/></svg></div>
-        <span>Analitik Kewangan</span>
-      </div>
-      <div class="tab desk-only" data-tab="calendar">
-        <div class="tab-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="2" stroke="currentColor"/><path d="M8 3v3M16 3v3M3 10h18" stroke="currentColor"/></svg></div>
-        <span>Transaksi</span>
-      </div>
-      <div class="tab desk-only" data-tab="ps_booking">
+<div class="tab desk-only" data-tab="ps_booking" title="PS Booking">
         <div class="tab-ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-linecap="round"/></svg></div>
         <span>PS Booking</span>
       </div>
-      <div class="tab desk-only" data-tab="ps_overlay">
+<div class="tab desk-only" data-tab="ps_overlay" title="PS Overlay">
         <div class="tab-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-linecap="round"/></svg></div>
         <span>PS Overlay</span>
+      </div></section>
+<section class="mde-nav-section" data-mde-section="kewangan"><div class="nav-group-hdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v14h17M8 15v-4m4 4V8m4 7v-5m4 5V5"/></svg>Kewangan</div><div class="tab desk-only" data-tab="finance_analytics" title="Ringkasan Kewangan">
+        <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3" stroke="currentColor" stroke-linecap="round"/></svg></div>
+        <span>Ringkasan Kewangan</span>
       </div>
-      <!-- 📁 Rekod -->
-      <div class="nav-group-hdr">📁 Rekod</div>
-      <div class="tab desk-only" data-tab="record">
-        <div class="tab-ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor"/><path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-linecap="round"/></svg></div>
-        <span>Senarai Rekod</span>
+<div class="tab desk-only" data-tab="analytic" title="Laporan &amp; Analitik">
+        <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-linecap="round"/></svg></div>
+        <span>Laporan &amp; Analitik</span>
       </div>
-      <div class="tab desk-only" data-tab="dokumen">
+<div class="tab desk-only" data-tab="sst_report" title="Laporan SST">
+        <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-linecap="round"/></svg></div>
+        <span>Laporan SST</span>
+      </div></section>
+<section class="mde-nav-section" data-mde-section="pentadbiran"><div class="nav-group-hdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l4 4v12H6ZM14 4v5h5M9 12h7m-7 4h7"/></svg>Pentadbiran</div><div class="tab desk-only" data-tab="dokumen" title="Dokumen">
         <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="currentColor"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="currentColor" stroke-linecap="round"/></svg></div>
         <span>Dokumen</span>
       </div>
-      <div class="tab desk-only" data-tab="gaji">
+<div class="tab desk-only" data-tab="gaji" title="Rekod Gaji">
         <div class="tab-ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" stroke="currentColor"/><circle cx="12" cy="14" r="2" stroke="currentColor"/></svg></div>
         <span>Rekod Gaji</span>
       </div>
-      <div class="tab desk-only" data-tab="syer">
+<div class="tab desk-only" data-tab="syer" title="Pembahagian Syer">
         <div class="tab-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-linecap="round"/></svg></div>
         <span>Pembahagian Syer</span>
-      </div>
-
-      <!-- 📊 Laporan -->
-      <div class="nav-group-hdr">📊 Laporan</div>
-      <div class="tab desk-only" data-tab="analytic">
-        <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke="currentColor" stroke-linecap="round"/></svg></div>
-        <span>Analitik &amp; Laporan</span>
-      </div>
-      <div class="tab desk-only" data-tab="sst_report">
-        <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-linecap="round"/></svg></div>
-        <span>Laporan SST</span>
-      </div>
-      <!-- ⚙️ Sistem -->
-      <div class="nav-group-hdr">⚙️ Sistem</div>
-      <div class="tab desk-only" data-tab="settings">
+      </div></section>
+<section class="mde-nav-section" data-mde-section="tetapan"><div class="nav-group-hdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2m0-12-2 2m-8 8-2 2M12 6a6 6 0 1 1 0 12 6 6 0 1 1 0-12Z"/></svg>Tetapan</div><div class="tab desk-only" data-tab="settings" title="Tetapan Sistem">
         <div class="tab-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor"/></svg></div>
-        <span>Tetapan</span>
+        <span>Tetapan Sistem</span>
       </div>
-
+<div class="tab desk-only" data-tab="home" title="Tentang Aplikasi">
+        <div class="tab-ic"><svg viewBox="0 0 24 24"><path d="M3 9L12 3l9 6v11a1 1 0 01-1 1H5a1 1 0 01-1-1V9z" stroke="currentColor"/><path d="M9 22V12h6v10" stroke="currentColor"/></svg></div>
+        <span>Tentang Aplikasi</span>
+      </div></section>
       <!-- Log Keluar -->
       <div class="nav-sep desk-only"></div>
       <button class="tab desk-only nav-logout-btn" onclick="lockApp()">
@@ -5467,6 +5455,47 @@ th{background:#f5f5f5;font-weight:700}
 </style>
 
 
+<style id="mde-nav-categories-v1">
+.mde-nav-section,.mde-desk-only{display:none}
+.amenu{background:#f4f6f7}
+#appMenu .amenu-body{padding-left:clamp(14px,5vw,23px)!important;padding-right:clamp(14px,5vw,23px)!important}
+.mde-mobile-intro h2{margin:0;color:#19262d;font-size:clamp(25px,7vw,33px);line-height:1.1;letter-spacing:-.04em}
+.mde-mobile-intro p{margin:5px 0 13px;color:#596a73;font-size:12.5px}
+.mde-mobile-quick,.mde-nav-quick{display:flex;align-items:center;gap:8px;border:0;color:white;background:linear-gradient(110deg,#962265,#73134d);font:inherit;font-weight:750;cursor:pointer}
+.mde-mobile-quick{width:100%;min-height:45px;margin:0 0 12px;padding:0 12px;border-radius:12px;text-align:left;font-size:13px}
+.mde-mobile-quick svg,.mde-nav-quick svg{width:18px;height:18px;flex:none}
+.mde-mobile-quick small{margin-left:auto;color:#f9d7eb;font-size:10px;font-weight:500}
+.mde-mobile-groups{border:1px solid #e0e7e9;border-radius:15px;background:white;overflow:hidden}
+.mde-mobile-group+.mde-mobile-group{border-top:1px solid #e6ecee}
+.mde-mobile-group summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:55px;padding:7px 11px;cursor:pointer;text-align:left}
+.mde-mobile-group summary::-webkit-details-marker{display:none}
+.mde-menu-cat-ico{width:33px;height:33px;display:grid;place-items:center;border-radius:10px;background:#edf1f3;color:#3e555e;flex:none}
+.mde-menu-cat-ico svg{width:18px;height:18px}
+.mde-mobile-group[open] .mde-menu-cat-ico{background:#d9efe9;color:#0f7467}
+.mde-menu-cat-text{flex:1;min-width:0}
+.mde-menu-cat-text strong,.mde-menu-cat-text small{display:block}
+.mde-menu-cat-text strong{font-size:14px;color:#182128;line-height:1.25}
+.mde-menu-cat-text small{font-size:10.5px;color:#586a74;margin-top:2px;line-height:1.22}
+.mde-menu-chevron{width:13px;height:13px;color:#6c7e87;flex:none;transition:transform .15s}
+.mde-mobile-group[open] .mde-menu-chevron{transform:rotate(90deg)}
+#appMenu .mde-menu-child{margin:0 9px 8px;padding:1px 6px;background:#f1f8f6;border-radius:9px}
+#appMenu .mde-menu-child .amenu-item{padding:4px 9px;min-height:40px;font-size:13px;font-weight:650;letter-spacing:0;color:#245a54;gap:9px}
+#appMenu .mde-menu-child .amenu-item+.amenu-item{border-top:1px solid #deebe7}
+#appMenu .mde-menu-child .amenu-item.on{color:#095c50;font-weight:800}
+#appMenu .mde-menu-child .mi,#appMenu .mde-menu-child .mi svg{width:17px;height:17px}
+@media(min-width:1024px){
+ .mde-nav-section:not([hidden]){display:block;width:100%;min-width:0;flex:none}
+ .mde-nav-section[hidden],.mde-nav-quick[hidden]{display:none!important}
+ .mde-nav-quick:not([hidden]){display:flex;justify-content:center;width:100%;min-height:38px;border-radius:11px;flex:none;margin:3px 0 5px;font-size:12px}
+ .mde-nav-section .nav-group-hdr{display:flex;align-items:center;gap:7px;padding:9px 9px 4px;opacity:.8}
+ .mde-nav-section .nav-group-hdr svg{width:13px;height:13px;flex:none}
+ #glassNav .mde-nav-section .tab{min-height:33px;margin:1px 0;border-radius:9px}
+ #glassNav .mde-nav-section .tab.on{box-shadow:inset 3px 0 #238a79!important}
+ body.sidebar-collapsed .mde-nav-quick:not([hidden]){width:44px;margin:auto}
+ body.sidebar-collapsed .mde-nav-quick span{display:none}
+ body.sidebar-collapsed .mde-nav-section .tab{margin:0 auto!important}
+}
+</style>
 </head>
 <body>
 <h2>Rekod Transaksi MDE Finance</h2>
@@ -10589,6 +10618,11 @@ function applyTabVisibility() {
   if (!currentUser) return;
   const perms = getUserPerms(currentUser);
   const isMobile = window.innerWidth < 1024;
+  const quick=document.getElementById('mdeDesktopQuickTx');
+  if(quick)quick.hidden=!canAccess('calendar');
+  document.querySelectorAll('.mde-nav-section').forEach(group=>{
+    group.hidden=!Array.from(group.querySelectorAll('.tab[data-tab]')).some(item=>canAccess(item.dataset.tab));
+  });
 
   document.querySelectorAll('.tab[data-tab]').forEach(t => {
     const tab = t.dataset.tab;
@@ -13141,55 +13175,30 @@ function renderOpsDashboard(){
 // ═══════════════════════════════════════════════════════════
 //  MENU SKRIN PENUH — gaya Apple
 // ═══════════════════════════════════════════════════════════
-const AMENU_GRP = [
-  {t:'UTAMA', items:[
-    {k:'home', l:'Home', ic:'<path d="M3 9L12 3l9 6v11a1 1 0 01-1 1H5a1 1 0 01-1-1V9z"/><path d="M9 22V12h6v10"/>'}
-  ]},
-  {t:'JUALAN & OPERASI', items:[
-    {k:'ops', l:'Dashboard Operasi', ic:'<path d="M3 13h4l3 7 4-16 3 9h4"/>'},
-    {k:'finance_analytics', l:'Analitik Kewangan', ic:'<path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/>'},
-    {k:'calendar', l:'Transaksi', ic:'<rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 3v3M16 3v3M3 10h18"/>'},
-    {k:'ps_booking', l:'PS Booking', ic:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 12h8M12 8v8"/>'},
-    {k:'ps_overlay', l:'PS Overlay', ic:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'}
-  ]},
-  {t:'REKOD', items:[
-    {k:'record', l:'Senarai Rekod', ic:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/>'},
-    {k:'dokumen', l:'Dokumen', ic:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>'},
-    {k:'gaji', l:'Rekod Gaji', ic:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><circle cx="12" cy="14" r="2"/>'},
-    {k:'syer', l:'Pembahagian Syer', ic:'<circle cx="12" cy="12" r="9"/><path d="M12 7v2m0 6v2M9.5 9.5A2.5 2.5 0 0112 8a2.5 2.5 0 010 5 2.5 2.5 0 000 5 2.5 2.5 0 002.5-1.5"/>'}
-  ]},
-  {t:'LAPORAN', items:[
-    {k:'analytic', l:'Analitik & Laporan', ic:'<path d="M18 20V10M12 20V4M6 20v-6"/>'},
-    {k:'sst_report', l:'Laporan SST', ic:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'}
-  ]},
-  {t:'SISTEM', items:[
-    {k:'settings', l:'Tetapan', ic:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06A1.65 1.65 0 0015 19.4a1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9A1.65 1.65 0 0021 10.5H21a2 2 0 010 4h-.09A1.65 1.65 0 0019.4 15z"/>'}
-  ]}
-];
-
+const AMENU_GRP = [{"k":"transaksi","t":"Transaksi","icon":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4\"/></svg>","items":[{"k":"calendar","l":"Kalendar","ic":"<rect x=\"3\" y=\"6\" width=\"18\" height=\"15\" rx=\"2\"/><path d=\"M8 3v3M16 3v3M3 10h18\"/>"},{"k":"record","l":"Senarai Rekod","ic":"<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M9 7h6M9 11h6M9 15h4\"/>"}]},{"k":"operasi","t":"Operasi PS","icon":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 8h10c2 0 3 1 4 4l1 4c0 2-2 3-3 2l-3-2H8l-3 2c-2 1-3 0-3-2l1-4c1-3 2-4 4-4ZM8 10v5m-2-2.5h4m5 0h1m2-2h1\"/></svg>","items":[{"k":"ops","l":"Dashboard Operasi","ic":"<path d=\"M3 13h4l3 7 4-16 3 9h4\"/>"},{"k":"ps_booking","l":"PS Booking","ic":"<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"M8 12h8M12 8v8\"/>"},{"k":"ps_overlay","l":"PS Overlay","ic":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/>"}]},{"k":"kewangan","t":"Kewangan","icon":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5v14h17M8 15v-4m4 4V8m4 7v-5m4 5V5\"/></svg>","items":[{"k":"finance_analytics","l":"Ringkasan Kewangan","ic":"<path d=\"M4 19V9M10 19V5M16 19v-7M22 19V3\"/>"},{"k":"analytic","l":"Laporan &amp; Analitik","ic":"<path d=\"M18 20V10M12 20V4M6 20v-6\"/>"},{"k":"sst_report","l":"Laporan SST","ic":"<path d=\"M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z\"/><path d=\"M14 2v6h6M8 13h8M8 17h5\"/>"}]},{"k":"pentadbiran","t":"Pentadbiran","icon":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 4h9l4 4v12H6ZM14 4v5h5M9 12h7m-7 4h7\"/></svg>","items":[{"k":"dokumen","l":"Dokumen","ic":"<path d=\"M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z\"/><path d=\"M14 2v6h6M16 13H8M16 17H8\"/>"},{"k":"gaji","l":"Rekod Gaji","ic":"<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2\"/><circle cx=\"12\" cy=\"14\" r=\"2\"/>"},{"k":"syer","l":"Pembahagian Syer","ic":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v2m0 6v2M9.5 9.5A2.5 2.5 0 0112 8a2.5 2.5 0 010 5 2.5 2.5 0 000 5 2.5 2.5 0 002.5-1.5\"/>"}]},{"k":"tetapan","t":"Tetapan","icon":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2m0-12-2 2m-8 8-2 2M12 6a6 6 0 1 1 0 12 6 6 0 1 1 0-12Z\"/></svg>","items":[{"k":"settings","l":"Tetapan Sistem","ic":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06A1.65 1.65 0 0015 19.4a1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9A1.65 1.65 0 0021 10.5H21a2 2 0 010 4h-.09A1.65 1.65 0 0019.4 15z\"/>"},{"k":"home","l":"Tentang Aplikasi","ic":"<path d=\"M3 9L12 3l9 6v11a1 1 0 01-1 1H5a1 1 0 01-1-1V9z\"/><path d=\"M9 22V12h6v10\"/>"}]}];
+function mdeQuickNewTransaction(){
+  if(!canAccess('calendar')) return;
+  const wasOpen=document.getElementById('appMenu')?.classList.contains('on');
+  if(wasOpen)closeAppMenu();
+  const open=()=>{
+    if(!canAccess('calendar'))return;
+    switchTab('calendar');
+    if(activeTab==='calendar')openModal(psMyToday());
+  };
+  if(wasOpen)setTimeout(open,220);else open();
+}
 function buildAppMenu(){
-  const body = document.getElementById('appMenuBody');
-  const foot = document.getElementById('appMenuFoot');
-  if(!body) return;
-
-  let n = 0, html = '';
-  AMENU_GRP.forEach(g => {
-    const boleh = g.items.filter(it =>
-      typeof canAccess !== 'function' || canAccess(it.k));
-    if(!boleh.length) return;
-    html += `<div class="amenu-grp">${g.t}</div>`;
-    boleh.forEach(it => {
-      n++;
-      const aktif = (typeof activeTab !== 'undefined' && activeTab === it.k);
-      html += `<button class="amenu-item${aktif?' on':''}" style="transition-delay:${(0.03+n*0.028).toFixed(3)}s"
-        onclick="appMenuGo('${it.k}')">
-        <span class="mi"><svg viewBox="0 0 24 24">${it.ic}</svg></span>
-        <span>${it.l}</span>
-      </button>`;
-    });
-  });
-  body.innerHTML = html;
-
+  const body=document.getElementById('appMenuBody');
+  const foot=document.getElementById('appMenuFoot');
+  if(!body)return;
+  const groups=AMENU_GRP.map(g=>({...g,items:g.items.filter(it=>canAccess(it.k))})).filter(g=>g.items.length);
+  const first=groups.find(g=>g.items.some(it=>it.k===activeTab))?.k ?? groups[0]?.k;
+  const quick=canAccess('calendar')?`<button class="mde-mobile-quick" type="button" onclick="mdeQuickNewTransaction()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><strong>Transaksi baharu</strong><small>Masuk atau belanja</small></button>`:'';
+  body.innerHTML=`<div class="mde-mobile-intro"><h2>Menu Utama</h2><p>Modul mengikut kategori</p></div>${quick}<div class="mde-mobile-groups">`+
+    groups.map(g=>`<details class="mde-mobile-group" name="mde-mobile-nav"${g.k===first?' open':''}>
+      <summary><span class="mde-menu-cat-ico">${g.icon}</span><span class="mde-menu-cat-text"><strong>${g.t}</strong><small>${g.items.map(it=>it.l).join(' · ')}</small></span><svg class="mde-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+      <div class="mde-menu-child">${g.items.map(it=>`<button type="button" class="amenu-item${activeTab===it.k?' on':''}"${activeTab===it.k?' aria-current="page"':''} onclick="appMenuGo('${it.k}')"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true">${it.ic}</svg></span><span>${it.l}</span></button>`).join('')}</div>
+    </details>`).join('')+'</div>';
   if(foot){
     const u = (typeof currentUser !== 'undefined' && currentUser) ? currentUser : null;
     foot.innerHTML = u ? `
@@ -13199,6 +13208,7 @@ function buildAppMenu(){
       </div>
       <button class="amenu-out" onclick="closeAppMenu();setTimeout(()=>showLock(false),260)">Log Keluar</button>` : '';
   }
+
 }
 
 function toggleDesktopSidebar(){
@@ -13217,8 +13227,15 @@ function toggleDesktopSidebar(){
       document.body.classList.add('sidebar-collapsed');
     }
   }catch(e){}
+  let mdeDesktopMode=window.innerWidth>=1024;
   window.addEventListener('resize', ()=>{
-    if(window.innerWidth < 1024) document.body.classList.remove('sidebar-collapsed');
+    const nowDesktop=window.innerWidth>=1024;
+    if(!nowDesktop) document.body.classList.remove('sidebar-collapsed');
+    if(nowDesktop!==mdeDesktopMode){
+      mdeDesktopMode=nowDesktop;
+      applyTabVisibility();
+      if(nowDesktop)closeAppMenu();
+    }
   });
 })();
 
