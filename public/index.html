@@ -3516,6 +3516,35 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 .mde-sst-reconcile table{width:100%;min-width:605px;border-collapse:collapse;font-size:12px;text-align:left}
 .mde-sst-reconcile th,.mde-sst-reconcile td{border-bottom:1px solid var(--border);padding:8px;white-space:nowrap}.mde-sst-reconcile thead th{color:var(--t2);font-size:11px}
 .mde-sst-recon-badge{font-weight:700}.mde-sst-recon-badge.equal{color:#17665b}
+
+/* Theme the SST screen only; printable SST uses its own stylesheet. */
+#mde-sst-reconcile,.mde-sst-backup,#sst-main-card.sst-card{border-radius:22px!important;background:#e9eaec!important;border:0!important;color:#24252b}
+#sst-main-card.sst-card{padding:clamp(12px,1.7vw,22px);font-variant-numeric:tabular-nums}
+#sst-main-card.sst-card::before{content:none}
+#sst-main-card .mde-sst-head{align-items:stretch;gap:12px}
+#sst-main-card .mde-sst-head>div:first-child{flex:0 1 auto;padding:2px 0}
+#sst-main-card .sst-rate{color:#202126;font-size:clamp(28px,4vw,48px);letter-spacing:-.05em}
+#sst-main-card .sst-label,#sst-main-card .mde-sst-coverage{color:#535964}
+#sst-main-card .mde-sst-hero{flex:1 1 220px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 19px;border-radius:17px;text-align:left;background:radial-gradient(ellipse at 5% 85%,#b31f72 0%,transparent 72%),linear-gradient(110deg,#a41b69,#500b40);color:#fff;font-weight:750;font-size:13px}
+#sst-main-card .mde-sst-hero strong{flex:none;color:#fff;margin:0;font-size:clamp(18px,3vw,32px);line-height:1.05;letter-spacing:-.035em;text-align:right}
+#sst-main-card .mde-sst-kpis{background:#dfe2e5;border-radius:13px}
+#sst-main-card .mde-sst-kpis small{color:#4a515d}
+#sst-main-card .mde-sst-kpi-0{color:#216546}
+#sst-main-card .mde-sst-kpi-1{color:#303744}
+#sst-main-card .mde-sst-kpi-2{color:#8c1e5c}
+#sst-main-card .sst-table th,#sst-main-card .sst-table td{background:#e9eaec!important;color:#292c34!important;border-bottom:1px solid #cfd3d8!important;border-left:0!important;border-right:0!important}
+#sst-main-card .sst-table thead th{background:#dbdee2!important;color:#4c525e!important}
+#sst-main-card .sst-table tbody th{font-weight:700;text-transform:none;letter-spacing:0}
+#sst-main-card .sst-table tbody td{white-space:nowrap}
+#sst-main-card .sst-table tbody .mde-sst-tax{color:#8c1e5c!important;font-weight:750}
+#sst-main-card .sst-table tbody .mde-sst-missing{color:#5a606c!important}
+#sst-main-card .sst-table tbody .sst-total-row :is(th,td){background:#dceae5!important;color:#25463e!important}
+#sst-main-card .sst-table tbody .mde-sst-total :is(th,td){background:#ead5e2!important;color:#671a48!important;border-bottom:0!important;font-weight:850}
+#sst-main-card .mde-sst-notes p{color:#4b535d}
+.mde-sst-toolbar button,.mde-sst-backup button,.mde-sst-toolbar select{border-radius:999px!important;box-shadow:none!important}
+.mde-sst-toolbar button,.mde-sst-backup button:first-of-type{background:#252529!important;color:#fff!important}
+.mde-sst-toolbar select,.mde-sst-backup button:not(:first-of-type){background:#f5f5f6!important;color:#292b32!important;border:1px solid #d6d9de!important}
+@media(max-width:500px){#sst-main-card .mde-sst-hero{padding:11px 12px;gap:5px}#sst-main-card .mde-sst-hero strong{font-size:clamp(17px,5.2vw,24px)}}
 </style>
 <script>
 // ================================================================
