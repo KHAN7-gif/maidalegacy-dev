@@ -4230,6 +4230,31 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 @media (orientation:landscape) and (min-width:1000px){
   @supports not (container-type:inline-size){#root .mde-book-panel .ps-sgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 }
+
+/* Fit to the measured screen, rather than forcing compact fixed-height cards. */
+@media (orientation:landscape) and (min-width:760px){
+  #root .mde-book-panel-active .ps-body{padding-bottom:8px!important}
+  #root .mde-book-panel .ps-sgrid{min-block-size:var(--mde-fit-space,0px);grid-auto-rows:minmax(min-content,1fr)}
+  #root .mde-book-panel .ps-sc{padding:clamp(6px,1dvh,11px);gap:2px}
+  #root .mde-book-panel .ps-scn{font-size:clamp(12px,1.25vw,16px)}
+  #root .mde-book-panel .ps-scm{font-size:clamp(9px,1.05vw,13px)}
+  #root .mde-book-panel .ps-scm>div{gap:2px}
+  #root .mde-book-panel .ps-stm{font-size:clamp(15px,1.9vw,26px);padding:5px 2px}
+  #root .mde-book-panel .ps-bx{min-height:28px;font-size:clamp(10px,1vw,13px)!important}
+  #root .mde-book-panel .ps-sc:not(:has(.ps-scm)) .mde-book-art{order:-1;width:clamp(48px,5vw,68px);justify-content:center}
+  #root .mde-book-panel .ps-sc:not(:has(.ps-scm)) .mde-book-art svg{width:clamp(32px,4vw,48px)}
+  #root .mde-book-panel .ps-sc:not(:has(.ps-scm)) .ps-sct{flex-direction:column;gap:5px;text-align:center;margin:auto 0 0}
+  #root .mde-book-panel .ps-sc:not(:has(.ps-scm)) .ps-sbg{align-self:center;color:#17653c;background:#e4efe8}
+  #root .mde-book-panel .ps-sc:not(:has(.ps-scm)) .ps-scb{margin-top:auto}
+  #root .mde-psov-groups{display:grid;grid-auto-rows:minmax(min-content,1fr);min-block-size:var(--mde-fit-space,0px);gap:7px}
+  #root .mde-psov .mde-psov-platform{display:grid;grid-template-rows:auto minmax(min-content,1fr);margin:0!important;padding:6px 8px!important}
+  #root .mde-psov .psov-card{min-height:clamp(70px,12dvh,105px)!important;padding:clamp(4px,.95dvh,10px)!important}
+  #root .mde-psov .psov-station-number{font-size:clamp(21px,2.6vw,33px)!important}
+  #root .mde-psov .mde-psov-art-bg{width:clamp(33px,5.9vw,70px);max-height:none}
+  #root .mde-psov .psov-racing .mde-psov-art-bg{width:clamp(49px,9vw,98px);max-height:none}
+  #root .mde-psov .mde-psov-art{max-height:47px}
+  #root .mde-psov .psov-countdown{font-size:clamp(17px,2.5vw,29px)!important;padding:4px 2px}
+}
 </style>
 <script>
 // ================================================================
@@ -9297,6 +9322,36 @@ function psSpeak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang='ms-M
 function psExportCSV(){const fil=psGetFilteredList();if(!fil.length){psToast('Tiada data','r');return;}const h='ID,Station,Type,Players,Payment,Mula,Tamat,Amt,Status';const rows=fil.map(b=>{const st=PS_STATIONS.find(s=>s.id===b.sid);return`${b.id},${st?.name||''},${st?.type||''},${b.players},${b.payment},${b.st},${b.et},${b.amt},${b.status}`;}).join('\n');const blob=new Blob([h+'\n'+rows],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`ps_booking_${psMyToday()}.csv`;a.click();psToast('CSV dieksport ✅','g');}
 
 // Panel
+function psMeasureStationSpace(top,viewport,bottom){
+  return Math.max(0,Math.floor(viewport-Math.max(0,top)-bottom));
+}
+function psFitStationViews(){
+  const panel=activeTab==='ps_booking'&&ps_av==='panel';
+  if(!panel&&activeTab!=='ps_overlay')return;
+  const grid=document.querySelector(panel?'#ps-vPanel .ps-sgrid':'#root .mde-psov-groups');
+  if(!grid)return;
+  if(!window.matchMedia('(min-width:760px) and (orientation:landscape)').matches||!grid.children.length){
+    grid.style.removeProperty('--mde-fit-space');return;
+  }
+  const vv=window.visualViewport;
+  if(vv&&Math.abs(vv.scale-1)>.03)return;
+  const viewport=vv?vv.height+vv.offsetTop:window.innerHeight;
+  const nav=panel?document.querySelector('.mde-ps-booking .ps-mob-nav'):null;
+  const navHeight=nav?.getBoundingClientRect().height||0;
+  const box=grid.getBoundingClientRect();
+  const reserve=Math.max(36,navHeight+14);
+  // Do not extend a board just because it has already been scrolled upwards.
+  const target=psMeasureStationSpace(Math.max(box.top,panel?150:120),viewport,reserve);
+  const val=target+'px';
+  if(grid.style.getPropertyValue('--mde-fit-space')!==val)grid.style.setProperty('--mde-fit-space',val);
+}
+let psStationFitFrame=0;
+function psQueueStationFit(){
+  if(psStationFitFrame)return;
+  psStationFitFrame=requestAnimationFrame(()=>{psStationFitFrame=0;psFitStationViews();});
+}
+window.addEventListener('resize',psQueueStationFit,{passive:true});
+window.visualViewport?.addEventListener('resize',psQueueStationFit,{passive:true});
 function psRPanel(){
   const en=mdeFinanceLang==='en', l=(a,b)=>en?a:b;
   const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -9328,7 +9383,7 @@ function psRPanel(){
         const _pIsPS5=_pJoyType==='PS5';
         const _pJoyLbl=_pIsPS5?'DS5':'DS4';
         const _pJoyPrice=_pIsPS5?8:5;
-        const _pJoyCount=_pIsPS5?(b.xDS5||0):(b.xDS4||0);
+        const _pJoyCount=Number(_pIsPS5?b.xDS5:b.xDS4)||0;
         const _pJoyBtn=_pJoyType!=='eRacing'
           ?`<button class="ps-bx" style="background:rgba(255,149,0,.12);color:#d97706;border:1px solid rgba(255,149,0,.3);font-size:11px" onclick="psAddJoyPanel('${b.id}')">🕹 ${_pJoyLbl}${_pJoyCount>0?' ×'+_pJoyCount:''} +RM${_pJoyPrice}</button>`
           :'';
@@ -9354,7 +9409,7 @@ function psRPanel(){
         const _pIsPS5=_pJoyType==='PS5';
         const _pJoyLbl=_pIsPS5?'DS5':'DS4';
         const _pJoyPrice=_pIsPS5?8:5;
-        const _pJoyCount=_pIsPS5?(b.xDS5||0):(b.xDS4||0);
+        const _pJoyCount=Number(_pIsPS5?b.xDS5:b.xDS4)||0;
         const _pJoyBtn=_pJoyType!=='eRacing'
           ?`<button class="ps-bx" style="background:rgba(255,149,0,.12);color:#d97706;border:1px solid rgba(255,149,0,.3);font-size:11px" onclick="psAddJoyPanel('${b.id}')">🕹 ${_pJoyLbl}${_pJoyCount>0?' ×'+_pJoyCount:''} +RM${_pJoyPrice}</button>`
           :'';
@@ -9413,6 +9468,7 @@ function psRPanel(){
       ${cards?'':`<div class="mde-book-empty">${l('No stations in this category.','Tiada stesen dalam kategori ini.')}</div>`}
     </section>
   </div>`;
+  psQueueStationFit();
 }
 
 function psQBook(sid){ps_bF=psNb();ps_bF.sid=sid;psSv('booking');}
@@ -10748,6 +10804,7 @@ function renderPsOverlay(){
         ${kpi('warning','psov-warn-count','≤ 10 min','<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',0)}
         ${kpi('total','',l('Total Stations','Jumlah Stesen'),'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8m-4-4v4"/>',total)}
       </section>
+      <div class="mde-psov-groups">
       ${groups.filter(g=>g.rows.length).map(g=>`
         <section class="psov-section mde-psov-platform" data-platform="${g.type}">
           <div class="mde-psov-platform-head"><h2>${icon(g.type,'mde-psov-group-icon')}${g.label}</h2><span>${l('Station','Stesen')} ${g.range}</span></div>
@@ -10755,8 +10812,10 @@ function renderPsOverlay(){
             ${g.rows.map(st=>stationCard(Number(st.id),g.type)).join('')}
           </div>
         </section>`).join('')||`<div class="mde-psov-empty">${l('No stations configured for monitoring.','Tiada stesen ditetapkan untuk pemantauan.')}</div>`}
+      </div>
     </div>`;
   psStartOverlaySync();
+  psQueueStationFit();
 }
 
 // ── Switch Station (PS4 → PS5 only) ────────────────────────────
