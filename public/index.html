@@ -3117,12 +3117,14 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 
 <!-- ===== MODAL: TRANSAKSI ===== -->
 <div class="modal" id="txModal">
-  <div class="modal-box">
-    <div class="mhandle"></div>
-    <div class="modal-date-hdr">
-      <div class="modal-date-emoji">📅</div>
-      <div class="modal-date-txt" id="mDateTitle">2026-05-29</div>
-    </div>
+  <div class="modal-box mde-tx-dialog" role="dialog" aria-modal="true" aria-labelledby="mTxTitle" aria-describedby="mDateTitle">
+    <header class="mde-tx-head">
+      <div>
+        <h2 id="mTxTitle"><strong>New</strong> Transaction</h2>
+        <div id="mDateTitle" class="mde-tx-date"></div>
+      </div>
+      <button class="mde-tx-close" id="closeModalBtn" type="button" aria-label="Close">×</button>
+    </header>
     <div class="tab-btns">
       <button class="tb-btn on" id="mTabTx">💰 Transaksi</button>
       <button class="tb-btn" id="mTabNote">📝 Nota</button>
@@ -3152,7 +3154,6 @@ body.amenu-open .ps-mob-nav{ display:none !important }
       <button class="simpan-btn" id="saveNoteBtn">Simpan Nota</button>
       <div id="noteDisplay"></div>
     </div>
-    <button class="tutup-btn" id="closeModalBtn">Tutup</button>
   </div>
 </div>
 
@@ -3690,6 +3691,35 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 @media(min-width:1024px){
   #root:has(>.mde-calendar-top){padding-bottom:12px!important}
 }
+
+/* Sidebar, panel and date-grid gutters share the same rhythm. */
+#root:has(>.mde-calendar-top){--mde-cal-edge:clamp(14px,1.6vw,24px);--mde-cal-gutter:clamp(12px,1.35vw,22px)}
+#root:has(>.mde-calendar-top)>.mde-page-head{padding-inline:var(--mde-cal-edge)}
+#root .mde-calendar-top,#root .mde-cal-layout,#root .mde-cal-bottom{margin-inline:var(--mde-cal-edge)}
+#root .mde-cal-kpis,#root .mde-cal-layout,#root .mde-cal-bottom{gap:var(--mde-cal-gutter)}
+#root .mde-cal-layout .cal-card{padding-inline:6px}
+@media(min-width:900px){#root .mde-cal-month-grid,#root .mde-cal-weekly,#root .mde-cal-panel{padding-inline:12px}#root .mde-cal-layout .cal-card{padding-inline:7px}}
+@media(max-width:450px){#root:has(>.mde-calendar-top){--mde-cal-edge:10px;--mde-cal-gutter:6px}#root .mde-cal-layout .cal-card{padding-inline:3px}}
+/* New Transaction uses the same neutral surfaces and magenta action as Financial Overview. */
+#txModal{align-items:center;justify-content:center;box-sizing:border-box;padding:clamp(12px,3vw,28px);background:#16181f79;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#txModal>.mde-tx-dialog{box-sizing:border-box;width:min(100%,480px);min-width:0;max-width:480px;max-height:min(90vh,760px);max-height:min(calc(100dvh - 2 * clamp(12px,3vw,28px)),760px);padding:clamp(13px,2.7vw,22px);border-radius:22px;border:1px solid #fff9;background:#e4e5e8;box-shadow:0 18px 65px #16181f45;animation:none;overscroll-behavior:contain}
+#txModal .mde-tx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 14px}
+#txModal .mde-tx-head h2{font-size:clamp(22px,4.5vw,32px);font-weight:600;line-height:1.04;letter-spacing:-.045em;color:#45464d;margin:0 0 6px;padding:0}
+#txModal .mde-tx-head strong{color:#151517;font-weight:900}
+#txModal .mde-tx-date{color:#525762;font-size:13px;font-weight:650}
+#txModal .mde-tx-close{flex:none;border:0;border-radius:50%;width:40px;height:40px;color:#fff;background:#292a2e;font:600 24px/1 system-ui;cursor:pointer}
+#txModal .tab-btns{background:#d6d8dc;margin-bottom:11px}
+#txModal .tb-btn.on{background:#292a2e;color:#fff;box-shadow:none}
+#txModal :is(.amount-field-btn,.desc-field,.cat-sel,.m-input){min-height:42px;background:#fafafb;border:1px solid #cbd0d6;border-radius:12px;color:#292b32}
+#txModal :is(.amount-field-btn,.desc-field,.cat-sel){margin-bottom:8px}
+#txModal .type-sel-btn{min-width:0;border-radius:12px}
+#txModal #manageCatBtn{background:#f7f7f9;color:#292b32}
+#txModal .simpan-btn{padding:11px;background:#922269;border-radius:12px;box-shadow:none;margin-bottom:8px}
+#txModal .simpan-btn:hover{background:#751652}
+#txModal :focus-visible{outline:2px solid #751652;outline-offset:2px}
+#txModal :is(#txList,#noteDisplay){margin-top:4px}
+#txModal .tx-item-v2{background:#f7f7f9;border:0;border-radius:10px;padding:8px 9px;margin-bottom:5px;gap:8px}
+#txModal .tx-content{min-width:0;overflow-wrap:anywhere}
 </style>
 <script>
 // ================================================================
@@ -4744,11 +4774,11 @@ function setTxType(type) {
   const btn = $('typeSelectorBtn');
   if (type === 'income') {
     $('typeIcon').textContent = '📈';
-    $('typeLabelText').textContent = 'Income';
+    $('typeLabelText').textContent = mdeFinanceLang==='en'?'Income':'Pendapatan';
     btn.className = 'type-sel-btn income-active';
   } else {
     $('typeIcon').textContent = '📉';
-    $('typeLabelText').textContent = 'Expense';
+    $('typeLabelText').textContent = mdeFinanceLang==='en'?'Expense':'Perbelanjaan';
     btn.className = 'type-sel-btn expense-active';
   }
   updateCatSel();
@@ -4756,14 +4786,24 @@ function setTxType(type) {
 
 function openModal(date, id=null) {
   curDate=date; editId=id;
-  $('mDateTitle').textContent = date;
+  const en=mdeFinanceLang==='en';
+  const title=$('mTxTitle'),lead=document.createElement('strong');
+  lead.textContent=id?(en?'Edit':'Edit'):(en?'New':'Transaksi');
+  title.replaceChildren(lead,document.createTextNode(id?(en?' Transaction':' Transaksi'):(en?' Transaction':' Baharu')));
+  const dateObj=new Date(date+'T12:00:00Z');
+  $('mDateTitle').textContent=Number.isNaN(dateObj.getTime())?date:new Intl.DateTimeFormat(en?'en-MY':'ms-MY',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(dateObj);
+  $('closeModalBtn').setAttribute('aria-label',en?'Close':'Tutup');
+  $('manageCatBtn').textContent=en?'Categories':'Kategori';
+  $('txDesc').placeholder=en?'Description (optional)':'Keterangan (pilihan)';
+  $('noteContent').placeholder=en?'Write a note…':'Tulis nota…';
+  $('saveNoteBtn').textContent=en?'Save Note':'Simpan Nota';
   $('txModal').style.display = 'flex';
   $('mTxPanel').style.display = 'block';
   $('mNotePanel').style.display = 'none';
   $('mTabTx').classList.add('on'); $('mTabNote').classList.remove('on');
   // reset
   $('txAmount').value = '';
-  $('amountDisplay').textContent = 'Jumlah (RM)';
+  $('amountDisplay').textContent = en?'Amount (RM)':'Jumlah (RM)';
   $('amountBtn').classList.remove('filled');
   $('txDesc').value = '';
   setTxType('income');
@@ -4777,9 +4817,9 @@ function openModal(date, id=null) {
       $('amountDisplay').textContent = 'RM ' + parseFloat(t.amount).toFixed(2);
       $('amountBtn').classList.add('filled');
       $('txDesc').value = t.desc;
-      $('saveTxBtn').textContent = 'Kemaskini';
+      $('saveTxBtn').textContent = en?'Update':'Kemas Kini';
     }
-  } else { $('saveTxBtn').textContent = 'Simpan'; }
+  } else { $('saveTxBtn').textContent = en?'Save Transaction':'Simpan Transaksi'; }
 }
 function closeModal() { $('txModal').style.display='none'; editId=null; }
 function updateCatSel() {
