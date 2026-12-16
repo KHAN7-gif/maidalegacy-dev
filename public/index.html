@@ -3357,8 +3357,8 @@ body.amenu-open .ps-mob-nav{ display:none !important }
  .mde-net-profit .loss{color:#a13324}.mde-net-profit .gain{color:#1d5d45}
  .mde-overview-kpis{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
  .mde-overview-kpi{display:flex;position:relative;min-width:0;min-height:197px;flex-direction:column;justify-content:space-between;padding:20px 20px 44px;color:#fff;border-radius:22px;background:#b84224}
- .mde-overview-kpi.in{background:radial-gradient(ellipse at 89% 14%,#470e12 0%,transparent 57%),radial-gradient(ellipse at 21% 100%,#e68640 0%,transparent 74%),#c64325}
- .mde-overview-kpi.out{background:radial-gradient(ellipse at 93% 82%,#072d27 0%,transparent 68%),radial-gradient(ellipse at 77% 5%,#2d9c7d 0%,transparent 74%),#56882d}
+ .mde-overview-kpi.in{background:radial-gradient(ellipse at 93% 82%,#072d27 0%,transparent 68%),radial-gradient(ellipse at 77% 5%,#2d9c7d 0%,transparent 74%),#56882d}
+ .mde-overview-kpi.out{background:radial-gradient(ellipse at 89% 14%,#450d1e 0%,transparent 57%),radial-gradient(ellipse at 21% 100%,#c73a49 0%,transparent 74%),#9d2438}
  .mde-overview-kpi header{display:flex;align-items:center;justify-content:space-between;gap:6px;color:white;font-size:14px;font-weight:750}
  .mde-overview-kpi header i{font-style:normal;background:#0003;border-radius:11px;padding:8px 9px}
  .mde-overview-kpi strong{color:white;font-size:clamp(25px,2.9vw,44px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -12598,7 +12598,7 @@ function buildMdeFeaturedSeries(s=periodStats()){
 }
 function buildTrendChart(featured=false){
   const en=featured&&mdeFinanceLang==='en';
-  const palette=featured?{inc:'#bf4819',exp:'#257249'}:{inc:'#e11d74',exp:'#111827',untung:'#16a34a'};
+  const palette=featured?{inc:'#257249',exp:'#b42332'}:{inc:'#e11d74',exp:'#111827',untung:'#16a34a'};
   const rows = featured ? buildMdeFeaturedSeries() : monthlySeries();
   if(!rows.length) return '';
   const W=680, H=260, PL=46, PR=16, PT=24, PB=34;
