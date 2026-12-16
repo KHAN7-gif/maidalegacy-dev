@@ -3342,6 +3342,7 @@ body.amenu-open .ps-mob-nav{ display:none !important }
  .mde-overview-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(304px,1fr);gap:16px;align-items:stretch;margin-top:14px}
  .mde-show-legacy{display:block;margin:14px 0 8px auto;background:none;border:0;color:#373942;font-weight:650;cursor:pointer}
  .mde-show-legacy[aria-expanded=false]+.mde-fin-previous{display:none}
+ .mde-fin-scope .mde-legacy-kpis{display:none}
  .mde-overview-left{display:grid;min-width:0;gap:16px;grid-template-rows:auto 1fr}
  .mde-net-profit{margin-top:16px;border-top:1px solid #cacdd3;display:flex;min-width:0;align-items:center;justify-content:space-between;gap:12px;background:#e9eaec;border-radius:0;padding:12px 0 0;color:#202124}
  .mde-net-profit small{display:block;color:#565a61;font-size:11px;margin-top:3px}
@@ -12687,7 +12688,7 @@ function buildFinanceAnalytics(enhanced=false){
     ${enhanced?buildDesktopOverview():''}
     ${enhanced?`<button type="button" class="mde-show-legacy" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">Detailed Reports</button>`:''}
     <div class="mde-fin-previous">
-    ${buildKpiCards()}
+    <div class="mde-legacy-kpis">${buildKpiCards()}</div>
     <div class="fin-2col">
       <div>${buildTrendChart()}${buildMonthlyTable()}</div>
       <div>${buildExpenseDonut()}${buildInsightPanel()}</div>
