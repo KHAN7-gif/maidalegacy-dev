@@ -3950,6 +3950,53 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-ps-voice-options input::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff}
 #root .mde-ps-voice-options input:checked::after{left:20px}
 #root .mde-ps-voice-options input:focus-visible{outline:2px solid #93216a;outline-offset:3px}
+
+/* PS Booking station panel: aligned to Financial Overview without altering booking flow. */
+#root .ps-wrap.mde-book-panel-active .ps-hdr{display:none}
+@media(min-width:1024px){#root .ps-wrap.mde-book-panel-active .ps-subtabs{top:0;background:#f2f2f5;box-shadow:none;margin:0 clamp(12px,1.6vw,24px);padding:6px 0}}
+#root .mde-book-panel-active :is(.ps-subtabs .ps-ht.on){background:#292a2e;border-color:#292a2e;box-shadow:none}
+#root .mde-book-panel-active .ps-mnt.on .ps-mnt-svg{stroke:#93216a}
+#root .mde-book-panel-active .ps-mnt.on .ps-mnt-lbl{color:#93216a}
+#root .mde-book-panel{min-width:0;color:#272830;padding:12px clamp(10px,1.6vw,24px) 14px;font-variant-numeric:tabular-nums}
+#root .mde-book-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#root .mde-book-head h2{font-size:18px;margin:0;letter-spacing:-.03em}
+#root .mde-book-head span{font-size:12px;color:#50545f}
+#root .mde-book-head label{display:flex;align-items:center;gap:6px;font-weight:700}
+#root .mde-book-head input{max-width:158px;min-width:0;background:#fff;border:1px solid #d9dbe2;color:#272830;border-radius:9px;padding:6px 8px}
+#root .mde-book-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#root .mde-book-kpi{min-width:0;border-radius:14px;background:#e4e5e8;padding:10px 12px;box-shadow:inset 0 0 0 1px #fff9}
+#root .mde-book-kpi span{display:block;font-size:11px;font-weight:750;color:#444851}
+#root .mde-book-kpi strong{display:block;margin-top:4px;font-size:clamp(19px,2.5vw,30px);line-height:1;letter-spacing:-.04em;overflow-wrap:anywhere}
+#root .mde-book-free strong{color:#17653c}
+#root .mde-book-busy strong{color:#a32736}
+#root .mde-book-revenue{background:#f4e3ef;color:#93216a}
+#root .mde-book-inventory{padding:10px;background:#e4e5e8;border-radius:17px}
+#root .mde-book-filters{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+#root .mde-book-filters button{min-height:32px;display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:9px;background:#f7f7f9;border:1px solid #d7d9df;color:#363941;font:750 11px system-ui;cursor:pointer}
+#root .mde-book-filters button[aria-pressed=true]{color:#fff;background:#292a2e;border-color:#292a2e}
+#root .mde-book-filters small{background:#ffffff28;color:inherit;font-size:10px;padding:1px 4px;border-radius:99px}
+#root .mde-book-platform-svg{width:24px;height:17px;stroke:currentColor;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#root .mde-book-panel .ps-sgrid{padding:0;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#root .mde-book-panel .ps-sc{min-width:0;display:flex;flex-direction:column;padding:9px;border:1px solid #fff;border-radius:13px;background:#f9f9fb;box-shadow:inset 0 3px var(--station-accent);backdrop-filter:none;animation:none;transform:none}
+#root .mde-book-panel .ps-sc::before{display:none}
+#root .mde-book-panel .ps-sct{margin:2px 0 4px;gap:5px;align-items:center}
+#root .mde-book-panel .ps-scn{overflow-wrap:anywhere}
+#root .mde-book-panel .ps-scs{color:var(--station-ink);font-weight:800;font-size:10px}
+#root .mde-book-art{flex:none;border-radius:8px;background:var(--station-tint);color:var(--station-ink);padding:4px;display:grid;place-items:center}
+#root .mde-book-art svg{width:clamp(24px,3.1vw,43px);height:auto}
+#root .mde-book-panel .ps-sbg{align-self:flex-start;margin:0 0 5px}
+#root .mde-book-panel .ps-stm{font-size:clamp(16px,1.9vw,25px);border-radius:8px;margin:0 0 5px;padding:5px 2px;text-align:center;line-height:1.05;background:#edf0f3;color:#525761}
+#root .mde-book-panel .ps-stm.ps-tg{background:#f7e4e8;color:#a32736}
+#root .mde-book-panel .ps-stm.ps-tr{background:#ffeb99;color:#695000}
+#root .mde-book-panel .ps-scm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 7px;line-height:1.2;margin:1px 0 5px}
+#root .mde-book-panel .ps-scm>div{display:grid;gap:2px}
+#root .mde-book-panel .ps-scm .p{color:#93216a}
+#root .mde-book-panel .ps-scb{margin-top:auto;padding-top:4px}
+#root .mde-book-panel .ps-bx{border-radius:8px;min-height:28px}
+#root .mde-book-empty{padding:20px;color:#525761;text-align:center;font-size:13px}
+@media(min-width:700px){#root .mde-book-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#root .mde-book-panel .ps-sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){#root .mde-book-panel .ps-sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1370px){#root .mde-book-panel .ps-sgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 <script>
 // ================================================================
@@ -9010,11 +9057,19 @@ function psExportCSV(){const fil=psGetFilteredList();if(!fil.length){psToast('Ti
 
 // Panel
 function psRPanel(){
+  const en=mdeFinanceLang==='en', l=(a,b)=>en?a:b;
+  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const artwork={
+    PS5:'<path class="ov-shell" d="M17 18c2-4 6-6 10-6h8l3 3h20l3-3h8c5 0 9 3 11 8l8 22c3 9-5 14-11 9L63 40H33L19 51c-6 5-14 0-11-9z"/><path d="M34 16l5 10h18l5-10M21 28h10m-5-5v10"/><circle cx="38" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><circle cx="69" cy="22" r="1.8"/><circle cx="75" cy="28" r="1.8"/><circle cx="69" cy="34" r="1.8"/><circle cx="63" cy="28" r="1.8"/>',
+    PS4:'<path class="ov-shell" d="M18 18c3-4 7-5 12-5h36c5 0 9 1 12 5l9 21c4 10-4 16-11 11l-12-9H32l-12 9c-7 5-15-1-11-11z"/><rect x="38" y="17" width="20" height="11" rx="2"/><path d="M20 27h12m-6-6v12"/><circle cx="38" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><path d="m70 19-2 4h4zM74 31l4 4m0-4-4 4"/><circle cx="77" cy="25" r="2"/><rect x="64" y="27" width="4" height="4" rx=".6"/>',
+    eRacing:'<path class="ov-shell" d="M22 19c4-7 13-10 26-10s22 3 26 10c4 7 5 16 0 23-5 8-14 12-26 12s-21-4-26-12c-5-7-4-16 0-23Z"/><path d="M25 24c7-2 14-3 23-3s16 1 23 3M26 34l16 4 6 12 6-12 16-4M43 12h10"/><rect x="41" y="26" width="14" height="11" rx="3"/><circle cx="33" cy="28" r="2"/><circle cx="64" cy="28" r="2"/>'
+  };
+  const platformLabel=type=>type==='eRacing'?'SIM RACING':type;
+  const platformArt=type=>`<svg class="mde-book-platform-svg" viewBox="0 0 96 62" aria-hidden="true">${artwork[type]||artwork.PS5}</svg>`;
   if(ps_pDate==='')ps_pDate=psMyToday();
   const isT=ps_pDate===psMyToday();
   const fb=ps_bks.filter(b=>b.date===ps_pDate&&b.status!=='x');
   const tot=fb.reduce((s,b)=>s+b.amt,0);
-  const act=ps_bks.filter(b=>b.status==='a'&&isT&&new Date(b.et)>new Date()).length;
   const ps5=fb.filter(b=>PS_STATIONS.find(s=>s.id===b.sid)?.type==='PS5').length;
   const ps4=fb.filter(b=>PS_STATIONS.find(s=>s.id===b.sid)?.type==='PS4').length;
   const cards=psActiveStations().filter(s=>ps_pType==='semua'||s.type===ps_pType).map(s=>{
@@ -9023,10 +9078,10 @@ function psRPanel(){
     let cls='',badge='',tCls='ps-ty',tTxt='--:--:--',btns='';
     if(b){
       if(b.status==='s'){
-        cls='';badge=`<span class="ps-sbg ps-bg-k">Selesai</span>`;
-        btns=`<div class="ps-scb"><button class="ps-bx" style="background:${_col.bd};color:#fff;border:none;font-weight:800;box-shadow:0 2px 8px ${_col.bd}55" onclick="psQBook(${s.id})">+ Booking</button></div>`;
+        cls='';badge=`<span class="ps-sbg ps-bg-k">${l('Completed','Selesai')}</span>`;
+        btns=`<div class="ps-scb"><button class="ps-bx" style="background:${_col.bd};color:#fff;border:none;font-weight:800;box-shadow:0 2px 8px ${_col.bd}55" onclick="psQBook(${s.id})">${l('+ Book','+ Tempah')}</button></div>`;
       }else if(isT&&rem>0){
-        cls='aktif';badge=`<span class="ps-sbg ps-bg-a">Aktif</span>`;tCls='ps-tg';tTxt=psFmtCd(rem);
+        cls='aktif';badge=`<span class="ps-sbg ps-bg-a">${l('In Use','Diguna')}</span>`;tCls='ps-tg';tTxt=psFmtCd(rem);
         // Panel joystik button
         const _pJoyType=s.type;
         const _pIsPS5=_pJoyType==='PS5';
@@ -9038,21 +9093,21 @@ function psRPanel(){
           :'';
         btns=`<div class="ps-scb" style="flex-wrap:wrap;gap:5px">
           ${_pJoyBtn}
-          <button class="ps-bx" style="background:rgba(175,82,222,.12);color:#7c3aed;border:1px solid rgba(175,82,222,.2);font-size:11px;flex:1" onclick="psPanelAdd1h('${b.id}')">⏰ +1J</button>
-          <button class="ps-bx ps-be" style="font-size:11px;flex:1" onclick="psPanelTamat('${b.id}')">⏹ Tamat</button>
+          <button class="ps-bx" style="background:rgba(175,82,222,.12);color:#7c3aed;border:1px solid rgba(175,82,222,.2);font-size:11px;flex:1" onclick="psPanelAdd1h('${b.id}')">${l('+1 hour','+1 jam')}</button>
+          <button class="ps-bx ps-be" style="font-size:11px;flex:1" onclick="psPanelTamat('${b.id}')">${l('End','Tamat')}</button>
         </div>`;
       }else if(isT&&rem<=0&&b.status==='a'){
-        cls='tamat';badge=`<span class="ps-sbg ps-bg-t">MASA TAMAT!</span>`;tCls='ps-tr';tTxt='00:00:00';
+        cls='tamat';badge=`<span class="ps-sbg ps-bg-t">${l('Time Ended','Masa Tamat')}</span>`;tCls='ps-tr';tTxt='00:00:00';
         // Masa habis — staff pilih: sambung masa ATAU selesaikan
         btns=`<div style="margin-top:8px">
-          <div style="font-size:10px;font-weight:800;color:#dc2626;text-align:center;margin-bottom:6px;letter-spacing:.3px">ADA MASA TAMBAHAN?</div>
+          <div style="font-size:10px;font-weight:800;color:#dc2626;text-align:center;margin-bottom:6px;letter-spacing:.3px">${l('Extend this session?','Sambung sesi ini?')}</div>
           <div class="ps-scb" style="gap:6px">
-            <button class="ps-bx" style="background:#f3e8ff;color:#7c3aed;border:1.5px solid #c4b5fd;font-size:12px;font-weight:800;flex:1;padding:11px 6px" onclick="psPanelAdd1h('${b.id}')">⏰ Ya · +1 Jam</button>
-            <button class="ps-bx" style="background:#22c55e;color:#fff;border:none;font-size:12px;font-weight:800;flex:1;padding:11px 6px;box-shadow:0 2px 8px rgba(34,197,94,.35)" onclick="psPanelTamat('${b.id}')">✅ Selesai</button>
+            <button class="ps-bx" style="background:#f3e8ff;color:#7c3aed;border:1.5px solid #c4b5fd;font-size:12px;font-weight:800;flex:1;padding:11px 6px" onclick="psPanelAdd1h('${b.id}')">${l('+1 hour','+1 jam')}</button>
+            <button class="ps-bx" style="background:#22c55e;color:#fff;border:none;font-size:12px;font-weight:800;flex:1;padding:11px 6px;box-shadow:0 2px 8px rgba(34,197,94,.35)" onclick="psPanelTamat('${b.id}')">${l('Complete','Selesai')}</button>
           </div>
         </div>`;
       }else{
-        cls='aktif';badge=`<span class="ps-sbg ps-bg-a">Booking</span>`;
+        cls='aktif';badge=`<span class="ps-sbg ps-bg-a">${l('Booked','Ditempah')}</span>`;
         // Panel joystik button
         const _pJoyType=s.type;
         const _pIsPS5=_pJoyType==='PS5';
@@ -9064,89 +9119,64 @@ function psRPanel(){
           :'';
         btns=`<div class="ps-scb" style="flex-wrap:wrap;gap:5px">
           ${_pJoyBtn}
-          <button class="ps-bx" style="background:rgba(175,82,222,.12);color:#7c3aed;border:1px solid rgba(175,82,222,.2);font-size:11px;flex:1" onclick="psPanelAdd1h('${b.id}')">⏰ +1J</button>
-          <button class="ps-bx ps-be" style="font-size:11px;flex:1" onclick="psPanelTamat('${b.id}')">⏹ Tamat</button>
+          <button class="ps-bx" style="background:rgba(175,82,222,.12);color:#7c3aed;border:1px solid rgba(175,82,222,.2);font-size:11px;flex:1" onclick="psPanelAdd1h('${b.id}')">${l('+1 hour','+1 jam')}</button>
+          <button class="ps-bx ps-be" style="font-size:11px;flex:1" onclick="psPanelTamat('${b.id}')">${l('End','Tamat')}</button>
         </div>`;
       }
-    }else{badge=`<span class="ps-sbg ps-bg-k">Kosong</span>`;btns=`<div class="ps-scb"><button class="ps-bx" style="background:${_col.bd};color:#fff;border:none;font-weight:800;box-shadow:0 2px 8px ${_col.bd}55" onclick="psQBook(${s.id})">+ Booking</button></div>`;}
+    }else{badge=`<span class="ps-sbg ps-bg-k">${l('Free','Kosong')}</span>`;btns=`<div class="ps-scb"><button class="ps-bx" style="background:${_col.bd};color:#fff;border:none;font-weight:800;box-shadow:0 2px 8px ${_col.bd}55" onclick="psQBook(${s.id})">${l('+ Book','+ Tempah')}</button></div>`;}
     const xs=[b?.xDS4&&'DS4',b?.xDS5&&'DS5'].filter(Boolean).join('+');
     const payBadge=b?({'cash':'💵','qr':'📱','fpx':'🏦'}[b.payment]||''):'';
-    return`<div class="ps-sc ${cls}" id="ps-sc-${s.id}" style="${cls?'':`background:${_col.bg};border-color:${_col.bd}40`}"><div style="position:absolute;top:0;left:0;right:0;height:4px;background:${_col.bd}"></div><div class="ps-sct" style="margin-top:2px"><div><div class="ps-scn">${s.name||('Station '+s.id)}</div><div class="ps-scs" style="color:${_col.tx};font-weight:800;display:flex;align-items:center;gap:4px"><span style="font-size:13px">${psTypeIcon(s.type)}</span>${s.type}</div></div>${badge}</div><div class="ps-stm ${tCls}" id="ps-tm-${s.id}">${tTxt}</div><div class="ps-scm"><div>Mula: <span class="h">${b?psFmtT(b.st):'-'}</span></div><div>Tamat: <span class="h">${b?psFmtT(b.et):'-'}</span></div><div>${b?`<span class="h">${b.players}P ${payBadge}</span>`:'-'}${xs?` <span style="font-size:10px;color:#007aff">+${xs}</span>`:''}</div>${b?`<div>RM: <span class="p">${b.amt.toFixed(2)}</span></div>`:''}</div>${btns}</div>`;
+    return `<article class="ps-sc ${cls}" id="ps-sc-${s.id}" style="--station-accent:${_col.bd};--station-tint:${_col.bg};--station-ink:${_col.tx}">
+      <div class="ps-sct">
+        <div><div class="ps-scn">${esc(s.name||l('Station ','Stesen ')+s.id)}</div><div class="ps-scs">${esc(platformLabel(s.type))}</div></div>
+        <div class="mde-book-art">${platformArt(s.type)}</div>
+      </div>
+      ${badge}
+      <div class="ps-stm ${tCls}" id="ps-tm-${s.id}">${tTxt}</div>
+      ${b?`<div class="ps-scm">
+        <div><span>${l('Start','Mula')}</span><b class="h">${psFmtT(b.st)}</b></div>
+        <div><span>${l('End','Tamat')}</span><b class="h">${psFmtT(b.et)}</b></div>
+        <div><span>${l('Players','Pemain')}</span><b class="h">${b.players}P ${payBadge}${xs?' · '+xs:''}</b></div>
+        <div><span>${l('Total','Jumlah')}</span><b class="p">RM${b.amt.toFixed(2)}</b></div>
+      </div>`:''}
+      ${btns}
+    </article>`;
   }).join('');
   const _sAll=psActiveStations();
-  const _cnt=t=>_sAll.filter(s=>s.type===t).length;
-  const _bk=t=>fb.filter(b=>PS_STATIONS.find(s=>s.id===b.sid)?.type===t).length;
-  const _aktifT=t=>ps_bks.filter(b=>b.status==='a'&&isT&&new Date(b.et)>new Date()
-                     &&PS_STATIONS.find(s=>s.id===b.sid)?.type===t).length;
-  const eR=_bk('eRacing');
-  const digunakan=_sAll.filter(s=>{const bb=psGetAB(s.id,ps_pDate);return bb&&bb.status==='a'&&psGetRemMs(bb)>0;}).length;
+  const digunakan=_sAll.filter(s=>{const b=psGetAB(s.id,ps_pDate);return b&&b.status==='a'&&psGetRemMs(b)>0;}).length;
   const kosong=_sAll.length-digunakan;
-
-  const _stat=(v,l,ic,col)=>`<div class="ps-si">
-      <div class="ps-sv" style="${col?'color:'+col:''}">${v}</div>
-      <div class="ps-sl">${l}</div>
-      <div style="font-size:15px;margin-top:3px;opacity:.85">${ic}</div>
-    </div>`;
-
-  const _pill=(k,l,ic)=>{
-    const on=ps_pType===k;
-    const cc=k==='semua'?{bd:'#2563eb',bg:'#eff6ff',tx:'#1d4ed8'}:psTypeColor(k);
-    return `<button onclick="ps_pType='${k}';psRPanel()" style="
-      padding:8px 15px;border-radius:11px;cursor:pointer;font-family:inherit;
-      font-size:13px;font-weight:800;white-space:nowrap;transition:all .18s;
-      border:1.5px solid ${on?cc.bd:'rgba(0,0,0,.09)'};
-      background:${on?cc.bd:'#fff'};color:${on?'#fff':'var(--t2)'};
-      box-shadow:${on?'0 2px 8px '+cc.bd+'44':'none'}">${ic?ic+' ':''}${l}</button>`;
-  };
-
-  const _chip=(l,v,col)=>`<div style="display:flex;align-items:center;gap:6px;padding:7px 13px;
-      border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,.07);white-space:nowrap">
-      <span style="font-size:11.5px;color:var(--t2);font-weight:600">${l}:</span>
-      <span style="font-size:13px;font-weight:800;color:${col||'var(--t1)'}">${v}</span></div>`;
-
-  document.getElementById('ps-vPanel').innerHTML=`<div class="ps-card">
-    <div class="ps-ch">
-      <div class="ps-ct">📺 Panel Station</div>
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="font-size:12px;font-weight:700;color:var(--t2)">Tarikh:</span>
-        <input type="date" class="ps-fb" value="${ps_pDate}" onchange="ps_pDate=this.value;psRPanel()">
-        <span style="font-size:12px;color:var(--t2);font-weight:600">${psFmtDate(ps_pDate)}</span>
-      </div>
+  const stats=[
+    ['free',l('Free Stations','Stesen Kosong'),kosong+' / '+_sAll.length],
+    ['busy',l('In Use','Digunakan'),digunakan],
+    ['bookings',l('Bookings','Tempahan'),fb.length],
+    ['revenue',l('Revenue','Hasil'),'RM'+tot.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})]
+  ];
+  const filters=[
+    ['semua',l('All','Semua'),fb.length],['PS5','PS5',ps5],['PS4','PS4',ps4],
+    ['eRacing','SIM RACING',fb.filter(b=>PS_STATIONS.find(s=>s.id===b.sid)?.type==='eRacing').length]
+  ];
+  const panel=document.getElementById('ps-vPanel');
+  if(!panel)return;
+  panel.innerHTML=`<div class="mde-book-panel">
+    <div class="mde-book-head">
+      <div><h2>${l('Station Panel','Panel Stesen')}</h2><span>${l('Bookings and station status','Tempahan dan status stesen')}</span></div>
+      <label><span>${l('Date','Tarikh')}</span><input type="date" class="ps-fb" value="${esc(ps_pDate)}" onchange="ps_pDate=this.value;psRPanel()"></label>
     </div>
-
-    <div class="ps-strip">
-      ${_stat(act,'Aktif','👥','#16a34a')}
-      ${_stat(fb.length,'Booking','📅','')}
-      ${_stat('RM '+tot.toFixed(2),'Hasil','💲','#2563eb')}
-      ${_stat(ps5,'PS5 Bk',psTypeIcon('PS5'),psTypeColor('PS5').tx)}
-      ${_stat(ps4,'PS4 Bk',psTypeIcon('PS4'),psTypeColor('PS4').tx)}
-      ${_stat(eR,'eRacing Bk',psTypeIcon('eRacing'),psTypeColor('eRacing').tx)}
-    </div>
-
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;
-                padding:12px 20px 14px;flex-wrap:wrap">
-      <div style="display:flex;gap:7px;flex-wrap:wrap">
-        ${_pill('semua','Semua','')}
-        ${_pill('PS5','PS5',psTypeIcon('PS5'))}
-        ${_pill('PS4','PS4',psTypeIcon('PS4'))}
-        ${_pill('eRacing','eRacing',psTypeIcon('eRacing'))}
+    <section class="mde-book-kpis" aria-label="${l('Booking summary','Ringkasan tempahan')}">
+      ${stats.map(([k,label,v])=>`<div class="mde-book-kpi mde-book-${k}"><span>${label}</span><strong>${v}</strong></div>`).join('')}
+    </section>
+    <section class="mde-book-inventory">
+      <div class="mde-book-filter">
+        <div class="mde-book-filters" role="group" aria-label="${l('Station category','Kategori stesen')}">
+          ${filters.map(([type,label,n])=>`<button type="button" aria-pressed="${ps_pType===type}" onclick="ps_pType='${type}';psRPanel()">${type==='semua'?'':platformArt(type)}<span>${label}</span><small aria-label="${n} ${l('bookings','tempahan')}">${n}</small></button>`).join('')}
+        </div>
       </div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap">
-        ${_chip('Jumlah Station',_sAll.length,'')}
-        ${_chip('Digunakan',digunakan,'#16a34a')}
-        ${_chip('Kosong',kosong,'var(--t2)')}
-        ${_chip('eRacing Aktif',_aktifT('eRacing'),psTypeColor('eRacing').tx)}
-      </div>
-    </div>
-
-    <div class="ps-sgrid">${cards}</div>
-    ${cards?'':`<div style="text-align:center;padding:34px;color:var(--t3);font-size:13px">
-        Tiada station ${ps_pType!=='semua'?'jenis '+ps_pType:''} untuk dipaparkan.</div>`}
-    <div style="padding:0 22px 12px;font-size:11px;color:var(--t3)">
-      ⏱ Timer auto-kemas setiap saat · 🔊 Alert suara 5 minit sebelum tamat &amp; masa tamat · Masa Malaysia GMT+8
-    </div></div>`;
-
+      <div class="ps-sgrid">${cards}</div>
+      ${cards?'':`<div class="mde-book-empty">${l('No stations in this category.','Tiada stesen dalam kategori ini.')}</div>`}
+    </section>
+  </div>`;
 }
+
 function psQBook(sid){ps_bF=psNb();ps_bF.sid=sid;psSv('booking');}
 
 function psPanelAdd1h(id){
@@ -9871,6 +9901,7 @@ function psSv(v){
   // Guard: staff cannot access price tab
   if((v==='price'||v==='station'||v==='tvsettings')&&currentUser?.role!=='Admin'){v='panel';}
   ps_av=v;psRNav();
+  document.getElementById('ps-vPanel')?.closest('.ps-wrap')?.classList.toggle('mde-book-panel-active',v==='panel');
   PS_TABS_ALL.forEach(t=>{const el=document.getElementById(PS_VIDS[t.k]);if(el)el.style.display=t.k===v?'block':'none';});
   if(v==='panel')psRPanel();
   if(v==='booking'){ps_bF=psNb();psRBook();}
@@ -13553,6 +13584,7 @@ function setMdeFinanceLang(lang,trigger){
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
  if(old!==lang&&['sst_report','calendar','ops','ps_overlay'].includes(activeTab))render();
  if(old!==lang&&activeTab==='ps_booking'){
+   if(ps_av==='panel')psRPanel();
    const voiceCard=document.querySelector('#ps-vStation .mde-ps-voice-settings');
    if(voiceCard)voiceCard.outerHTML=psVoiceSettingsCard();
  }
