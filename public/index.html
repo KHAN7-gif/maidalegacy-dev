@@ -12543,6 +12543,7 @@ function buildInsightPanel(){
 // Graf trend (SVG tulen)
 function buildTrendChart(featured=false){
   const en=featured&&mdeFinanceLang==='en';
+  const palette=featured?{inc:'#bf4819',exp:'#257249',untung:'#ac1c6e'}:{inc:'#e11d74',exp:'#111827',untung:'#16a34a'};
   const rows = monthlySeries();
   if(!rows.length) return '';
   const W=680, H=260, PL=46, PR=16, PT=24, PB=34;
@@ -12579,16 +12580,16 @@ function buildTrendChart(featured=false){
     <div class="fin-card-h">${featured?(en?'Financial Performance':'Prestasi Kewangan'):'Trend Pendapatan, Perbelanjaan &amp; Untung Bersih'}
       <span class="fin-sub">(${en?({hariini:'Today','7hari':'7 Days',bulanini:'This Month','30hari':'30 Days','3bulan':'3 Months','6bulan':'6 Months','12bulan':'12 Months',semua:'All Time'}[homePeriod]||'Selected Period'):periodRange().label})</span></div>
     <div class="fin-legend">
-      <span><i style="background:#e11d74"></i> ${en?'Income':'Pendapatan'}</span>
-      <span><i style="background:#111827"></i> ${en?'Expenses':'Perbelanjaan'}</span>
-      <span><i style="background:#16a34a"></i> ${en?'Net Profit':'Untung Bersih'}</span>
+      <span><i style="background:${palette.inc}"></i> ${en?'Income':'Pendapatan'}</span>
+      <span><i style="background:${palette.exp}"></i> ${en?'Expenses':'Perbelanjaan'}</span>
+      <span><i style="background:${palette.untung}"></i> ${en?'Net Profit':'Untung Bersih'}</span>
     </div>
     <div style="overflow-x:auto">
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${featured?'405':'520'}px;height:auto;display:block">
         ${gridY}${labelX}
-        ${garis('exp','#111827',2)}
-        ${garis('inc','#e11d74',2.5)}
-        ${garis('untung','#16a34a',2)}
+        ${garis('exp',palette.exp,2)}
+        ${garis('inc',palette.inc,2.5)}
+        ${garis('untung',palette.untung,2)}
       </svg>
     </div>
   </div>`;
