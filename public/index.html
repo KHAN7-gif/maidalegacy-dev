@@ -12576,7 +12576,7 @@ function buildTrendChart(featured=false){
       font-size="10.5" fill="#64748b">${r.label}</text>`).join('');
 
   return `<div class="fin-card">
-    <div class="fin-card-h">${featured?(en?'Income Trend':'Trend Pendapatan'):'Trend Pendapatan, Perbelanjaan &amp; Untung Bersih'}
+    <div class="fin-card-h">${featured?(en?'Financial Performance':'Prestasi Kewangan'):'Trend Pendapatan, Perbelanjaan &amp; Untung Bersih'}
       <span class="fin-sub">(${en?({hariini:'Today','7hari':'7 Days',bulanini:'This Month','30hari':'30 Days','3bulan':'3 Months','6bulan':'6 Months','12bulan':'12 Months',semua:'All Time'}[homePeriod]||'Selected Period'):periodRange().label})</span></div>
     <div class="fin-legend">
       <span><i style="background:#e11d74"></i> ${en?'Income':'Pendapatan'}</span>
