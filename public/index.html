@@ -3503,6 +3503,19 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 .mde-sst-kpis strong{font-size:clamp(11px,1.6vw,17px);white-space:nowrap}.mde-sst-kpis small{display:block;margin-top:4px;color:#b8c9dd;font-size:10px;line-height:1.25}.mde-sst-kpi-0{color:#6ee7a4}.mde-sst-kpi-1{color:#ffd15d}.mde-sst-kpi-2{color:#ffa1a9}
 .mde-sst-grid{overflow-x:auto}.mde-sst-grid .sst-table{min-width:470px}.mde-sst-grid .sst-table tbody th{font-size:12px;white-space:nowrap;background:transparent}.mde-sst-tax{color:#ffd15d!important;font-weight:700}.mde-sst-missing{color:#9db0c2!important;font-style:italic}.mde-sst-total{background:#fbbf2423;font-weight:800}.mde-sst-notes p{color:#adbed2;font-size:10px;margin:7px 0 0}
 @media(max-width:390px){.mde-sst-toolbar{gap:6px}.mde-sst-toolbar button{margin-left:0}.mde-sst-kpis{padding:9px 4px;gap:3px}}
+
+.mde-sst-reconcile{margin:0 12px 12px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--t1);overflow:hidden}
+.mde-sst-reconcile summary{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;padding:12px;cursor:pointer;list-style:none}
+.mde-sst-reconcile summary::-webkit-details-marker{display:none}
+.mde-sst-reconcile summary::after{content:'›';margin-left:3px;font-size:19px;color:var(--t2)}
+.mde-sst-reconcile[open] summary::after{transform:rotate(90deg)}
+.mde-sst-reconcile summary strong{display:block;font-size:14px}.mde-sst-reconcile summary small{display:block;margin-top:3px;color:var(--t2);font-size:11px}
+.mde-sst-recon-count{margin-left:auto;font-size:11px;color:var(--t2);font-weight:700}
+.mde-sst-recon-count.warn,.mde-sst-recon-badge.review{color:#7b3d00;background:#fff0cf;border-radius:7px;padding:4px 7px}
+.mde-sst-recon-body{padding:0 12px 12px}.mde-sst-recon-body p{font-size:11px;color:var(--t2);line-height:1.4;margin:8px 0 0}
+.mde-sst-reconcile table{width:100%;min-width:605px;border-collapse:collapse;font-size:12px;text-align:left}
+.mde-sst-reconcile th,.mde-sst-reconcile td{border-bottom:1px solid var(--border);padding:8px;white-space:nowrap}.mde-sst-reconcile thead th{color:var(--t2);font-size:11px}
+.mde-sst-recon-badge{font-weight:700}.mde-sst-recon-badge.equal{color:#17665b}
 </style>
 <script>
 // ================================================================
@@ -11059,6 +11072,36 @@ function mdeSstNotes(v){
  const l=v.l;return '<p>'+l('* Where both sources have rental recorded, the estimate uses the higher monthly amount (existing rule). Review both sources before relying on the total.','* Jika kedua-dua sumber ada rekod sewaan, anggaran guna amaun bulanan yang lebih tinggi (kaedah sedia ada). Semak kedua-dua sumber sebelum guna jumlah ini.')+'</p>'+
  '<p>'+l('Internal estimate based on available records; not an official SST filing.','Anggaran dalaman berdasarkan rekod yang ada; bukan penyata SST rasmi.')+'</p>';
 }
+
+function mdeSstCompareSources(row){
+  const booking=Math.round(row.psBkAmt*100);
+  const manual=Math.round(row.txSewaan*100);
+  if(booking===0&&manual===0)return {key:'none',distance:0};
+  if(booking===0)return {key:'manual',distance:0};
+  if(manual===0)return {key:'booking',distance:0};
+  const distance=Math.abs(booking-manual)/100;
+  return {key:distance?'review':'equal',distance};
+}
+function mdeSstReconcile(v){
+  const {l,rows,names,fmt}=v;
+  const labels={
+    review:l('Amounts differ','Amaun berbeza'),
+    equal:l('Amounts match','Amaun sama'),
+    manual:l('Manual only','Manual sahaja'),
+    booking:l('Booking only','Booking sahaja')
+  };
+  const tracked=rows.map((r,i)=>({r,i,...mdeSstCompareSources(r)})).filter(x=>x.key!=='none');
+  const flags=tracked.filter(x=>x.key==='review').length;
+  const summary=flags?flags+' '+l(flags===1?'month to review':'months to review','bulan perlu disemak'):l('No differences between dual-source months','Tiada beza bagi bulan dengan dua sumber');
+  const headers=[l('Month','Bulan'),'PS Booking',l('Manual rental','Sewaan manual'),l('Difference','Beza'),l('Amount used','Amaun digunakan'),l('Check result','Hasil semakan')];
+  return '<details class="mde-sst-reconcile" id="mde-sst-reconcile"><summary><div><strong>'+l('Compare rental sources','Semak sumber sewaan')+'</strong><small>'+l('PS Booking vs. manual transactions','PS Booking berbanding transaksi manual')+'</small></div><span class="mde-sst-recon-count'+(flags?' warn':'')+'">'+(tracked.length?summary:l('No rental records','Tiada rekod sewaan'))+'</span></summary>'+
+    '<div class="mde-sst-recon-body">'+(tracked.length?
+    '<div class="mde-sst-grid"><table><thead><tr>'+headers.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+
+    tracked.map(({r,i,key,distance})=>'<tr'+(key==='review'?' class="needs-review"':'')+'><th scope="row">'+names[i]+' '+v.selected+'</th><td>'+fmt(r.psBkAmt)+'</td><td>'+fmt(r.txSewaan)+'</td><td>'+(key==='booking'||key==='manual'?'—':fmt(distance))+'</td><td>'+fmt(r.psTotal)+'</td><td><span class="mde-sst-recon-badge '+key+'">'+labels[key]+'</span></td></tr>').join('')+'</tbody></table></div>':
+     '<p>'+l('No PS rental records for the selected year.','Tiada rekod sewaan PS untuk tahun dipilih.')+'</p>')+
+    '<p>'+l('A difference is a prompt to check the records, not proof of a duplicate. The existing SST calculation is unchanged.','Beza hanya tanda untuk semak rekod, bukan bukti rekod berganda. Kiraan SST sedia ada tidak berubah.')+'</p></div></details>';
+}
+
 function renderSstReport(){
   const v=mdeSstView(),{l,selected,years,period,fmt,total,coverage,n}=v;
   const rate=new Intl.NumberFormat(mdeFinanceLang==='en'?'en-MY':'ms-MY',{style:'percent'}).format(MDE_SST_RATE);
@@ -11079,6 +11122,7 @@ function renderSstReport(){
       <div class="mde-sst-grid">${mdeSstTable(v)}</div>
       <div class="mde-sst-notes">${mdeSstNotes(v)}</div>
     </section>
+    ${mdeSstReconcile(v)}
     <div class="mde-sst-backup" style="margin:0 12px 24px;background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--border)">
       <div style="font-size:13px;font-weight:800;margin-bottom:12px">${l('Backup & Reports','Backup & Laporan')}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
