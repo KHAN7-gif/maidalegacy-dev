@@ -3778,6 +3778,48 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-rec .rec-wrap-card{max-height:clamp(230px,56dvh,670px)}
 }
 @media(min-width:1050px) and (max-width:1150px){#root .mde-rec-filters{column-gap:7px}}
+
+#root .mde-ops{min-width:0;padding:0 clamp(12px,1.6vw,24px) 16px;color:#272830;font-variant-numeric:tabular-nums}
+#root .mde-op-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:#525761}
+#root .mde-op-head b{display:inline-block;margin-left:5px;font-weight:750;color:#34363d}
+#root .mde-op-link{padding:8px 12px;border:0;border-radius:99px;background:#292a2e;color:#fff;font:750 12px system-ui;cursor:pointer}
+#root .mde-op-link span{margin-left:4px}
+#root .mde-op-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#root .mde-op-kpi{display:grid;align-content:start;gap:4px;min-width:0;padding:10px 12px;border-radius:15px;background:#e4e5e8;overflow-wrap:anywhere;color:#272830}
+#root .mde-op-kpi span{font-size:11px;font-weight:750}
+#root .mde-op-kpi strong{font-size:clamp(19px,2.15vw,31px);line-height:1.1;font-weight:850;letter-spacing:-.045em}
+#root .mde-op-kpi small{font-size:11px;color:#4c5059;line-height:1.25}
+#root .mde-op-active{color:#17653c}
+#root .mde-op-bookings{color:#334d72}
+#root .mde-op-revenue{background:#f4e3ef;color:#93216a}
+#root .mde-op-layout,#root .mde-op-column{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-content:start;min-width:0}
+#root .mde-op-card{min-width:0;background:#e4e5e8;border-radius:18px;padding:12px}
+#root .mde-op-card-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 9px;margin-bottom:8px}
+#root .mde-op-card-head h2{margin:0;padding:0;font-size:16px;color:#24252b;font-weight:850;letter-spacing:-.025em}
+#root .mde-op-card-head>span{font-size:11px;font-weight:650;color:#525761}
+#root .mde-op-card-head select{background:#f7f7f9;color:#33363e;border:1px solid #ced3da;border-radius:9px;padding:5px 8px;max-width:100%;font-size:12px}
+#root .mde-op-usage{display:grid;gap:5px}
+#root .mde-op-usage-row{min-width:0;border-radius:9px;padding:7px 8px;background:#f7f7f9}
+#root .mde-op-amount,#root .mde-op-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px 7px;color:#2d343c;font-size:12px}
+#root .mde-op-caption{margin-top:5px;color:#535a65;font-size:11px}
+#root .mde-op-track{height:5px;background:#dadde3;border-radius:99px;overflow:hidden;margin-top:5px}
+#root .mde-op-track i{height:100%;display:block;border-radius:99px}
+#root .mde-op-summary{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;font-size:11px}
+#root .mde-op-summary>*{padding:4px 7px;border-radius:99px;background:#f7f7f9}
+#root .mde-op-table{overflow:auto;border-radius:10px;background:#f8f8fa;max-height:clamp(170px,33dvh,370px)}
+#root .mde-op-table table{min-width:338px;margin:0;border-collapse:separate;border-spacing:0}
+#root .mde-op-table th{position:sticky;top:0;background:#f3f4f6;z-index:1}
+#root .mde-op-table :is(td,th){padding:6px 7px}
+#root .mde-op-type{display:inline-block;border-radius:99px;padding:3px 6px;font-size:10px;font-weight:750}
+#root .mde-op-hist{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:94px}
+#root .mde-op-hist>div{display:grid;grid-template-rows:1fr 12px;align-items:end;min-width:0;font-size:9px;color:#585e67}
+#root .mde-op-hist i{height:var(--fill);min-height:2px;background:#c0a5be;border-radius:10px 10px 2px 2px}
+#root .mde-op-hist i.peak{background:#93216a}
+#root .mde-op-empty{padding:12px 8px;border-radius:9px;background:#f7f7f9;font-size:12px;color:#505560}
+#root .mde-op-ins{display:grid;margin:0;gap:4px}
+#root .mde-op-ins>div{display:flex;align-items:baseline;gap:4px 8px;justify-content:space-between;flex-wrap:wrap;font-size:11px;background:#f7f7f9;border-radius:8px;padding:5px 7px}
+#root .mde-op-ins dd{margin:0;font-weight:800;overflow-wrap:anywhere}
+@media(min-width:900px){#root .mde-op-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#root .mde-op-layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}#root .mde-op-usage:has(.mde-op-caption){grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script>
 // ================================================================
@@ -13354,7 +13396,7 @@ function setMdeFinanceLang(lang,trigger){
  detailed=document.querySelector('.mde-fin-scope .mde-show-legacy[aria-expanded=true]');
  mdeFinanceLang=lang;
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
- if(old!==lang&&['sst_report','calendar'].includes(activeTab))render();
+ if(old!==lang&&['sst_report','calendar','ops'].includes(activeTab))render();
  if(old!==lang&&activeTab==='record'){
    const ids=['fFrom','fTo','fType','fCat','fMonth','fYear'];
    const draft=ids.map(id=>document.getElementById(id)?.value);
@@ -13419,6 +13461,9 @@ let opsBulan = '';
 window.setOpsBulan = function(v){ opsBulan = v; render(); };
 
 function renderOpsDashboard(){
+  const en=mdeFinanceLang==='en', l=(a,b)=>en?a:b;
+  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const pct=v=>Math.max(0,Math.min(100,Number(v)||0));
   const hariIni = (typeof psMyToday==='function') ? psMyToday() : new Date().toISOString().slice(0,10);
   const bks = (typeof ps_bks!=='undefined' && Array.isArray(ps_bks)) ? ps_bks : [];
   const sts = (typeof psActiveStations==='function') ? psActiveStations() : [];
@@ -13452,7 +13497,7 @@ function renderOpsDashboard(){
   if(!bulanAda.includes(opsBulan)) bulanAda.push(opsBulan);
   bulanAda.sort().reverse();
   const dalamBulan = b => b.date && b.date.slice(0,7)===opsBulan;
-  const NB = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+  const NB=l(['January','February','March','April','May','June','July','August','September','October','November','December'],['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember']);
   const _by = opsBulan.split('-');
   const bulanLbl = NB[(+_by[1])-1] + ' ' + _by[0];
   const hariDlmBulan = new Date(+_by[0], +_by[1], 0).getDate();
@@ -13482,139 +13527,69 @@ function renderOpsDashboard(){
 
   const rm = n => 'RM'+(+n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
 
-  const kpi = (t,v,ic,warna,bg,sub) => `
-    <div class="fin-kpi">
-      <div class="fin-kpi-l">
-        <div class="fin-kpi-t">${t}</div>
-        <div class="fin-kpi-v" style="color:${warna}">${v}</div>
-        ${sub?`<div class="fin-kpi-d"><span>${sub}</span></div>`:''}
-      </div>
-      <div class="fin-kpi-ic" style="background:${bg}">${ic}</div>
-    </div>`;
-
-  return `<div class="fin-wrap">
-    <div class="fin-head">
-      <div>
-        <div class="fin-title" data-mde-legacy-page-title>📡 Dashboard Operasi</div>
-        <div class="fin-desc">Prestasi station &amp; operasi harian · ${hariIni}</div>
-      </div>
-      <button class="fin-pb on" onclick="switchTab('ps_booking')">🎮 Buka PS Booking →</button>
+  const hours=l('h','j'), peak=jamSibuk<0?'—':String(jamSibuk).padStart(2,'0')+':00';
+  const occupancy=sts.length?(aktif.length/sts.length*100).toFixed(0):0;
+  const kpi=(key,title,value,caption)=>`<div class="mde-op-kpi mde-op-${key}"><span>${title}</span><strong>${value}</strong><small>${caption}</small></div>`;
+  const head=(title,sub='')=>`<div class="mde-op-card-head"><h2>${title}</h2>${sub?`<span>${sub}</span>`:''}</div>`;
+  const track=(v,color)=>`<div class="mde-op-track"><i style="width:${pct(v)}%;background:${color}"></i></div>`;
+  const payNames={cash:l('Cash','Tunai'),qr:'QR',fpx:'FPX'},payColors={cash:'#257249',qr:'#93216a',fpx:'#425775'};
+  const monthOptions=bulanAda.map(m=>{const p=m.split('-');return `<option value="${esc(m)}"${m===opsBulan?' selected':''}>${NB[(+p[1])-1]} ${esc(p[0])}</option>`;}).join('');
+  return `<div class="fin-wrap mde-ops">
+    <div class="mde-op-head">
+      <span>${l('Daily station activity','Aktiviti stesen harian')} <b>${esc(hariIni)}</b></span>
+      ${canAccess('ps_booking')?`<button type="button" class="mde-op-link" onclick="switchTab('ps_booking')">${l('Open PS Booking','Buka PS Booking')} <span aria-hidden="true">›</span></button>`:''}
     </div>
-
-    <div class="fin-kpis">
-      ${kpi('Station Aktif', aktif.length+' / '+sts.length, '👥','#16a34a','#dcfce7',
-            sts.length?((aktif.length/sts.length*100).toFixed(0)+'% digunakan'):'')}
-      ${kpi('Booking Hari Ini', hariBks.length, '📅','#2563eb','#dbeafe', jamMain+' jam kesemuanya')}
-      ${kpi('Hasil Hari Ini', rm(hasil), '💰','#e11d74','#fce7f3','Purata '+rm(purata)+' / booking')}
-      ${kpi('Waktu Paling Sibuk', String(jamSibuk).padStart(2,'0')+':00', '⏰','#ea580c','#fff7ed', jamMaks+' booking ('+bulanLbl+')')}
-    </div>
-
-    <div class="fin-2col">
-      <div>
-        <div class="fin-card">
-          <div class="fin-card-h">🎯 Penggunaan Mengikut Jenis <span class="fin-sub">(hari ini)</span></div>
-          ${perJenis.map(j=>{const cc=col(j.t);return `
-            <div style="margin-bottom:14px">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                <div style="display:flex;align-items:center;gap:7px">
-                  <span style="font-size:15px">${ico(j.t)}</span>
-                  <span style="font-size:13px;font-weight:800;color:${cc.tx}">${j.t}</span>
-                  <span style="font-size:11px;color:var(--t3)">${j.aktif}/${j.jumStation} aktif</span>
-                </div>
-                <div style="font-size:12.5px;font-weight:800;color:${cc.tx}">${rm(j.hasil)}</div>
-              </div>
-              <div style="height:9px;background:#f1f5f9;border-radius:99px;overflow:hidden">
-                <div style="height:100%;width:${j.guna.toFixed(1)}%;background:${cc.bd};border-radius:99px;transition:width .5s"></div>
-              </div>
-              <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10.5px;color:var(--t3)">
-                <span>${j.booking} booking</span><span>${j.guna.toFixed(0)}% penggunaan</span>
-              </div>
-            </div>`;}).join('')}
-        </div>
-
-        <div class="fin-card">
-          <div class="fin-card-h" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-            <span>🏆 Prestasi Station <span class="fin-sub">(${bulanLbl})</span></span>
-            <select class="ops-msel" onchange="setOpsBulan(this.value)">
-              ${bulanAda.map(m=>{const p=m.split('-');return `<option value="${m}"${m===opsBulan?' selected':''}>${NB[(+p[1])-1]} ${p[0]}</option>`;}).join('')}
-            </select>
+    <section class="mde-op-kpis" aria-label="${l('Operational summary','Ringkasan operasi')}">
+      ${kpi('active',l('Active Stations','Stesen Aktif'),aktif.length+' / '+sts.length,occupancy+'% '+l('in use','digunakan'))}
+      ${kpi('bookings',l('Bookings Today','Tempahan Hari Ini'),hariBks.length,jamMain+' '+l('hours played','jam permainan'))}
+      ${kpi('revenue',l('Revenue Today','Hasil Hari Ini'),rm(hasil),l('Average per booking','Purata setiap tempahan')+' '+rm(purata))}
+      ${kpi('peak',l('Peak Hour','Waktu Puncak'),peak,jamSibuk<0?l('No bookings this month','Tiada tempahan bulan ini'):`${jamMaks} ${l('bookings','tempahan')} · ${bulanLbl}`)}
+    </section>
+    <div class="mde-op-layout">
+      <div class="mde-op-column">
+        <section class="mde-op-card">
+          ${head(l('Usage by Type','Penggunaan Mengikut Jenis'),l('Today','Hari ini'))}
+          <div class="mde-op-usage">${perJenis.map(j=>{const cc=col(j.t);return `<div class="mde-op-usage-row">
+            <div class="mde-op-amount"><strong>${j.t}</strong><b>${rm(j.hasil)}</b></div>
+            ${track(j.guna,cc.bd)}
+            <div class="mde-op-caption"><span>${j.aktif}/${j.jumStation} ${l('active','aktif')}</span><span>${j.booking} ${l('bookings','tempahan')} · ${j.guna.toFixed(0)}%</span></div>
+          </div>`;}).join('')}</div>
+        </section>
+        <section class="mde-op-card">
+          <div class="mde-op-card-head"><h2>${l('Station Performance','Prestasi Stesen')}</h2>
+            <select class="ops-msel" onchange="setOpsBulan(this.value)" aria-label="${l('Report month','Bulan laporan')}">${monthOptions}</select>
           </div>
-          <div class="ops-msum">
-            <span>📅 1–${hariDlmBulan} ${NB[(+_by[1])-1]}</span>
-            <span>🎮 ${bulanJumBk} booking</span>
-            <span>💰 ${rm(bulanJumHasil)}</span>
-          </div>
-          <div style="overflow-x:auto">
+          <div class="mde-op-summary"><span>1–${hariDlmBulan} ${NB[(+_by[1])-1]}</span><span>${bulanJumBk} ${l('bookings','tempahan')}</span><strong>${rm(bulanJumHasil)}</strong></div>
+          <div class="mde-op-table" tabindex="0" aria-label="${l('Station performance table','Jadual prestasi stesen')}">
             <table class="fin-tbl">
-              <thead><tr><th>Station</th><th>Jenis</th><th>Booking</th><th>Jam</th><th>Hasil</th></tr></thead>
-              <tbody>
-                ${perStation.map(x=>{const cc=col(x.s.type);return `<tr>
-                  <td>${x.s.name||('Station '+x.s.id)}</td>
-                  <td style="text-align:left">
-                    <span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;
-                      background:${cc.bg};color:${cc.tx};font-size:10.5px;font-weight:800">${ico(x.s.type)} ${x.s.type}</span>
-                  </td>
-                  <td>${x.bil}</td>
-                  <td>${x.jam}j</td>
-                  <td style="font-weight:700">
-                    ${rm(x.hasil)}
-                    <div style="height:4px;background:#f1f5f9;border-radius:99px;margin-top:4px;min-width:56px">
-                      <div style="height:100%;width:${(x.hasil/hasilMaks*100).toFixed(0)}%;background:${cc.bd};border-radius:99px"></div>
-                    </div>
-                  </td></tr>`;}).join('')
-                || '<tr><td colspan="6" style="text-align:center;padding:22px;color:var(--t3)">Tiada rekod</td></tr>'}
-              </tbody>
+              <thead><tr><th>${l('Station','Stesen')}</th><th>${l('Type','Jenis')}</th><th>${l('Bookings','Tempahan')}</th><th>${l('Hours','Jam')}</th><th>${l('Revenue','Hasil')}</th></tr></thead>
+              <tbody>${perStation.map(x=>{const cc=col(x.s.type);return `<tr><td>${esc(x.s.name||l('Station ','Stesen ')+x.s.id)}</td><td><span class="mde-op-type" style="background:${cc.bg};color:${cc.tx}">${esc(x.s.type)}</span></td><td>${x.bil}</td><td>${x.jam}${hours}</td><td><b>${rm(x.hasil)}</b>${track(x.hasil/hasilMaks*100,cc.bd)}</td></tr>`;}).join('')||`<tr><td colspan="5">${l('No stations to show','Tiada stesen untuk dipaparkan')}</td></tr>`}</tbody>
             </table>
           </div>
-        </div>
+        </section>
       </div>
-
-      <div>
-        <div class="fin-card">
-          <div class="fin-card-h">⏰ Corak Waktu Sibuk <span class="fin-sub">(${bulanLbl})</span></div>
-          <div style="display:flex;align-items:flex-end;gap:2px;height:110px;padding-top:6px">
-            ${jamKira.map((n,h)=>{
-              const tg = jamMaks?Math.max(2,(n/jamMaks)*96):2;
-              const pk = n===jamMaks && n>0;
-              return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px" title="${String(h).padStart(2,'0')}:00 — ${n} booking">
-                <div style="width:100%;height:${tg}px;border-radius:3px 3px 0 0;
-                  background:${pk?'#e11d74':(n>0?'#fbcfe8':'#f1f5f9')}"></div>
-                ${h%6===0?`<span style="font-size:8.5px;color:var(--t3)">${h}</span>`:'<span style="font-size:8.5px">&nbsp;</span>'}
-              </div>`;}).join('')}
-          </div>
-          <div style="font-size:11.5px;color:var(--t2);margin-top:9px">
-            Puncak pada <b>${String(jamSibuk).padStart(2,'0')}:00</b> — rancang staf pada waktu ini.
-          </div>
-        </div>
-
-        <div class="fin-card">
-          <div class="fin-card-h">💳 Kaedah Bayaran <span class="fin-sub">(hari ini)</span></div>
-          ${bayarJum>0 ? Object.entries(bayar).map(([k,v])=>{
-            const w={cash:'#16a34a',qr:'#7c3aed',fpx:'#2563eb'}[k];
-            const n={cash:'💵 Tunai',qr:'📱 QR',fpx:'🏦 FPX'}[k];
-            const p=(v/bayarJum*100);
-            return `<div style="margin-bottom:11px">
-              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
-                <span style="font-weight:700">${n}</span>
-                <span style="font-weight:800;color:${w}">${rm(v)}</span>
-              </div>
-              <div style="height:7px;background:#f1f5f9;border-radius:99px;overflow:hidden">
-                <div style="height:100%;width:${p}%;background:${w};border-radius:99px"></div>
-              </div>
-            </div>`;}).join('')
-            : '<div style="text-align:center;padding:22px;color:var(--t3);font-size:12.5px">Tiada bayaran hari ini</div>'}
-        </div>
-
-        <div class="fin-card">
-          <div class="fin-card-h">⚡ Ringkasan Pantas</div>
-          <div class="fin-ins">
-            <div class="fin-ins-r"><span class="fin-ins-i">🎮</span><span>Jumlah station aktif: <b>${sts.length}</b></span></div>
-            <div class="fin-ins-r"><span class="fin-ins-i">⏱</span><span>Jam permainan hari ini: <b>${jamMain} jam</b></span></div>
-            <div class="fin-ins-r"><span class="fin-ins-i">💰</span><span>Purata setiap booking: <b>${rm(purata)}</b></span></div>
-            <div class="fin-ins-r"><span class="fin-ins-i">📊</span><span>Kadar penggunaan: <b>${sts.length?(aktif.length/sts.length*100).toFixed(0):0}%</b></span></div>
-            ${perStation.length?`<div class="fin-ins-r"><span class="fin-ins-i">🏆</span><span>Station terbaik: <b>${perStation[0].s.name||('Station '+perStation[0].s.id)}</b> (${rm(perStation[0].hasil)})</span></div>`:''}
-          </div>
-        </div>
+      <div class="mde-op-column">
+        <section class="mde-op-card">
+          ${head(l('Peak Hours','Corak Waktu Puncak'),bulanLbl)}
+          ${jamSibuk<0?`<div class="mde-op-empty">${l('No bookings for the selected month.','Tiada tempahan untuk bulan dipilih.')}</div>`:`
+            <div class="mde-op-hist" role="img" aria-label="${l('Peak at','Puncak pada')} ${peak}">
+              ${jamKira.map((n,h)=>`<div title="${String(h).padStart(2,'0')}:00 · ${n} ${l('bookings','tempahan')}"><i class="${n===jamMaks?'peak':''}" style="--fill:${(n/jamMaks*100).toFixed(1)}%"></i><span>${h%6===0?String(h).padStart(2,'0'):'&nbsp;'}</span></div>`).join('')}
+            </div><div class="mde-op-caption"><span>${l('Peak at','Puncak pada')} <b>${peak}</b></span><span>${jamMaks} ${l('bookings','tempahan')}</span></div>`}
+        </section>
+        <section class="mde-op-card">
+          ${head(l('Payment Methods','Kaedah Bayaran'),l('Today','Hari ini'))}
+          ${bayarJum>0?`<div class="mde-op-usage">${Object.entries(bayar).map(([key,v])=>`<div class="mde-op-usage-row"><div class="mde-op-amount"><strong>${payNames[key]}</strong><b>${rm(v)}</b></div>${track(v/bayarJum*100,payColors[key])}</div>`).join('')}</div>`:`<div class="mde-op-empty">${l('No payments today.','Tiada bayaran hari ini.')}</div>`}
+        </section>
+        <section class="mde-op-card">
+          ${head(l('Quick Insights','Ringkasan Pantas'))}
+          <dl class="mde-op-ins">
+            <div><dt>${l('Stations available','Jumlah stesen aktif')}</dt><dd>${sts.length}</dd></div>
+            <div><dt>${l('Play time today','Masa permainan hari ini')}</dt><dd>${jamMain}${hours}</dd></div>
+            <div><dt>${l('Average booking','Purata tempahan')}</dt><dd>${rm(purata)}</dd></div>
+            <div><dt>${l('Current usage','Penggunaan semasa')}</dt><dd>${occupancy}%</dd></div>
+            ${perStation[0]?.bil?`<div><dt>${l('Top station this month','Stesen terbaik bulan pilihan')}</dt><dd>${esc(perStation[0].s.name||l('Station ','Stesen ')+perStation[0].s.id)} · ${rm(perStation[0].hasil)}</dd></div>`:''}
+          </dl>
+        </section>
       </div>
     </div>
   </div>`;
