@@ -3474,6 +3474,25 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 @media(max-width:340px){#appBar .app-bar-acts{gap:3px!important}#appBar .mde-app-lang button{min-width:27px}}
 </style>
 
+<style id="mde-page-title-v1">
+#root>.mde-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0;padding:0 12px 9px;margin:0;flex:none}
+.mde-page-title,.mde-fin-scope .mde-fin-title-mobile{font-family:Arial,sans-serif;font-size:clamp(30px,7.1vw,44px);line-height:1.04;letter-spacing:-.06em;color:#50535b;font-weight:500;overflow-wrap:anywhere}
+h1.mde-page-title{margin:0;padding:0;min-width:0}
+.mde-page-title strong,.mde-fin-scope .mde-fin-title-mobile strong{color:#151517;font-weight:650}
+.mde-page-head>.mde-app-lang{display:none}
+#root:has(>.mde-page-head) [data-mde-legacy-page-title],#root:has(>.mde-page-head) .sec-hdr:has(>[data-mde-legacy-page-title]:only-child),#root:has(>.mde-page-head) .tb-row1:has(>[data-mde-legacy-page-title]:only-child){display:none!important}
+#root:has(>.mde-page-head) .tb-row1:has(>[data-mde-legacy-page-title])>button,#root:has(>.mde-page-head) .tb-row1:has(>[data-mde-legacy-page-title])>.nav-pill{margin-left:auto}
+@media(min-width:1024px){
+ #root>.mde-page-head{padding:0 0 12px}
+ .mde-page-title{font-size:clamp(38px,4.8vw,72px);line-height:1.02}
+ .mde-page-head>.mde-app-lang{display:inline-flex}
+}
+@media(max-width:1023px){
+ #root>.mde-page-head{padding:10px 13px 9px}
+ .mde-fin-scope .mde-fin-title-mobile{display:inline}
+}
+@media(prefers-contrast:more){.mde-page-title,.mde-fin-scope .mde-fin-title-mobile{color:#34373d}}
+</style>
 <script>
 // ================================================================
 //  BACKEND API CONFIG & CLOUD SYNC (self-hosted on Hostinger)
@@ -4960,7 +4979,7 @@ function renderAnalytic() {
   return `
     <div class="top-bar" style="position:sticky;top:0;z-index:40">
       <div class="tb-row1">
-        <div style="font-size:15px;font-weight:900;color:var(--t1)">📊 Analitik</div>
+        <div style="font-size:15px;font-weight:900;color:var(--t1)" data-mde-legacy-page-title>📊 Analitik</div>
         <div class="nav-pill" style="cursor:default">
           <select id="anlMSel" style="background:transparent;border:none;color:var(--p);font-weight:800;font-size:13px;font-family:inherit;outline:none;cursor:pointer">${mSel2}</select>
           <select id="anlYSel" style="background:transparent;border:none;color:var(--p);font-weight:800;font-size:13px;font-family:inherit;outline:none;cursor:pointer">${ySel2}</select>
@@ -5115,7 +5134,7 @@ function renderRecord() {
   const mNames=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
 
   return `<div class="rec-wrap">
-    <div class="sec-hdr" style="padding-top:16px"><span class="sec-title">📋 List of Records</span></div>
+    <div class="sec-hdr" style="padding-top:16px"><span class="sec-title" data-mde-legacy-page-title>📋 List of Records</span></div>
     <div class="filter-card">
       <div class="fg">
         <div class="fi"><label>FROM</label><input type="date" id="fFrom" class="fi-in" value="${recF.from}"></div>
@@ -5915,7 +5934,7 @@ function renderDocuments() {
     </div>`;
   }).join('') : `<div class="dok-empty"><div class="dok-empty-ico">${dokStatusFilter!=='all'?DOC_STATUSES[dokStatusFilter]?.icon:DOK_TYPES[dokActiveType].icon}</div><div style="font-size:14px;font-weight:700">Tiada dokumen ${dokStatusFilter!=='all'?DOC_STATUSES[dokStatusFilter]?.lbl:DOK_TYPES[dokActiveType].lbl}</div><div style="font-size:12px;margin-top:6px;color:var(--t3)">${dokStatusFilter!=='all'?'Cuba tukar filter status':'Klik + untuk buat baru'}</div></div>`;
 
-  return `<div class="top-bar" style="position:sticky;top:0;z-index:40"><div class="tb-row1"><div style="font-size:15px;font-weight:900">📄 Dokumen</div><button class="btn btn-p sm" onclick="newDoc()">+ Baru</button></div></div>
+  return `<div class="top-bar" style="position:sticky;top:0;z-index:40"><div class="tb-row1"><div style="font-size:15px;font-weight:900" data-mde-legacy-page-title>📄 Dokumen</div><button class="btn btn-p sm" onclick="newDoc()">+ Baru</button></div></div>
     <div class="dok-tabs">${typeTabs}</div>
     <div class="doc-summary-row" style="padding-top:4px">${statusSummary}</div>
     <div class="status-filter-row">${statusFilters}</div>
@@ -7383,7 +7402,7 @@ function renderGaji(){
 
   var activeType = gajiFilter.type;
   var html = ''
-   +'<div class="top-bar" style="position:sticky;top:0;z-index:40"><div class="tb-row1"><div style="font-size:15px;font-weight:900">💼 Rekod Gaji</div><button class="btn btn-p sm" onclick="gajiNew()">＋ Rekod Gaji</button></div></div>'
+   +'<div class="top-bar" style="position:sticky;top:0;z-index:40"><div class="tb-row1"><div style="font-size:15px;font-weight:900" data-mde-legacy-page-title>💼 Rekod Gaji</div><button class="btn btn-p sm" onclick="gajiNew()">＋ Rekod Gaji</button></div></div>'
    +'<div style="padding-bottom:80px">'
    // Summary
    +'<div class="gaji-summary">'
@@ -7721,7 +7740,7 @@ function renderSyer(){
   return `
   <div class="top-bar" style="position:sticky;top:0;z-index:40">
     <div class="tb-row1">
-      <div style="font-size:15px;font-weight:900">💰 Pembahagian Syer</div>
+      <div style="font-size:15px;font-weight:900" data-mde-legacy-page-title>💰 Pembahagian Syer</div>
     </div>
   </div>
 
@@ -9612,7 +9631,7 @@ function renderPsBooking(){
       </div>
       <!-- Header -->
       <div class="ps-hdr">
-        <div class="ps-hb"><div class="ico">🎮</div><div class="nm">PS Booking</div></div>
+        <div class="ps-hb"><div class="ico">🎮</div><div class="nm" data-mde-legacy-page-title>PS Booking</div></div>
         <div class="ps-hst">
           <div class="ps-hsp"><div style="width:7px;height:7px;border-radius:50%;background:#34c759"></div><span id="ps-hAct">0</span> Aktif</div>
           <div class="ps-hsp">🎮 <span id="ps-hPS5">0</span> PS5</div>
@@ -9823,7 +9842,7 @@ function renderPsOverlay(){
         <div class="psov-brand">
           <div class="psov-monitor" aria-hidden="true">▣</div>
           <div>
-            <h1>PS Overlay</h1>
+            <h1 data-mde-legacy-page-title>PS Overlay</h1>
             <p>PS Booking ↔ PS Overlay · Data station masa nyata</p>
           </div>
         </div>
@@ -11005,7 +11024,7 @@ function renderSstReport(){
   return`
     <div class="top-bar" style="position:sticky;top:0;z-index:40;background:var(--bg)">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px 10px">
-        <div style="font-size:18px;font-weight:900">📑 Laporan SST 6%</div>
+        <div style="font-size:18px;font-weight:900" data-mde-legacy-page-title>📑 Laporan SST 6%</div>
         <button onclick="pdfSstReport()" style="padding:8px 16px;border:none;border-radius:10px;background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">🖨️ Cetak PDF</button>
       </div>
     </div>
@@ -11413,7 +11432,7 @@ function renderTvControlModule(){
   root.innerHTML=`
     <div class="ps-wrap" style="min-height:100vh">
       <div class="ps-hdr">
-        <div class="ps-hb"><div class="ico">📺</div><div class="nm">MAIDA TV Control</div></div>
+        <div class="ps-hb"><div class="ico">📺</div><div class="nm" data-mde-legacy-page-title>MAIDA TV Control</div></div>
         <div class="ps-hst">
           <div class="ps-hsp">📺 <span id="mdeTvOnline">0</span> Online</div>
           <div class="ps-hsp">🎮 <span id="mdeTvPlaying">0</span> Playing</div>
@@ -12983,10 +13002,10 @@ function mdeTranslateUI(area,selectors){
  if(!area)return;
  const seen=new Set();
  for(const el of area.querySelectorAll(selectors)){
-   if(el.closest('.mde-fin-title-desktop,.mde-app-lang,.mde-fin-lang,[contenteditable],option,select,textarea,input'))continue;
+   if(el.closest('.mde-page-title,.mde-fin-title-mobile,.mde-fin-title-desktop,.mde-app-lang,.mde-fin-lang,[contenteditable],option,select,textarea,input'))continue;
    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
    for(let n=w.nextNode();n;n=w.nextNode()){
-     if(seen.has(n)||n.parentElement?.closest('svg,script,style,.mde-fin-title-desktop,.mde-app-lang,.mde-fin-lang,[contenteditable],option'))continue;
+     if(seen.has(n)||n.parentElement?.closest('svg,script,style,.mde-page-title,.mde-fin-title-mobile,.mde-fin-title-desktop,.mde-app-lang,.mde-fin-lang,[contenteditable],option'))continue;
      seen.add(n);
      const now=n.nodeValue,prev=MDE_APP_LANG_TEXT.get(n);
      const raw=prev&&prev.output===now?prev.raw:now,v=mdeUiWord(raw);
@@ -12995,13 +13014,44 @@ function mdeTranslateUI(area,selectors){
    }
  }
 }
+
+const MDE_ROUTE_TITLES={"home":["Tentang Aplikasi","About the App"],"ringkasan":["Ringkasan Operasi","Operations Overview"],"ops":["Dashboard Operasi","Operations Dashboard"],"calendar":["Kalendar Transaksi","Transaction Calendar"],"record":["Senarai Rekod","Transaction Records"],"analytic":["Laporan & Analitik","Reports & Analytics"],"dokumen":["Dokumen","Documents"],"settings":["Tetapan Sistem","System Settings"],"achievement":["Pencapaian","Achievements"],"sst_report":["Laporan SST","SST Report"],"pelanggan":["Senarai Pelanggan","Customer List"],"stok":["Stok","Inventory"],"staff":["Rekod Staf","Staff Records"],"gaji":["Rekod Gaji","Payroll Records"],"syer":["Pembahagian Syer","Share Distribution"],"ps_booking":["PS Booking","PS Booking"],"tv_control":["Kawalan TV","TV Control"],"ps_overlay":["PS Overlay","PS Overlay"],"finance_analytics":["Ringkasan Kewangan","Financial Overview"]};
+function mdePageTitleParts(route,lang){
+ const t=MDE_ROUTE_TITLES[route];
+ if(!t)return [];
+ const words=t[lang==='ms'?0:1].split(' ');
+ return [words[0],words.slice(1).join(' ')];
+}
+function syncMdePageTitle(root){
+ const route=activeTab, name=mdePageTitleParts(route,mdeFinanceLang);
+ if(!name.length||!root.firstElementChild)return;
+ if(route==='finance_analytics'){
+   const m=root.querySelector('.mde-fin-title-mobile');
+   if(m&&m.dataset.mdeTitleLang!==mdeFinanceLang){
+     m.dataset.mdeTitleLang=mdeFinanceLang;
+     const strong=document.createElement('strong');strong.textContent=name[0];
+     m.replaceChildren(strong,document.createTextNode(name[1]?' '+name[1]:''));
+   }
+   return;
+ }
+ let head=root.querySelector(':scope > .mde-page-head');
+ if(!head){
+   head=document.createElement('header');head.className='mde-page-head';
+   head.innerHTML='<h1 class="mde-page-title"><strong></strong><span></span></h1>'+"<div class=\"mde-app-lang\" data-mde-app-lang role=\"group\" aria-label=\"Language\"><button type=\"button\" lang=\"ms\" aria-label=\"Bahasa Melayu\" aria-pressed=\"false\" onclick=\"setMdeFinanceLang('ms',this)\">BM</button><button type=\"button\" lang=\"en\" aria-label=\"English\" aria-pressed=\"true\" onclick=\"setMdeFinanceLang('en',this)\">EN</button></div>";
+   root.prepend(head);
+ }
+ const titleKey=route+':'+mdeFinanceLang;
+ if(head.dataset.mdeTitleKey!==titleKey){
+   head.dataset.mdeTitleKey=titleKey;
+   head.querySelector('h1 strong').textContent=name[0];
+   head.querySelector('h1 span').textContent=name[1]?' '+name[1]:'';
+ }
+}
 function syncMdeAppLanguage(){
  document.documentElement.lang=mdeFinanceLang;
  const root=document.getElementById('root'),nav=document.getElementById('glassNav'),bar=document.getElementById('appBar');
  if(root){
-   if(!root.querySelector('.mde-fin-scope')&&root.firstElementChild&&!root.querySelector(':scope > .mde-global-lang-strip')){
-     const host=document.createElement('div');host.className='mde-global-lang-strip';host.innerHTML="<div class=\"mde-app-lang\" data-mde-app-lang role=\"group\" aria-label=\"Language\"><button type=\"button\" lang=\"ms\" aria-label=\"Bahasa Melayu\" aria-pressed=\"false\" onclick=\"setMdeFinanceLang('ms',this)\">BM</button><button type=\"button\" lang=\"en\" aria-label=\"English\" aria-pressed=\"true\" onclick=\"setMdeFinanceLang('en',this)\">EN</button></div>";root.prepend(host);
-   }
+   syncMdePageTitle(root);
    mdeTranslateUI(root,MDE_APP_HEADINGS);
  }
  mdeTranslateUI(document.getElementById('txModal'),'.tab-btns button');
@@ -13158,7 +13208,7 @@ function renderOpsDashboard(){
   return `<div class="fin-wrap">
     <div class="fin-head">
       <div>
-        <div class="fin-title">📡 Dashboard Operasi</div>
+        <div class="fin-title" data-mde-legacy-page-title>📡 Dashboard Operasi</div>
         <div class="fin-desc">Prestasi station &amp; operasi harian · ${hariIni}</div>
       </div>
       <button class="fin-pb on" onclick="switchTab('ps_booking')">🎮 Buka PS Booking →</button>
