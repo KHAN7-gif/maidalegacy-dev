@@ -3913,6 +3913,24 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-psov .psov-station-label{font-size:9px!important}
   #root .mde-psov .psov-countdown{font-size:11px!important}
 }
+
+/* Keep the countdown prominent and reserve yellow for the final ten minutes. */
+#root .mde-psov-free,#root .mde-psov .psov-online{--st:#17653c;--chip:#dcefe2}
+#root .mde-psov-busy,#root .mde-psov .psov-offline{--st:#a32132;--chip:#fae2e6}
+#root .mde-psov-warning,#root .mde-psov .psov-standby{--st:#695000;--chip:#ffeb99}
+#root .mde-psov .psov-card{grid-template-rows:1fr auto auto;min-height:clamp(104px,15dvh,148px)!important}
+#root .mde-psov .psov-countdown{
+  grid-column:1/-1;grid-row:3;justify-self:stretch;justify-content:center;
+  gap:6px!important;border-radius:8px;padding:5px 4px;color:var(--st);background:var(--chip);
+  font-size:clamp(17px,2vw,27px)!important;line-height:1.08;letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;
+}
+#root .mde-psov .psov-online .psov-countdown{color:var(--st)}
+#root .mde-psov .psov-countdown .mde-psov-svg{width:clamp(12px,1.4vw,17px);height:clamp(12px,1.4vw,17px)}
+#root .mde-psov .psov-standby .psov-status .psov-dot{background:#b88700}
+@media(max-width:599px){
+  #root .mde-psov .psov-countdown{font-size:clamp(15px,4.1vw,21px)!important;gap:4px!important}
+}
 </style>
 <script>
 // ================================================================
