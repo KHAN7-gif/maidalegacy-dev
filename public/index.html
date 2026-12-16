@@ -3342,8 +3342,8 @@ body.amenu-open .ps-mob-nav{ display:none !important }
  .mde-overview-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(304px,1fr);gap:16px;align-items:stretch;margin-top:14px}
  .mde-show-legacy{display:block;margin:14px 0 8px auto;background:none;border:0;color:#373942;font-weight:650;cursor:pointer}
  .mde-show-legacy[aria-expanded=false]+.mde-fin-previous{display:none}
- .mde-overview-left{display:grid;min-width:0;gap:16px;grid-template-rows:auto auto 1fr}
- .mde-net-profit{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:12px;background:#e9eaec;border-radius:18px;padding:12px 20px;color:#202124}
+ .mde-overview-left{display:grid;min-width:0;gap:16px;grid-template-rows:auto 1fr}
+ .mde-net-profit{margin-top:16px;border-top:1px solid #cacdd3;display:flex;min-width:0;align-items:center;justify-content:space-between;gap:12px;background:#e9eaec;border-radius:0;padding:12px 0 0;color:#202124}
  .mde-net-profit small{display:block;color:#565a61;font-size:11px;margin-top:3px}
  .mde-net-profit strong{font-size:clamp(19px,2vw,28px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
  .mde-net-profit .loss{color:#a13324}.mde-net-profit .gain{color:#1d5d45}
@@ -12609,6 +12609,7 @@ function buildDesktopCashBreakdown(totals,incoming){
 }
 function buildDesktopCashFlow(){
   const totals=periodStats(), today=new Date();
+  const net=Number(totals.untung)||0;
   const year=today.getFullYear(), currentMonth=today.getMonth();
   const rows=Array.from({length:12},(_,m)=>({
     label:new Date(year,m,1).toLocaleDateString('en-MY',{month:'short'}),
@@ -12636,7 +12637,7 @@ function buildDesktopCashFlow(){
     }).join('');
     return '<div class="mde-cf-view mde-cf-'+key+'"><p class="mde-cf-sub">'+(incoming?'Total inflow':'Total outflow')+' · '+({hariini:'Today','7hari':'Last 7 days',bulanini:'This month','30hari':'Last 30 days','3bulan':'Last 3 months','6bulan':'Last 6 months','12bulan':'Last 12 months',semua:'All time'}[homePeriod]||'Selected period')+'</p><div class="mde-cf-amount">'+_rmFmt(incoming?totals.inc:totals.exp)+'</div><div class="mde-cf-meta"><span>'+ ('Monthly Trend · Jan–Dec')+'</span><strong>'+ (high>0?_rmFmt(high):'No records')+'</strong></div><div class="mde-cf-plot" style="--mde-cf-count:'+monthCount+'">'+columns+'</div>'+buildDesktopCashBreakdown(totals,incoming)+'</div>';
   }).join('');
-  return '<section class="fin-card mde-desktop-cash" aria-label="Cash Flow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-inc" type="radio" value="inc" checked aria-label="Inflow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-exp" type="radio" value="exp" aria-label="Outflow"><div class="mde-cf-head"><strong>Cash Flow</strong><div class="mde-cf-pills"><label data-cf="inc" for="mde-cf-inc">Inflow</label><label data-cf="exp" for="mde-cf-exp">Outflow</label></div></div>'+views+'</section>';
+  return '<section class="fin-card mde-desktop-cash" aria-label="Cash Flow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-inc" type="radio" value="inc" checked aria-label="Inflow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-exp" type="radio" value="exp" aria-label="Outflow"><div class="mde-cf-head"><strong>Cash Flow</strong><div class="mde-cf-pills"><label data-cf="inc" for="mde-cf-inc">Inflow</label><label data-cf="exp" for="mde-cf-exp">Outflow</label></div></div>'+views+'<section class="mde-net-profit" aria-label="Net Profit"><span><b>Net Profit</b><small>Inflow minus outflow</small></span><strong class="'+(net<0?'loss':'gain')+'">'+(net<0?'−':'')+_rmFmt(Math.abs(net))+'</strong></section>'+'</section>';
 }
 // Blok penuh Analitik Kewangan
 function buildDesktopMetricBar(s=periodStats()){
@@ -12656,7 +12657,6 @@ function buildDesktopOverview(s=periodStats()){
   const now=new Date();
   const month=Number(new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',month:'numeric'}).format(now));
   const monthName=new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',month:'long'}).format(now);
-  const net=Number(s.untung)||0;
   const marks=Array.from({length:12},(_,i)=>'<i'+(i<month?' class="mde-kpi-month-active"':'')+'></i>').join('');
   const h=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const txRows=s.list.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,4);
@@ -12670,7 +12670,6 @@ function buildDesktopOverview(s=periodStats()){
   return '<div class="mde-overview-grid"><div class="mde-overview-left"><div class="mde-overview-kpis">'+
     '<section class="mde-overview-kpi in"><header>Total Inflow <i aria-hidden="true">↙</i></header><strong>'+_rmFmt(s.inc)+'</strong><span class="mde-kpi-months">'+monthName+' · month '+month+'/12<span class="mde-kpi-month-marks" aria-hidden="true">'+marks+'</span></span></section>'+
     '<section class="mde-overview-kpi out"><header>Total Outflow <i aria-hidden="true">↗</i></header><strong>'+_rmFmt(s.exp)+'</strong><span class="mde-kpi-months">Spending in selected period<i class="mde-out-line" aria-hidden="true"></i></span></section></div>'+
-    '<section class="mde-net-profit" aria-label="Net Profit"><span><b>Net Profit</b><small>Inflow minus outflow</small></span><strong class="'+(net<0?'loss':'gain')+'">'+(net<0?'−':'')+_rmFmt(Math.abs(net))+'</strong></section>'+
     '<section class="mde-overview-recent"><div class="mde-recent-head"><div><h2>Recent Transactions</h2><p>Latest activity in this period</p></div><button type="button" onclick="switchTab(\'calendar\')">View all</button></div>'+
     (rows||'<p class="mde-recent-empty">No transactions for this period.</p>')+'</section></div>'+buildDesktopCashFlow()+'</div>';
 }
