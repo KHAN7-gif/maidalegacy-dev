@@ -4163,6 +4163,18 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-ps-booking .mde-ps-head-date{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#525660}
 #root .mde-ps-booking .mde-ps-head-date input{width:clamp(105px,14vw,150px);min-width:0;padding:5px 7px;border:1px solid #d9dbe2;border-radius:8px;background:#fff;color:#272830}
 #root #ps-vStation .ps-ch h3.ps-ct{margin:0}
+
+/* One content rail for the page title, subtabs and booking cards. */
+#root:has(>.mde-ps-booking){--ps-book-edge:clamp(14px,1.65vw,24px);--ps-book-inner:clamp(12px,1.3vw,18px)}
+#root:has(>.mde-ps-booking)>.mde-page-head{padding-inline:var(--ps-book-edge)}
+#root .mde-ps-booking .ps-body{width:100%;max-width:none;min-width:0;box-sizing:border-box;padding-inline:var(--ps-book-edge);padding-top:10px}
+#root .mde-ps-booking .mde-ps-section-head{padding-inline:var(--ps-book-inner)}
+#root #ps-vList :is(.ps-list-topbar,.ps-filter-row){padding-inline:var(--ps-book-inner)}
+#root #ps-vList .mde-ps-record-hint{padding-inline:var(--ps-book-inner)!important}
+#root #ps-vList .ps-dt :is(th,td):first-child{padding-inline-start:var(--ps-book-inner)}
+#root #ps-vList .ps-dt :is(th,td):last-child{padding-inline-end:var(--ps-book-inner)}
+@media(min-width:1024px){#root .ps-wrap.mde-ps-booking .ps-subtabs{margin-inline:var(--ps-book-edge);padding-inline:0}}
+@media(max-width:450px){#root:has(>.mde-ps-booking){--ps-book-edge:11px;--ps-book-inner:10px}}
 </style>
 <script>
 // ================================================================
@@ -9757,7 +9769,7 @@ function psRList(){
           ${isAdmin?`<button class="mde-ps-post" onclick="psHantarKeTransaksi()" style="padding:7px 14px;border:none;border-radius:8px;background:linear-gradient(135deg,#007aff,#0051d5);color:#fff;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,122,255,.35);white-space:nowrap">📤 Kira &amp; Hantar</button>`:''}
         </div>
       </div>
-      ${isAdmin?`<div style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-bottom:1px solid rgba(0,122,255,.12);padding:10px 22px"><span style="font-size:11px;font-weight:700;color:#0369a1">💡 <strong>Kira &amp; Hantar</strong> — auto-rekod jumlah sewaan sebagai <em>Income · 🏪 Sewaan Station</em> ke Transaksi.</span></div>`:''}
+      ${isAdmin?`<div class="mde-ps-record-hint" style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-bottom:1px solid rgba(0,122,255,.12);padding:10px 22px"><span style="font-size:11px;font-weight:700;color:#0369a1">💡 <strong>Kira &amp; Hantar</strong> — auto-rekod jumlah sewaan sebagai <em>Income · 🏪 Sewaan Station</em> ke Transaksi.</span></div>`:''}
       <div class="ps-filter-row" style="align-items:center;flex-wrap:wrap;gap:6px">
         <span style="font-size:10px;font-weight:800;color:var(--t3);letter-spacing:.5px;text-transform:uppercase;min-width:62px">TEMPOH:</span>
         ${fp('today','Hari Ini')} ${fp('semalam','Semalam')} ${fp('week','Minggu')} ${fp('month','Bulan')} ${fp('all','Semua')}
