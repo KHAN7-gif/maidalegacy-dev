@@ -3343,6 +3343,9 @@ body.amenu-open .ps-mob-nav{ display:none !important }
  .mde-show-legacy{display:block;margin:14px 0 8px auto;background:none;border:0;color:#373942;font-weight:650;cursor:pointer}
  .mde-show-legacy[aria-expanded=false]+.mde-fin-previous{display:none}
  .mde-fin-scope .mde-legacy-kpis{display:none}
+ .mde-fin-scope .mde-fin-lang{display:inline-flex;align-self:flex-start;gap:2px;background:#e6e7ea;padding:3px;border-radius:999px}
+ .mde-fin-lang button{border:0;border-radius:999px;background:transparent;padding:6px 9px;color:#444650;font:700 11px/1.15 system-ui;cursor:pointer}
+ .mde-fin-lang button[aria-pressed=true]{background:#222226;color:#fff}
  .mde-overview-left{display:grid;min-width:0;gap:16px;grid-template-rows:auto 1fr}
  .mde-net-profit{margin-top:16px;border-top:1px solid #cacdd3;display:flex;min-width:0;align-items:center;justify-content:space-between;gap:12px;background:#e9eaec;border-radius:0;padding:12px 0 0;color:#202124}
  .mde-net-profit small{display:block;color:#565a61;font-size:11px;margin-top:3px}
@@ -3375,6 +3378,8 @@ body.amenu-open .ps-mob-nav{ display:none !important }
  .mde-overview-kpi,.mde-overview-recent,.mde-overview-grid .mde-desktop-cash{padding-inline:13px}
  .mde-overview-kpi .mde-kpi-months{inset-inline:13px}
 }
+
+.mde-fin-lang{display:none}
 </style>
 <script>
 // ================================================================
@@ -7085,7 +7090,7 @@ function render() {
   if(activeTab==='home')           { root.innerHTML=renderAboutSystem(); try{applyLogos();}catch(e){} }
   else if(activeTab==='ringkasan')  { root.innerHTML=renderHome(); attachHomeEvents(); }
   else if(activeTab==='ops')       { root.innerHTML=renderOpsDashboard(); }
-  else if(activeTab==='finance_analytics') { root.innerHTML=buildFinanceAnalytics(true); }
+  else if(activeTab==='finance_analytics') { root.innerHTML=buildFinanceAnalytics(true); applyMdeFinanceLanguage(root); }
   else if(activeTab==='calendar')  { root.innerHTML=renderCalendar(); attachCalEvents(); }
   else if(activeTab==='record')    { root.innerHTML=renderRecord();   attachRecEvents(); }
   else if(activeTab==='analytic')  { root.innerHTML=renderAnalytic(); attachAnlEvents(); }
@@ -12675,6 +12680,54 @@ function buildDesktopOverview(s=periodStats()){
     (rows||'<p class="mde-recent-empty">No transactions for this period.</p>')+'</section></div>'+buildDesktopCashFlow()+'</div>';
 }
 
+
+let mdeFinanceLang='en';
+try{if(localStorage.getItem('_mde_finance_lang')==='ms')mdeFinanceLang='ms';}catch(e){}
+const mdeFinanceBM={
+ 'Financial':'Ringkasan','Overview':'Kewangan','Transactions':'Bil. Transaksi','Avg. Transaction':'Purata Transaksi','Profit Margin':'Margin Untung',
+ 'Today':'Hari Ini','7 Days':'7 Hari','This Month':'Bulan Ini','30 Days':'30 Hari','3 Months':'3 Bulan','6 Months':'6 Bulan','12 Months':'12 Bulan','All Time':'Semua Masa','Report':'Laporan',
+ 'Total Inflow':'Jumlah Masuk','Total Outflow':'Jumlah Keluar','Spending in selected period':'Perbelanjaan dalam tempoh dipilih',
+ 'Recent Transactions':'Transaksi Terkini','Latest activity in this period':'Aktiviti terkini dalam tempoh ini','No transactions for this period.':'Tiada transaksi untuk tempoh ini.','View all':'Lihat semua',
+ 'Cash Flow':'Aliran Tunai','Inflow':'Masuk','Outflow':'Keluar','Net Profit':'Untung Bersih','Inflow minus outflow':'Jumlah masuk tolak jumlah keluar',
+ 'Income by Category':'Pendapatan Ikut Kategori','Spending by Category':'Perbelanjaan Ikut Kategori','No transactions for this period':'Tiada transaksi untuk tempoh ini',
+ 'Monthly Trend · Jan–Dec':'Trend Bulanan · Jan–Dis','No records':'Tiada rekod','Detailed Reports':'Laporan Terperinci',
+ 'Last 7 days':'7 Hari Lalu','This month':'Bulan Ini','Last 30 days':'30 Hari Lalu','Last 3 months':'3 Bulan Lalu','Last 6 months':'6 Bulan Lalu','Last 12 months':'12 Bulan Lalu','All time':'Semua Masa','Selected period':'Tempoh Dipilih',
+ 'Total inflow':'Jumlah masuk','Total outflow':'Jumlah keluar','Other':'Lain-lain',
+ 'Jan':'Jan','Feb':'Feb','Mar':'Mac','Apr':'Apr','May':'Mei','Jun':'Jun','Jul':'Jul','Aug':'Ogo','Sep':'Sep','Sept':'Sep','Oct':'Okt','Nov':'Nov','Dec':'Dis'
+};
+function applyMdeFinanceLanguage(root){
+ if(mdeFinanceLang!=='ms')return;
+ const area=root.querySelector('.mde-fin-scope');
+ if(!area)return;
+ const list='.mde-fin-title-desktop,.mde-metric-text small,.mde-metric-date small,.mde-metric-options button,.mde-overview-kpi header,.mde-overview-kpi .mde-kpi-months,.mde-recent-head h2,.mde-recent-head p,.mde-recent-head button,.mde-recent-empty,.mde-cf-head strong,.mde-cf-pills label,.mde-cf-sub,.mde-cf-meta span,.mde-cf-meta strong,.mde-cf-month>span:last-child,.mde-cf-bd>strong,.mde-cf-bd>p,.mde-net-profit b,.mde-net-profit small,.mde-show-legacy';
+ for(const e of area.querySelectorAll(list)){
+   const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
+   for(let n=walker.nextNode();n;n=walker.nextNode()){
+    const raw=n.nodeValue,t=raw.trim();
+    const translated=Object.hasOwn(mdeFinanceBM,t)?mdeFinanceBM[t]:e.matches('.mde-cf-sub')?t.split(' · ').map(x=>Object.hasOwn(mdeFinanceBM,x)?mdeFinanceBM[x]:x).join(' · '):t;
+    if(t&&translated!==t)n.nodeValue=raw.replace(t,translated);
+   }
+ }
+ const date=area.querySelector('.mde-metric-date');
+ if(date?.firstChild?.nodeType===3)date.firstChild.nodeValue=new Intl.DateTimeFormat('ms-MY',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
+ const month=area.querySelector('.mde-overview-kpi.in .mde-kpi-months');
+ if(month?.firstChild?.nodeType===3){const name=new Intl.DateTimeFormat('ms-MY',{timeZone:'Asia/Kuala_Lumpur',month:'long'}).format(new Date());month.firstChild.nodeValue=month.firstChild.nodeValue.replace(/^[^·]+ · month /,name+' · bulan ');}
+}
+function setMdeFinanceLang(lang){
+ if(lang!=='en'&&lang!=='ms')return;
+ const outflow=Boolean(document.querySelector('.mde-fin-scope #mde-cf-exp:checked'));
+ const detailed=Boolean(document.querySelector('.mde-fin-scope .mde-show-legacy[aria-expanded=true]'));
+ mdeFinanceLang=lang;
+ try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
+ render();
+ if(outflow){const input=document.querySelector('.mde-fin-scope #mde-cf-exp');if(input)input.checked=true;}
+ if(detailed)document.querySelector('.mde-fin-scope .mde-show-legacy')?.setAttribute('aria-expanded','true');
+ document.querySelector('.mde-fin-scope .mde-fin-lang button[aria-pressed=true]')?.focus({preventScroll:true});
+}
+function buildMdeLangControl(){
+ return '<div class="mde-fin-lang" role="group" aria-label="'+(mdeFinanceLang==='ms'?'Bahasa':'Language')+'">'+
+ [['ms','BM','Bahasa Melayu'],['en','EN','English']].map(([k,l,name])=>'<button type="button" aria-label="'+name+'" aria-pressed="'+(k===mdeFinanceLang)+'" onclick="setMdeFinanceLang(\''+k+'\')">'+l+'</button>').join('')+'</div>';
+}
 function buildFinanceAnalytics(enhanced=false){
   return `<div class="fin-wrap${enhanced?' mde-fin-scope':''}">
     <div class="fin-head">
@@ -12683,6 +12736,7 @@ function buildFinanceAnalytics(enhanced=false){
         <div class="fin-desc">Gambaran keseluruhan prestasi perniagaan anda · Data sebenar, tanpa data rawak demo</div>
       </div>
       ${buildPeriodBar()}
+      ${enhanced?buildMdeLangControl():''}
     </div>
     ${enhanced?buildDesktopMetricBar():''}
     ${enhanced?buildDesktopOverview():''}
