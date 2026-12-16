@@ -12598,11 +12598,11 @@ function buildMdeFeaturedSeries(s=periodStats()){
 }
 function buildTrendChart(featured=false){
   const en=featured&&mdeFinanceLang==='en';
-  const palette=featured?{inc:'#bf4819',exp:'#257249',untung:'#ac1c6e'}:{inc:'#e11d74',exp:'#111827',untung:'#16a34a'};
+  const palette=featured?{inc:'#bf4819',exp:'#257249'}:{inc:'#e11d74',exp:'#111827',untung:'#16a34a'};
   const rows = featured ? buildMdeFeaturedSeries() : monthlySeries();
   if(!rows.length) return '';
   const W=680, H=260, PL=46, PR=16, PT=24, PB=34;
-  const semua = rows.flatMap(r=>[r.inc,r.exp,r.untung]);
+  const semua = rows.flatMap(r=>featured?[r.inc,r.exp]:[r.inc,r.exp,r.untung]);
   const maks = Math.max(...semua, 100), min = Math.min(...semua, 0);
   const julat = (maks-min)||1;
   const x = i => PL + (i*(W-PL-PR)/Math.max(1,rows.length-1));
@@ -12637,14 +12637,14 @@ function buildTrendChart(featured=false){
     <div class="fin-legend">
       <span><i style="background:${palette.inc}"></i> ${en?'Income':'Pendapatan'}</span>
       <span><i style="background:${palette.exp}"></i> ${en?'Expenses':'Perbelanjaan'}</span>
-      <span><i style="background:${palette.untung}"></i> ${en?'Net Profit':'Untung Bersih'}</span>
+      ${featured?'':`<span><i style="background:${palette.untung}"></i> Untung Bersih</span>`}
     </div>
     <div class="${featured?'mde-trend-chart':''}" style="overflow-x:auto">
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${featured?'405':'520'}px;height:auto;display:block">
         ${gridY}${labelX}
-        ${garis('exp',palette.exp,2)}
-        ${garis('inc',palette.inc,2.5)}
-        ${garis('untung',palette.untung,2)}
+        ${garis('exp',palette.exp,featured?4:2)}
+        ${garis('inc',palette.inc,featured?4:2.5)}
+        ${featured?'':garis('untung',palette.untung,2)}
       </svg>
     </div>
     ${featured?`<button type="button" class="mde-fin-report-link" onclick="openMdeReport('monthly')">${en?'Monthly Summary':'Ringkasan Bulanan'}</button>`:''}
