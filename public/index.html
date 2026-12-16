@@ -3580,6 +3580,19 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-cal-weekly .wk-row{gap:8px;flex-wrap:wrap}
   #root .mde-cal-weekly .wk-amt{white-space:nowrap;font-variant-numeric:tabular-nums}
 }
+#root .mde-cal-bottom{display:grid;gap:12px;margin:10px 12px 18px;grid-template-columns:minmax(0,1fr)}
+#root .mde-cal-panel{min-width:0;padding:16px;border-radius:16px;background:#e9eaed;border:1px solid #dedfe3;color:#25262b}
+#root .mde-cal-panel h3{margin:0 0 10px;font-size:16px;line-height:1.2;font-weight:800}
+#root .mde-cal-caption{color:#515660;font-size:12px}
+#root .mde-cal-total{font-size:clamp(23px,3vw,34px);font-weight:850;color:#17653c;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#root .mde-cal-bottom-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#root .mde-cal-bottom-stats>div{display:grid;align-content:start;gap:4px;background:#f7f7f9;border-radius:10px;padding:8px;min-width:0;overflow-wrap:anywhere}
+#root .mde-cal-bottom-stats span,#root .mde-cal-bottom-stats small{color:#515660;font-size:11px}
+#root .mde-cal-bottom-stats small{display:block;font-weight:500}
+#root .mde-cal-insights{list-style:none;padding:0;margin:0}
+#root .mde-cal-insights li{display:grid;gap:4px;padding:9px 0;border-bottom:1px solid #d6d8dd;overflow-wrap:anywhere;font-size:13px}
+#root .mde-cal-insights li:last-child{border:0}
+@media(min-width:1050px){#root .mde-cal-bottom{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 </style>
 <script>
 // ================================================================
@@ -4828,73 +4841,29 @@ function renderCalendar() {
     </div>`;
   }).join('');
 
-  // === CADANGAN PINTAR (DATA-DRIVEN) ===
-  const expCats={}, incCats={};
-  const mTxAll = tx.filter(t=>new Date(t.date).getMonth()===curM&&new Date(t.date).getFullYear()===curY);
-  mTxAll.forEach(t=>{
-    if(t.type==='expense') expCats[t.category]=(expCats[t.category]||0)+t.amount;
-    else incCats[t.category]=(incCats[t.category]||0)+t.amount;
-  });
-  const topExp=Object.entries(expCats).sort((a,b)=>b[1]-a[1])[0];
-  const topInc=Object.entries(incCats).sort((a,b)=>b[1]-a[1])[0];
-
-  // Previous month comparison
-  const pmSug=curM>0?curM-1:11, pySug=curM>0?curY:curY-1;
-  const prevInc=getMonthTotal('income',pySug,pmSug);
-  const prevExp=getMonthTotal('expense',pySug,pmSug);
-  const incDiff=prevInc>0?((totInc-prevInc)/prevInc*100):0;
-  const expenseRatio=totInc>0?(totExp/totInc*100):0;
-
-  // Day-of-week analysis
-  const dowInc=[0,0,0,0,0,0,0], dowCount=[0,0,0,0,0,0,0];
-  mTxAll.filter(t=>t.type==='income').forEach(t=>{
-    const dow=new Date(t.date).getDay();
-    dowInc[dow]+=t.amount; dowCount[dow]++;
-  });
-  const bestDow=dowInc.indexOf(Math.max(...dowInc));
-  const dowNames=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
-
-  // Empty days this month
-  const dimSug=new Date(curY,curM+1,0).getDate();
-  const today2=new Date(); const isThisM2=(today2.getFullYear()===curY&&today2.getMonth()===curM);
-  const daysToCount=isThisM2?today2.getDate():dimSug;
-  let emptyDays=0;
-  for(let d=1;d<=daysToCount;d++){
-    const ds=`${curY}-${String(curM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    if(getDayTotal(ds,'income')===0) emptyDays++;
+  const monthKey=`${curY}-${String(curM+1).padStart(2,'0')}`, todayMY=psMyToday();
+  const current=monthKey===todayMY.slice(0,7), elapsed=current?+todayMY.slice(8,10):monthKey<todayMY.slice(0,7)?dim:0;
+  const closed=weeks.filter(w=>current?w.end<elapsed:w.end<=elapsed), ranked=closed.slice().sort((a,b)=>b.total-a.total);
+  const high=ranked[0],low=ranked[ranked.length-1];
+  const avg=closed.length?closed.reduce((n,w)=>n+w.total,0)/closed.length:null;
+  const statsValue=w=>w?`${fmtFull(w.total)}<small>${label('Week','Minggu')} ${w.wk}</small>`:'—';
+  const lines=[], insight=(title,value)=>`<li><strong>${title}</strong><span>${value}</span></li>`;
+  const sumTo=(y,m,days,type)=>Array.from({length:days},(_,k)=>getDayTotal(`${y}-${String(m+1).padStart(2,'0')}-${String(k+1).padStart(2,'0')}`,type)).reduce((n,v)=>n+v,0);
+  const inc=sumTo(curY,curM,elapsed,'income'), out=sumTo(curY,curM,elapsed,'expense');
+  if(elapsed&&inc>0){
+    const pm=curM===0?11:curM-1, py=curM===0?curY-1:curY;
+    const full=!current, n=Math.min(elapsed,new Date(py,pm+1,0).getDate());
+    const prior=full?getMonthTotal('income',py,pm):sumTo(py,pm,n,'income');
+    const now=full?inc:sumTo(curY,curM,n,'income');
+    if(prior>0){const pct=(now-prior)/prior*100;lines.push(insight(full?label('Income vs previous month','Pendapatan berbanding bulan lalu'):label('Income vs same dates last month','Pendapatan berbanding tarikh sama bulan lalu'),`<b class="${pct<0?'expense':'income'}">${pct>0?'+':''}${pct.toFixed(1)}%</b> · ${fmtFull(prior)} → ${fmtFull(now)}`));}
   }
-
-  // Project end-of-month if current month
-  const projectedTotal=isThisM2&&today2.getDate()>0?(totInc/today2.getDate())*dimSug:0;
-
-  // Build multi-line suggestions
-  const sugLines=[];
-
-  if(!totInc){
-    sugLines.push('⚠️ Tiada rekod pendapatan bulan ini. Klik pada tarikh untuk tambah transaksi.');
-  } else {
-    // Income vs prev month
-    if(prevInc>0) {
-      if(incDiff>10) sugLines.push(`📈 Pendapatan bulan ini <strong>${fmtFull(totInc)}</strong> — naik <span class="income">${incDiff.toFixed(1)}%</span> berbanding bulan lalu (${fmtFull(prevInc)}). Cemerlang!`);
-      else if(incDiff<-10) sugLines.push(`⚠️ Pendapatan turun <span class="expense">${Math.abs(incDiff).toFixed(1)}%</span> (${fmtFull(prevInc)} → ${fmtFull(totInc)}). Semak strategi operasi minggu-minggu ini.`);
-      else sugLines.push(`➡️ Pendapatan stabil: ${fmtFull(totInc)} (${incDiff>=0?'+':''}${incDiff.toFixed(1)}% vs bulan lalu).`);
-    }
-    // Top income source
-    if(topInc) sugLines.push(`🏆 Sumber pendapatan utama: <strong>${topInc[0].replace(/^[^ ]+ /,'')}</strong> (${fmtFull(topInc[1])} — ${(topInc[1]/totInc*100).toFixed(0)}% jumlah). Fokus sumber ini.`);
-    // Best day of week
-    if(dowInc[bestDow]>0) sugLines.push(`📅 Hari terbaik: <strong>${dowNames[bestDow]}</strong> — purata RM ${dowCount[bestDow]>0?(dowInc[bestDow]/dowCount[bestDow]).toFixed(0):'0'}/hari. Rancang aktiviti lebih pada hari ini.`);
-    // Weekly comparison
-    if(maxW.total>minW.total*1.5&&weeks.length>1) sugLines.push(`📊 Jurang mingguan besar: Mg${maxW.wk} (${fmtFull(maxW.total)}) vs Mg${minW.wk} (${fmtFull(minW.total)}). Tumpukan usaha pada minggu lemah.`);
-    // Empty days
-    if(emptyDays>5) sugLines.push(`🔴 <strong>${emptyDays} hari</strong> tiada rekod pendapatan setakat ini bulan ini. Rekod semula atau kenal pasti hari kosong.`);
-    // Expense ratio
-    if(expenseRatio>50) sugLines.push(`💸 Perbelanjaan tinggi: ${expenseRatio.toFixed(0)}% daripada pendapatan. ${topExp?`Kos terbesar: <strong>${topExp[0].replace(/^[^ ]+ /,'')}</strong> (${fmtFull(topExp[1])}).`:''} Pertimbangkan penjimatan.`);
-    else if(totExp>0) sugLines.push(`✅ Perbelanjaan terkawal: ${expenseRatio.toFixed(0)}% daripada pendapatan. Kekalkan corak ini.`);
-    // End-of-month projection
-    if(isThisM2&&projectedTotal>0&&today2.getDate()<dimSug) sugLines.push(`🔮 Unjuran akhir bulan: <strong>${fmtFull(projectedTotal)}</strong> (berdasarkan kadar semasa). ${projectedTotal>prevInc?'Potensi rekod baharu!':'Tingkat prestasi untuk capai tahap lalu.'}`);
-  }
-
-  const sug = sugLines.join('<br><br>');
+  const cats=new Map();
+  for(const t of tx){const d=String(t.date);if(t.type==='expense'&&d.slice(0,7)===monthKey&&+d.slice(8,10)>=1&&+d.slice(8,10)<=elapsed){const key=t.category||label('Uncategorised','Tanpa kategori');cats.set(key,(cats.get(key)||0)+(Number(t.amount)||0));}}
+  const top=[...cats].sort((a,b)=>b[1]-a[1])[0];
+  const safe=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if(top)lines.push(insight(label('Largest expense category','Kategori belanja terbesar'),`${safe(top[0])} · <b class="expense">${fmtFull(top[1])}</b>`));
+  if(inc>0&&out>0)lines.push(insight(label('Expenses as a share of income','Nisbah belanja kepada pendapatan'),`<b>${(out/inc*100).toFixed(0)}%</b>`));
+  if(!lines.length)lines.push(inc>0?insight(label('Recorded income','Pendapatan direkodkan'),fmtFull(inc)):insight(label('No insight yet','Belum ada cadangan'),label('Insights appear once transactions are recorded.','Cadangan muncul apabila ada rekod transaksi.')));
 
   return `
     <div class="top-bar mde-calendar-top">
@@ -4937,21 +4906,22 @@ function renderCalendar() {
         ${weeksHtml}
       </section>
     </div>
-    <div class="perf-card" style="margin-top:4px">
-      <div class="perf-lbl">Prestasi Bulanan</div>
-      <div class="perf-top">
-        <div class="perf-amt">${fmtFull(totInc)}</div>
-        <span class="perf-badge ${avgW>500?'pb-good':'pb-mod'}">${avgW>500?'✅ Baik':'⚡ Sederhana'}</span>
-      </div>
-      <div class="perf-stats">
-        <div class="ps-box"><div class="psb-lbl">🏆 Tertinggi</div><div class="psb-val income">RM ${maxW.total.toFixed(0)} <span style="font-size:10px;color:var(--t2)">(Mg${maxW.wk})</span></div></div>
-        <div class="ps-box"><div class="psb-lbl">📉 Terendah</div><div class="psb-val expense">RM ${minW.total.toFixed(0)} <span style="font-size:10px;color:var(--t2)">(Mg${minW.wk})</span></div></div>
-        <div class="ps-box"><div class="psb-lbl">📊 Purata/mg</div><div class="psb-val">RM ${avgW.toFixed(0)}</div></div>
-      </div>
-    </div>
-    <div class="suggest-card">
-      <div class="sug-title">💡 Cadangan Pintar</div>
-      <div class="sug-body">${sug}</div>
+    <div class="mde-cal-bottom">
+      <section class="mde-cal-panel" aria-labelledby="mde-cal-performance">
+        <h3 id="mde-cal-performance">${label('Monthly Performance','Prestasi Bulanan')}</h3>
+        <div class="mde-cal-caption">${current?label('Income to date','Pendapatan setakat ini'):label('Recorded income','Pendapatan direkodkan')}</div>
+        <div class="mde-cal-total">${fmtFull(inc)}</div>
+        <p class="mde-cal-caption">${label('Completed calendar weeks only','Minggu kalendar yang telah tamat sahaja')}</p>
+        <div class="mde-cal-bottom-stats">
+          <div><span>${label('Highest','Tertinggi')}</span><b class="income">${statsValue(high)}</b></div>
+          <div><span>${label('Lowest','Terendah')}</span><b class="expense">${statsValue(low)}</b></div>
+          <div><span>${label('Weekly avg.','Purata mingguan')}</span><b>${avg===null?'—':fmtFull(avg)}</b></div>
+        </div>
+      </section>
+      <section class="mde-cal-panel" aria-labelledby="mde-cal-insights">
+        <h3 id="mde-cal-insights">${label('Smart Insights','Cadangan Pintar')}</h3>
+        <ul class="mde-cal-insights">${lines.join('')}</ul>
+      </section>
     </div>`;
 }
 
