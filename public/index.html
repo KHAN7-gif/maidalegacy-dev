@@ -10328,7 +10328,19 @@ function psStartOverlaySync(){
 function renderPsOverlay(){
   const en=mdeFinanceLang==='en', l=(a,b)=>en?a:b;
   const stations=psActiveStations();
-  const groups=['PS5','PS4','eRacing'].map(type=>({type,rows:stations.filter(st=>st.type===type)}));
+  const stationIds=rows=>{
+    const spans=[];
+    for(const {id} of rows){
+      const n=Number(id), last=spans.at(-1);
+      if(last&&n===last[1]+1)last[1]=n;
+      else spans.push([n,n]);
+    }
+    return spans.map(([a,b])=>a===b?String(a):a+'–'+b).join(', ');
+  };
+  const groups=['PS5','PS4','eRacing'].map(type=>{
+    const rows=stations.filter(st=>st.type===type).sort((a,b)=>Number(a.id)-Number(b.id));
+    return {type,label:type==='eRacing'?'SIM RACING':type,rows,range:stationIds(rows)};
+  });
   const artwork={
     PS5:'<path class="ov-shell" d="M17 18c2-4 6-6 10-6h8l3 3h20l3-3h8c5 0 9 3 11 8l8 22c3 9-5 14-11 9L63 40H33L19 51c-6 5-14 0-11-9z"/><path d="M34 16l5 10h18l5-10M21 28h10m-5-5v10"/><circle cx="38" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><circle cx="69" cy="22" r="1.8"/><circle cx="75" cy="28" r="1.8"/><circle cx="69" cy="34" r="1.8"/><circle cx="63" cy="28" r="1.8"/>',
     PS4:'<path class="ov-shell" d="M18 18c3-4 7-5 12-5h36c5 0 9 1 12 5l9 21c4 10-4 16-11 11l-12-9H32l-12 9c-7 5-15-1-11-11z"/><rect x="38" y="17" width="20" height="11" rx="2"/><path d="M20 27h12m-6-6v12"/><circle cx="38" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><path d="m70 19-2 4h4zM74 31l4 4m0-4-4 4"/><circle cx="77" cy="25" r="2"/><rect x="64" y="27" width="4" height="4" rx=".6"/>',
@@ -10355,7 +10367,7 @@ function renderPsOverlay(){
       </section>
       ${groups.filter(g=>g.rows.length).map(g=>`
         <section class="psov-section mde-psov-platform" data-platform="${g.type}">
-          <div class="mde-psov-platform-head"><h2>${icon(g.type,'mde-psov-group-icon')}${g.type}</h2><span>${g.rows.length} ${l(g.rows.length===1?'station':'stations','stesen')}</span></div>
+          <div class="mde-psov-platform-head"><h2>${icon(g.type,'mde-psov-group-icon')}${g.label}</h2><span>${l('Station','Stesen')} ${g.range}</span></div>
           <div class="psov-grid${g.type==='eRacing'?' psov-racing':''}">
             ${g.rows.map(st=>stationCard(Number(st.id),g.type)).join('')}
           </div>
