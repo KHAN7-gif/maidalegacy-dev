@@ -9128,7 +9128,7 @@ function psSaveStations(){
 }
 
 const PS_JOY_PRICE={PS5:8,PS4:5,eRacing:0};
-let PS_RATES={PS5:{1:{1:10,2:18,3:25},2:{1:15,2:25,3:30}},PS4:{1:{1:7,2:13,3:18},2:{1:10,2:15,3:20}},eRacing:{1:{1:15,2:25,3:30}}};
+let PS_RATES={PS5:{1:{1:10,2:18,3:25},2:{1:15,2:25,3:30}},PS4:{1:{1:7,2:13,3:18},2:{1:10,2:15,3:20}},eRacing:{1:{1:15,2:30,3:45}}};
 let PS_DISCOUNTS={pct:0,types:{}};
 let PS_PROMO_WEEKDAY={enabled:false,startH:10,endH:13,rates:{PS5:{1:8,2:12},PS4:{1:5,2:8},eRacing:{1:12}}};
 let PS_PEAK={enabled:false,hours:[{start:17,end:22,label:'Malam',mult:1.2}]};
@@ -9155,12 +9155,20 @@ function psNb(){return{players:1,payment:'cash',joy:1,dur:1,st:psMyDtLocal(),loy
 
 // psLoad / psSave / psSaveR — defined above in Firebase sync layer
 
+const PS_SIM_HOURLY_RATE=15;
+function psSimNormalizeBooking(f){
+  if(!PS_STATIONS.some(st=>st.id===f.sid&&st.type==='eRacing'))return false;
+  f.players=1;f.joy=0;f.xDS4=0;f.xDS5=0;
+  return true;
+}
+function psSimExtendAmount(b){
+  return (Number(b.amt)||0)+(b.loyalty?0:PS_SIM_HOURLY_RATE);
+}
 function psCalcBase(sid,players,dur,loyalty,isoSt){
   if(loyalty)return 0;
   const s=PS_STATIONS.find(x=>x.id===sid);if(!s)return 0;
-  // eRacing: 1 player only
-  const effPlayers=s.type==='eRacing'?1:players;
-  let base=PS_RATES[s.type]?.[effPlayers]?.[dur]||0;
+  if(s.type==='eRacing')return PS_SIM_HOURLY_RATE*(Number(dur)||0);
+  let base=PS_RATES[s.type]?.[players]?.[dur]||0;
   if(PS_PEAK.enabled&&isoSt){const h=psMyHour(isoSt);const pk=PS_PEAK.hours.find(p=>h>=p.start&&h<p.end);if(pk)base=Math.round(base*pk.mult);}
   if(PS_PROMO_WEEKDAY.enabled&&isoSt){const d=new Date(psParseMY(isoSt));const my=new Date(d.getTime()+d.getTimezoneOffset()*60000+28800000);const dow=my.getDay();const h=my.getHours();if(dow>=1&&dow<=5&&h>=PS_PROMO_WEEKDAY.startH&&h<PS_PROMO_WEEKDAY.endH){const st=PS_STATIONS.find(x=>x.id===sid);const promoRate=st?PS_PROMO_WEEKDAY.rates[st.type]?.[players]:null;if(promoRate!=null)return promoRate;}}
   if(PS_DISCOUNTS.pct>0)base=Math.round(base*(1-PS_DISCOUNTS.pct/100));
@@ -9348,7 +9356,7 @@ function psPanelAdd1h(id){
     const rate1=PS_RATES[type]?.[players]?.[1]||0;
     newBase=base3+((newDur-3)*rate1);
   }
-  const newAmt=newBase+xtra;
+  const newAmt=type==='eRacing'?psSimExtendAmount(b):newBase+xtra;
   const diff=newAmt-oldAmt;
 
   psConfirm2(
@@ -9357,7 +9365,7 @@ function psPanelAdd1h(id){
     ${players} Player · Dari ${oldDur}j → <strong>${newDur}j</strong><br><br>
     Harga semasa: <span style="text-decoration:line-through;color:#9ca3af">RM ${oldAmt.toFixed(2)}</span><br>
     Harga baru: <strong style="color:#007aff;font-size:16px">RM ${newAmt.toFixed(2)}</strong><br>
-    <small style="color:#6b7280">${newDur<=3?`Pakej ${newDur}j digunakan`:`Pakej 3j + tambahan ${newDur-3}j`}${diff>0?` · Tambah RM${diff.toFixed(2)}`:' · Jimat dengan pakej!'}</small>`,
+    <small style="color:#6b7280">${type==='eRacing'?`Kadar sambungan: RM${PS_SIM_HOURLY_RATE}/jam`:newDur<=3?`Pakej ${newDur}j digunakan`:`Pakej 3j + tambahan ${newDur-3}j`}${diff>0?` · Tambah RM${diff.toFixed(2)}`:' · Jimat dengan pakej!'}</small>`,
     'ps-mb-ok',
     ()=>{
       psAdd1h(id);
@@ -9406,17 +9414,18 @@ function psRBook(openDetails=false){
     eRacing:'<path class="ov-shell" d="M22 19c4-7 13-10 26-10s22 3 26 10c4 7 5 16 0 23-5 8-14 12-26 12s-21-4-26-12c-5-7-4-16 0-23Z"/><path d="M25 24c7-2 14-3 23-3s16 1 23 3M26 34l16 4 6 12 6-12 16-4M43 12h10"/><rect x="41" y="26" width="14" height="11" rx="3"/><circle cx="33" cy="28" r="2"/><circle cx="64" cy="28" r="2"/>'
   };
   const st=ps_bF.sid?PS_STATIONS.find(s=>s.id===ps_bF.sid):null;
+  const isSim=psSimNormalizeBooking(ps_bF);
   const base=psCalcBase(ps_bF.sid,ps_bF.players,ps_bF.dur,ps_bF.loyalty,ps_bF.st);
   const xtra=psCalcX(ps_bF);const tot=base+xtra;
   const sd=ps_bF.st?psParseMY(ps_bF.st):new Date();
   const ed=new Date(sd.getTime()+ps_bF.dur*3600000);
-  const isPeak=PS_PEAK.enabled&&ps_bF.st?PS_PEAK.hours.some(p=>{const h=psMyHour(ps_bF.st);return h>=p.start&&h<p.end;}):false;
+  const isPeak=!isSim&&PS_PEAK.enabled&&ps_bF.st?PS_PEAK.hours.some(p=>{const h=psMyHour(ps_bF.st);return h>=p.start&&h<p.end;}):false;
   let rec=`<div class="ps-rcard"><div class="ps-rh" data-ps-en="Payment Summary" data-ps-ms="Ringkasan Bayaran">${mdePsLabel('Payment Summary','Ringkasan Bayaran')}</div><div class="ps-rbody">`;
   if(st&&ps_bF.players&&ps_bF.payment){
-    const baseRaw=PS_RATES[st.type]?.[ps_bF.players]?.[ps_bF.dur]||0;
-    rec+=`<div class="ps-rr"><span>Station</span><span class="rv">${esc(st.name)} (${esc(titleFor(st.type))})</span></div><div class="ps-rr"><span>${l('Players','Pemain')}</span><span class="rv">${ps_bF.players} Player</span></div><div class="ps-rr"><span>${l('Controllers','Joystik')}</span><span class="rv">${ps_bF.joy} unit</span></div><div class="ps-rr"><span>${l('Payment','Bayaran')}</span><span class="rv">${ps_bF.payment.toUpperCase()}</span></div><div class="ps-rr"><span>${l('Duration','Tempoh')}</span><span class="rv">${ps_bF.dur} jam</span></div><div class="ps-rr"><span>${l('Start','Mula')}</span><span class="rv">${psFmtT(sd)}</span></div><div class="ps-rr"><span>${l('End','Tamat')}</span><span class="rv">${psFmtT(ed)}</span></div><div class="ps-rr" style="margin-top:10px"><span>${l('Base rate','Harga asas')}</span><span class="rv">RM ${baseRaw.toFixed(2)}</span></div>`;
+    const baseRaw=isSim?PS_SIM_HOURLY_RATE*Number(ps_bF.dur):(PS_RATES[st.type]?.[ps_bF.players]?.[ps_bF.dur]||0);
+    rec+=`<div class="ps-rr"><span>Station</span><span class="rv">${esc(st.name)} (${esc(titleFor(st.type))})</span></div><div class="ps-rr"><span>${l('Players','Pemain')}</span><span class="rv">${ps_bF.players} Player</span></div><div class="ps-rr"><span>${l('Controllers','Joystik')}</span><span class="rv">${isSim?l('Steering wheel','Stereng'):`${ps_bF.joy} unit`}</span></div><div class="ps-rr"><span>${l('Payment','Bayaran')}</span><span class="rv">${ps_bF.payment.toUpperCase()}</span></div><div class="ps-rr"><span>${l('Duration','Tempoh')}</span><span class="rv">${ps_bF.dur} jam</span></div><div class="ps-rr"><span>${l('Start','Mula')}</span><span class="rv">${psFmtT(sd)}</span></div><div class="ps-rr"><span>${l('End','Tamat')}</span><span class="rv">${psFmtT(ed)}</span></div><div class="ps-rr" style="margin-top:10px"><span>${l('Base rate','Harga asas')}</span><span class="rv">RM ${baseRaw.toFixed(2)}</span></div>`;
     if(isPeak)rec+=`<div class="ps-rr pk"><span>Peak hours +${((PS_PEAK.hours[0].mult-1)*100).toFixed(0)}%</span><span>RM ${(base-baseRaw*(1-PS_DISCOUNTS.pct/100)).toFixed(2)}</span></div>`;
-    if(PS_DISCOUNTS.pct>0)rec+=`<div class="ps-rr" style="color:#34c759"><span>Diskaun ${PS_DISCOUNTS.pct}%</span><span>-RM ${(baseRaw*PS_DISCOUNTS.pct/100).toFixed(2)}</span></div>`;
+    if(!isSim&&PS_DISCOUNTS.pct>0)rec+=`<div class="ps-rr" style="color:#34c759"><span>Diskaun ${PS_DISCOUNTS.pct}%</span><span>-RM ${(baseRaw*PS_DISCOUNTS.pct/100).toFixed(2)}</span></div>`;
     if(ps_bF.xDS4)rec+=`<div class="ps-rr"><span>+DS4 (ekstra)</span><span class="rv">RM 5.00</span></div>`;
     if(ps_bF.xDS5)rec+=`<div class="ps-rr"><span>+DS5 (ekstra)</span><span class="rv">RM 8.00</span></div>`;
     if(ps_bF.loyalty)rec+=`<div class="ps-rr ly"><span>Loyalty (percuma)</span><span>-RM ${base.toFixed(2)}</span></div>`;
@@ -9463,14 +9472,14 @@ function psRBook(openDetails=false){
       </div>
       ${st?`<dialog class="mde-new-details mde-new-dialog" id="mdeBookingDetails" aria-labelledby="mdeBookingDetailsTitle">
         <header class="mde-new-dialog-head">
-          <div class="mde-new-step"><i>2</i><div><h3 id="mdeBookingDetailsTitle">${l('Session details','Butiran sesi')}</h3><p>${esc(st.name||('Station '+st.id))} · ${esc(titleFor(st.type))} · ${ps_bF.players} ${l(ps_bF.players===1?'controller included':'controllers included','alat kawalan disediakan')}</p></div></div>
+          <div class="mde-new-step"><i>2</i><div><h3 id="mdeBookingDetailsTitle">${l('Session details','Butiran sesi')}</h3><p>${esc(st.name||('Station '+st.id))} · ${esc(titleFor(st.type))} · ${isSim?l('1 player · RM'+PS_SIM_HOURLY_RATE+'/hour','1 pemain · RM'+PS_SIM_HOURLY_RATE+'/jam'):(ps_bF.players+' '+l(ps_bF.players===1?'controller included':'controllers included','alat kawalan disediakan'))}</p></div></div>
           <button type="button" class="mde-new-close" onclick="psCloseBookingDetails()" aria-label="${l('Close','Tutup')}">×</button>
         </header>
         <div class="mde-new-dialog-body"><div class="mde-new-fields">
-              ${line(l('Players','Pemain'),[1,2].map(v=>btn(ps_bF.players===v,"psSetBF('players',"+v+")",String(v))).join(''))}
+              ${line(l('Players','Pemain'),(isSim?[1]:[1,2]).map(v=>btn(ps_bF.players===v,"psSetBF('players',"+v+")",String(v))).join(''))}
               ${line(l('Payment','Bayaran'),[['cash','Cash','Tunai'],['qr','QR','QR'],['fpx','FPX','FPX']].map(([k,en,ms])=>btn(ps_bF.payment===k,"psSetBF('payment','"+k+"')",l(en,ms),'pay-'+k)).join(''))}
               ${line(l('Duration','Tempoh'),[1,2,3].map(v=>btn(ps_bF.dur===v,"psSetBF('dur',"+v+")",v+' '+l('h','jam'))).join(''))}
-              ${line(l('Extra controllers','Alat kawalan tambahan'),[['xDS4','+DS4 (RM5)'],['xDS5','+DS5 (RM8)']].map(([k,label])=>btn(!!ps_bF[k],"psTExt('"+k+"')",label)).join(''))}
+              ${isSim?'':line(l('Extra controllers','Alat kawalan tambahan'),[['xDS4','+DS4 (RM5)'],['xDS5','+DS5 (RM8)']].map(([k,label])=>btn(!!ps_bF[k],"psTExt('"+k+"')",label)).join(''))}
               <div class="mde-new-field mde-new-wide"><label class="ps-fl" for="ps-bfSt">${l('Start time (Malaysia)','Masa mula (Malaysia)')}</label>
                 <div class="mde-new-start"><input type="datetime-local" class="ps-fi" id="ps-bfSt" value="${esc(ps_bF.st)}" onchange="psSetBF('st',this.value)">
                 <button type="button" class="ps-tb" onclick="psSetNow()" title="${esc(psFmtT(new Date()))}">${l('Now','Sekarang')}</button></div>
@@ -9513,7 +9522,13 @@ function psCloseBookingDetails(){
   }
 }
 
-function psSetBF(f,v){ps_bF[f]=v;if(f==='players')ps_bF.joy=v;psRBook(f==='sid');}
+function psSetBF(f,v){
+  const fromSim=f==='sid'&&PS_STATIONS.some(s=>s.id===ps_bF.sid&&s.type==='eRacing');
+  ps_bF[f]=v;
+  if(f==='players'||fromSim)ps_bF.joy=ps_bF.players;
+  psSimNormalizeBooking(ps_bF);
+  psRBook(f==='sid');
+}
 function psTExt(id){ps_bF[id]=!ps_bF[id];psRBook();}
 function psTogLoy(){ps_bF.loyalty=!ps_bF.loyalty;psRBook();}
 function psSetNow(){ps_bF.st=psMyDtLocal();psRBook();}
@@ -9525,6 +9540,7 @@ function resolveActiveStaffMeta(){
 }
 function psSaveBk(){
   if(!ps_bF.sid){psToast('Pilih station','r');return;}
+  psSimNormalizeBooking(ps_bF);
   if(!ps_bF.payment){psToast('Pilih kaedah bayaran','r');return;}
   const sd=psParseMY(ps_bF.st),ed=new Date(sd.getTime()+ps_bF.dur*3600000);
   const myStart=new Date(sd.getTime()+sd.getTimezoneOffset()*60000+28800000);
@@ -9784,7 +9800,9 @@ function psAdd1h(id){
 
   // Extras (DS4/DS5) remain same
   const xtra=psCalcX(b);
-  const newAmt=newBase+xtra;
+  const sim=type==='eRacing';
+  const priorAmt=sim?(Number(b.amt)||0):oldBase+xtra;
+  const newAmt=sim?psSimExtendAmount(b):newBase+xtra;
 
   b.et=new Date(new Date(b.et).getTime()+3600000).toISOString();
   b.dur=newDur;
@@ -9793,8 +9811,8 @@ function psAdd1h(id){
   psSave();
 
   // Show what changed
-  const diff=newAmt-(oldBase+xtra);
-  const msg=newDur<=3
+  const diff=newAmt-priorAmt;
+  const msg=sim?`✅ +1j → ${newDur}j | RM${priorAmt.toFixed(2)} → RM${newAmt.toFixed(2)}`:newDur<=3
     ?`✅ +1j → ${newDur}j | RM${(oldBase+xtra).toFixed(2)} → RM${newAmt.toFixed(2)} (pakej ${newDur}j)`
     :`✅ +1j → ${newDur}j | +RM${diff.toFixed(2)} (kadar 1j)`;
   psToast(msg,'g');
@@ -10022,10 +10040,11 @@ function psRPrice(){
       if(!PS_RATES[cfg.type][p]) PS_RATES[cfg.type][p]={1:0,2:0,3:0};
       const erNote=cfg.type==='eRacing'?' <span style="font-size:10px;background:#fef3c7;color:#d97706;border-radius:4px;padding:1px 5px;margin-left:4px">1P sahaja</span>':'';
       const cells=[1,2,3].map(function(d){
+        if(cfg.type==='eRacing')return '<td><strong>RM'+(PS_SIM_HOURLY_RATE*d)+'</strong></td>';
         const v=PS_RATES[cfg.type][p][d]||0;
         return '<td><input type="number" class="ps-pi" value="'+v+'" '+(ps_priceEditMode?'':'disabled')+' onchange="PS_RATES[\''+cfg.type+'\']['+p+']['+d+']=+this.value" style="width:62px"></td>';
       }).join('');
-      rows+='<tr><td>'+cfg.icon+' '+cfg.type+' · '+p+' Player'+erNote+'</td>'+cells+'</tr>';
+      rows+='<tr><td>'+cfg.icon+' '+(cfg.type==='eRacing'?'SIM RACING':cfg.type)+' · '+p+' Player'+erNote+'</td>'+cells+'</tr>';
     });
   });
   const editBtn=ps_priceEditMode
@@ -10078,17 +10097,7 @@ function psRPrice(){
             <div style="font-size:11px;color:#16a34a;margin-top:4px">Harga biasa: 1P=RM${PS_RATES.PS4[1][1]} / 2P=RM${PS_RATES.PS4[2][1]}</div>
           </div>
         </div>
-        <div style="background:rgba(255,107,53,.05);border:1.5px solid rgba(255,107,53,.35);border-radius:12px;padding:16px">
-          <div style="font-size:13px;font-weight:800;color:#c2410c;margin-bottom:12px">🏎️ eRacing — Harga Promo</div>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="display:flex;align-items:center;justify-content:space-between">
-              <span style="font-size:13px;font-weight:600;color:var(--t2)">1 Player:</span>
-              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px;color:var(--t3)">RM</span><input type="number" class="ps-pi" style="width:75px;border-color:#fdba74" value="${PS_PROMO_WEEKDAY.rates.eRacing?.[1]||12}" min="0" onchange="if(!PS_PROMO_WEEKDAY.rates.eRacing)PS_PROMO_WEEKDAY.rates.eRacing={};PS_PROMO_WEEKDAY.rates.eRacing[1]=+this.value"><span style="font-size:11px;color:var(--t3)">/sesi</span></div>
-            </div>
-            <div style="font-size:11px;color:#c2410c;margin-top:4px">Harga biasa: 1P=RM${PS_RATES.eRacing?.[1]?.[1]||15}</div>
-            <div style="font-size:10px;font-weight:700;background:#fef3c7;color:#d97706;padding:4px 8px;border-radius:6px;margin-top:2px">⚠️ 1 Player sahaja</div>
-          </div>
-        </div>
+        <div style="background:#faf2ec;border:1px solid #ead5c9;border-radius:12px;padding:16px"><strong>SIM RACING</strong><div style="margin-top:6px;font-size:12px">${mdePsLabel('Fixed hourly rate · 1 player','Kadar tetap sejam · 1 pemain')}: RM${PS_SIM_HOURLY_RATE}</div></div>
       </div>
       <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
         <button class="ps-btn-save" onclick="psSaveR();psToast('Harga Promo Weekday disimpan ✅','g')">💾 Simpan Harga Promo</button>
