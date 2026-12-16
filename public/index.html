@@ -4254,6 +4254,26 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-psov .mde-psov-art{max-height:47px}
   #root .mde-psov .psov-countdown{font-size:clamp(17px,2.5vw,29px)!important;padding:4px 2px}
 }
+
+/* Shared app rails: the Financial Overview left edge is the reference. */
+#root[data-mde-route]{--mde-page-edge:12px;--mde-page-title-gap:10px}
+#root[data-mde-route]>.mde-page-head{padding-inline:var(--mde-page-edge);padding-block-end:var(--mde-page-title-gap)}
+#root[data-mde-route]>.fin-wrap{padding-inline:var(--mde-page-edge)}
+#root[data-mde-route]>.mde-rec{margin-inline:var(--mde-page-edge)}
+#root[data-mde-route]>.top-bar{padding-inline:var(--mde-page-edge)}
+#root[data-mde-route="calendar"]{--mde-cal-edge:var(--mde-page-edge)}
+#root[data-mde-route="ps_booking"]{--ps-book-edge:var(--mde-page-edge)}
+#root[data-mde-route="ps_booking"]:has(>.mde-ps-booking)>.mde-page-head{padding-inline:var(--mde-page-edge)}
+#root[data-mde-route="ps_overlay"]>.mde-psov{padding-inline:var(--mde-page-edge)!important}
+#root[data-mde-route="sst_report"]>:is(.mde-sst-toolbar,.sst-card,.sst-box,.mde-sst-reconcile,.mde-sst-backup){margin-inline:var(--mde-page-edge)}
+#root[data-mde-route="home"]>.about-page{padding-inline:var(--mde-page-edge)!important}
+#root[data-mde-route="home"]>.about-page>div:first-child{max-width:none!important}
+#root[data-mde-route="dokumen"]>:is(.dok-tabs,.doc-summary-row,.status-filter-row){padding-inline:var(--mde-page-edge)}
+#root[data-mde-route="gaji"]>.gaji-month-row{padding-inline:var(--mde-page-edge)}
+#root:is([data-mde-route="dokumen"],[data-mde-route="gaji"],[data-mde-route="syer"],[data-mde-route="settings"],[data-mde-route="analytic"])>:is([style^="padding:0 12px "],[style^="padding:0 14px "],[style^="padding:0 16px "]){padding-inline:var(--mde-page-edge)!important}
+@media(orientation:landscape) and (min-width:760px){
+ #root[data-mde-route="ps_booking"]:has(>.mde-book-panel-active),#root[data-mde-route="ps_overlay"]{--mde-page-title-gap:5px}
+}
 </style>
 <script>
 // ================================================================
@@ -7921,6 +7941,7 @@ function switchTab(tab) {
 
 function render() {
   const root = $('root');
+  root.dataset.mdeRoute=activeTab;
   document.body.classList.toggle('ps-active', activeTab==='ps_booking');
   try {
   if(activeTab==='home')           { root.innerHTML=renderAboutSystem(); try{applyLogos();}catch(e){} }
