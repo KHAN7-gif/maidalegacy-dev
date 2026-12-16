@@ -4148,6 +4148,11 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root #ps-vBook .mde-new-right{position:sticky;top:48px}
   #root #ps-vBook .mde-new-stations .ps-stn{min-height:clamp(94px,10vw,132px)}
 }
+
+/* Keep the live count on the same row as Panel without a second header bar. */
+#root .mde-ps-booking .mde-ps-nav-active{margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;padding:5px 9px;border-radius:99px;background:#e4efe8;color:#17653c;font-size:12px;font-weight:750}
+#root .mde-ps-booking .mde-ps-nav-active i{width:6px;height:6px;border-radius:50%;background:currentColor}
+#root .mde-ps-booking .mde-ps-mobile-active{position:absolute;top:2px;left:calc(50% + 6px);min-width:14px;padding:2px 3px;border-radius:99px;background:#dcefe2;color:#17653c;text-align:center;font:850 9px/1 system-ui;box-shadow:0 0 0 1px #fafafb}
 </style>
 <script>
 // ================================================================
@@ -10177,8 +10182,9 @@ function getPsTabs(){const isAdmin=currentUser?.role==='Admin';return PS_TABS_AL
 const PS_TABS=PS_TABS_ALL;
 const PS_VIDS={panel:'ps-vPanel',booking:'ps-vBook',senarai:'ps-vList',analisis:'ps-vAnal',price:'ps-vPrice',station:'ps-vStation'};
 function psRNav(){const nav=document.getElementById('ps-hnav');if(!nav)return;
-  nav.innerHTML=getPsTabs().map(t=>`<button type="button" class="ps-ht${ps_av===t.k?' on':''}"${ps_av===t.k?' aria-current="page"':''} onclick="psSv('${t.k}')"><svg class="mde-ps-nav-icon" viewBox="0 0 24 24" aria-hidden="true">${t.icon}</svg>${mdePsTabLabel(t)}</button>`).join('');
-  for(const t of PS_TABS_ALL){const el=document.querySelector('.ps-mnt[data-psv="'+t.k+'"] .ps-mnt-lbl');if(el)el.textContent=mdePsTabLabel(t);}}
+  nav.innerHTML=getPsTabs().map(t=>`<button type="button" class="ps-ht${ps_av===t.k?' on':''}"${ps_av===t.k?' aria-current="page"':''} onclick="psSv('${t.k}')"><svg class="mde-ps-nav-icon" viewBox="0 0 24 24" aria-hidden="true">${t.icon}</svg>${mdePsTabLabel(t)}</button>`).join('')+`<span class="mde-ps-nav-active"><i aria-hidden="true"></i><b id="ps-hAct">0</b> ${mdePsLabel('Active','Aktif')}</span>`;
+  for(const t of PS_TABS_ALL){const el=document.querySelector('.ps-mnt[data-psv="'+t.k+'"] .ps-mnt-lbl');if(el)el.textContent=mdePsTabLabel(t);}  psUpdStats();
+}
 function psSv(v){
   // Guard: staff cannot access price tab
   if((v==='price'||v==='station'||v==='tvsettings')&&currentUser?.role!=='Admin'){v='panel';}
@@ -10207,17 +10213,18 @@ function psSv(v){
 }
 function psUpdStats(){
   const now=Date.now();
-  const actBks=ps_bks.filter(b=>b.status==='a'&&new Date(b.et)>now);
-  const act=actBks.length;
-  const ps5Act=actBks.filter(b=>PS_STATIONS.find(s=>s.id===b.sid)?.type==='PS5').length;
-  const ps4Act=actBks.filter(b=>PS_STATIONS.find(s=>s.id===b.sid)?.type==='PS4').length;
-  const erAct=actBks.filter(b=>PS_STATIONS.find(s=>s.id===b.sid)?.type==='eRacing').length;
-  const tot=ps_bks.filter(b=>b.date===psMyToday()&&b.status!=='x').reduce((s,b)=>s+b.amt,0);
-  const hA=document.getElementById('ps-hAct');const hT=document.getElementById('ps-hTot');const hC=document.getElementById('ps-hClk');
-  const hP5=document.getElementById('ps-hPS5');const hP4=document.getElementById('ps-hPS4');const hER=document.getElementById('ps-hER');
-  if(hA)hA.textContent=act;if(hT)hT.textContent=tot.toFixed(2);
-  if(hP5)hP5.textContent=ps5Act;if(hP4)hP4.textContent=ps4Act;if(hER)hER.textContent=erAct;
-  const d=psMyNow();if(hC)hC.textContent=`${psMy2(d.getHours())}:${psMy2(d.getMinutes())}:${psMy2(d.getSeconds())}`;
+  const act=ps_bks.filter(b=>b.status==='a'&&new Date(b.et)>now).length;
+  const desktop=document.getElementById('ps-hAct');
+  const mobile=document.getElementById('ps-hActMobile');
+  if(desktop&&desktop.textContent!==String(act))desktop.textContent=act;
+  if(mobile){
+    if(mobile.textContent!==String(act))mobile.textContent=act;
+    const label=act+' '+mdePsLabel('active sessions','sesi aktif');
+    if(mobile.getAttribute('aria-label')!==label){
+      mobile.setAttribute('aria-label',label);
+      mobile.title=label;
+    }
+  }
 }
 
 // PS Booking Timer
@@ -10371,18 +10378,6 @@ function renderPsBooking(){
           <button class="ps-act-cancel-btn" onclick="psCloseActSheet()">Tutup</button>
         </div>
       </div>
-      <!-- Header -->
-      <div class="ps-hdr">
-        <div class="ps-hb"><div class="ico">🎮</div><div class="nm" data-mde-legacy-page-title>PS Booking</div></div>
-        <div class="ps-hst">
-          <div class="ps-hsp"><div style="width:7px;height:7px;border-radius:50%;background:#34c759"></div><span id="ps-hAct">0</span> Aktif</div>
-          <div class="ps-hsp">🎮 <span id="ps-hPS5">0</span> PS5</div>
-          <div class="ps-hsp">🕹 <span id="ps-hPS4">0</span> PS4</div>
-          <div class="ps-hsp">🏎 <span id="ps-hER">0</span> eR</div>
-          <div class="ps-hsp">💰 RM <span id="ps-hTot">0.00</span></div>
-          <div class="ps-hclk" id="ps-hClk">--:--:--</div>
-        </div>
-      </div>
       <!-- Sub-tab (desktop & iPad) -->
       <nav class="ps-subtabs" id="ps-hnav"></nav>
       <!-- Content -->
@@ -10402,7 +10397,7 @@ function renderPsBooking(){
       <!-- Mobile Bottom Nav -->
       <div class="ps-mob-nav">
         <div class="ps-mob-nav-inner">
-          <button class="ps-mnt on" data-psv="panel" onclick="psSv('panel')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg><span class="ps-mnt-lbl">Panel</span></button>
+          <button class="ps-mnt on" data-psv="panel" onclick="psSv('panel')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg><span class="mde-ps-mobile-active" id="ps-hActMobile">0</span><span class="ps-mnt-lbl">Panel</span></button>
           <button class="ps-mnt" data-psv="booking" onclick="psSv('booking')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="ps-mnt-lbl">Booking</span></button>
           <button class="ps-mnt" data-psv="senarai" onclick="psSv('senarai')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><line x1="9" y1="3" x2="15" y2="3"/><line x1="8.5" y1="10" x2="15.5" y2="10"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg><span class="ps-mnt-lbl">Senarai</span></button>
           <button class="ps-mnt" data-psv="analisis" onclick="psSv('analisis')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="5"/><line x1="18" y1="20" x2="18" y2="10"/></svg><span class="ps-mnt-lbl">Analisis</span></button>
