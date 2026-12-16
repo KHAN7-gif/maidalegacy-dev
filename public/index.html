@@ -3493,6 +3493,17 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 }
 @media(prefers-contrast:more){.mde-page-title,.mde-fin-scope .mde-fin-title-mobile{color:#34373d}}
 </style>
+
+<style id="mde-sst-annual-v1">
+.mde-sst-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 12px 13px;color:var(--t1);font-size:12px}
+.mde-sst-toolbar label{font-weight:750}.mde-sst-toolbar select{min-height:36px;padding:0 10px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--t1);font:inherit;font-weight:750}
+.mde-sst-period{color:var(--t2)}.mde-sst-toolbar button{margin-left:auto;min-height:36px;border:0;border-radius:9px;background:#1e3a5f;color:#fff;font:inherit;font-weight:750;padding:0 11px;cursor:pointer}
+.mde-sst-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}.mde-sst-coverage{font-size:11px;color:#bbcadc;margin-top:6px}.mde-sst-hero{text-align:right;color:#b8c9dd;font-size:11px}.mde-sst-hero strong{display:block;margin-top:4px;color:#fbbf24;font-size:clamp(20px,3vw,32px);font-weight:900}
+.mde-sst-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0;padding:12px;background:#ffffff0d;border-radius:10px;text-align:center}
+.mde-sst-kpis strong{font-size:clamp(11px,1.6vw,17px);white-space:nowrap}.mde-sst-kpis small{display:block;margin-top:4px;color:#b8c9dd;font-size:10px;line-height:1.25}.mde-sst-kpi-0{color:#6ee7a4}.mde-sst-kpi-1{color:#ffd15d}.mde-sst-kpi-2{color:#ffa1a9}
+.mde-sst-grid{overflow-x:auto}.mde-sst-grid .sst-table{min-width:470px}.mde-sst-grid .sst-table tbody th{font-size:12px;white-space:nowrap;background:transparent}.mde-sst-tax{color:#ffd15d!important;font-weight:700}.mde-sst-missing{color:#9db0c2!important;font-style:italic}.mde-sst-total{background:#fbbf2423;font-weight:800}.mde-sst-notes p{color:#adbed2;font-size:10px;margin:7px 0 0}
+@media(max-width:390px){.mde-sst-toolbar{gap:6px}.mde-sst-toolbar button{margin-left:0}.mde-sst-kpis{padding:9px 4px;gap:3px}}
+</style>
 <script>
 // ================================================================
 //  BACKEND API CONFIG & CLOUD SYNC (self-hosted on Hostinger)
@@ -10983,116 +10994,96 @@ function renderAchievement(){
 // ================================================================
 //  SST 6% REPORT
 // ================================================================
-function renderSstReport(){
-  const SST_RATE=0.06;
-  const now=new Date();
-  const MN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
-  const months=[];
-  for(let i=5;i>=0;i--){
-    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
-    months.push({key:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,label:`${MN[d.getMonth()]} ${d.getFullYear()}`});
+
+let mdeSelectedSstYear=null;
+const MDE_SST_RATE=0.06; // existing DEV estimate; this change only adds year filtering
+function mdeSstYearOptions(currentYear){
+  return Array.from({length:Math.max(currentYear-2025+1,1)},(_,i)=>Math.max(currentYear,2025)-i);
+}
+function mdeSstContext(){
+  const [year,month]=psMyToday().split('-').map(Number);
+  const years=mdeSstYearOptions(year);
+  return {year,month,years,selected:years.includes(mdeSelectedSstYear)?mdeSelectedSstYear:years[0]};
+}
+function mdeSstRows(year,monthLimit,trs,bookings){
+  const money=x=>Number.isFinite(Number(x))?Number(x):0;
+  const prefix=String(year)+'-';
+  const bucket=Array.from({length:monthLimit},(_,i)=>({key:prefix+String(i+1).padStart(2,'0'),inc:0,exp:0,psBkAmt:0,txSewaan:0,recorded:false}));
+  const slot=date=>{
+    if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}/.test(date)||!date.startsWith(prefix))return;
+    const row=bucket[Number(date.slice(5,7))-1];
+    return row?.key===date.slice(0,7)?row:undefined;
+  };
+  for(const t of trs){
+    const r=slot(t.date);if(!r)continue;
+    const n=money(t.amount);
+    if(t.type==='expense'){r.exp+=n;r.recorded=true;continue;}
+    if(t.type!=='income')continue;
+    r.inc+=n;r.recorded=true;
+    const cat=String(t.category||'').toLowerCase(),desc=String(t.desc||'').toLowerCase();
+    if(cat.includes('sewaan')||cat.includes('ps booking')||cat.includes('station')||desc.includes('ps booking')||desc.includes('sewaan'))r.txSewaan+=n;
   }
-
-  const rows=months.map(m=>{
-    const allInc=tx.filter(t=>t.type==='income'&&t.date&&t.date.startsWith(m.key));
-    const exp=tx.filter(t=>t.type==='expense'&&t.date&&t.date.startsWith(m.key)).reduce((s,t)=>s+(t.amount||0),0);
-    const totInc=allInc.reduce((s,t)=>s+(t.amount||0),0);
-
-    // PS Booking sewaan: from ps_bks directly
-    const psBkAmt=ps_bks.filter(b=>b.date&&b.date.startsWith(m.key)&&b.status!=='x').reduce((s,b)=>s+b.amt,0);
-
-    // Also from Transaksi with Sewaan keyword (for older months before PS Booking existed)
-    const txSewaan=allInc.filter(t=>{
-      const cat=(t.category||'').toLowerCase();
-      const desc=(t.desc||'').toLowerCase();
-      return cat.includes('sewaan')||cat.includes('ps booking')||cat.includes('station')||desc.includes('ps booking')||desc.includes('sewaan');
-    }).reduce((s,t)=>s+(t.amount||0),0);
-
-    // Use whichever is higher (avoid double-counting if same data)
-    const psTotal=Math.max(psBkAmt, txSewaan);
-    const sstAmt=psTotal*SST_RATE;
-    const otherInc=Math.max(0,totInc-psTotal);
-    return{...m,inc:totInc,exp,psTotal,psBkAmt,txSewaan,sstAmt,otherInc};
+  for(const b of bookings){const r=slot(b.date);if(!r||b.status==='x')continue;r.psBkAmt+=money(b.amt);r.recorded=true;}
+  return bucket.map(r=>{
+    const psTotal=Math.max(r.psBkAmt,r.txSewaan);
+    return {...r,psTotal,sstAmt:psTotal*MDE_SST_RATE,otherInc:Math.max(0,r.inc-psTotal)};
   });
-
-  const totSST=rows.reduce((s,r)=>s+r.sstAmt,0);
-  const totPS=rows.reduce((s,r)=>s+r.psTotal,0);
-  const totInc=rows.reduce((s,r)=>s+r.inc,0);
-  const totExp=rows.reduce((s,r)=>s+r.exp,0);
-  const curM=rows[rows.length-1];
-
-  return`
-    <div class="top-bar" style="position:sticky;top:0;z-index:40;background:var(--bg)">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px 10px">
-        <div style="font-size:18px;font-weight:900" data-mde-legacy-page-title>📑 Laporan SST 6%</div>
-        <button onclick="pdfSstReport()" style="padding:8px 16px;border:none;border-radius:10px;background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">🖨️ Cetak PDF</button>
-      </div>
+}
+function setMdeSstYear(value){
+  const n=Number(value);
+  if(!mdeSstContext().years.includes(n))return;
+  mdeSelectedSstYear=n;
+  if(activeTab==='sst_report'){render();document.getElementById('mdeSstYear')?.focus({preventScroll:true});}
+}
+function mdeSstView(){
+  const d=mdeSstContext(),en=mdeFinanceLang==='en',l=(a,b)=>en?a:b;
+  const n=d.selected===d.year?d.month:12;
+  const rows=mdeSstRows(d.selected,n,tx,ps_bks);
+  const total=rows.reduce((t,r)=>({inc:t.inc+r.inc,exp:t.exp+r.exp,rental:t.rental+r.psTotal,sst:t.sst+r.sstAmt,other:t.other+r.otherInc}),{inc:0,exp:0,rental:0,sst:0,other:0});
+  const names=Array.from({length:12},(_,i)=>new Intl.DateTimeFormat(en?'en-MY':'ms-MY',{month:'short',timeZone:'UTC'}).format(new Date(Date.UTC(d.selected,i,1))));
+  const period=names[0]+'–'+names[n-1]+' '+d.selected;
+  const fmt=x=>'RM '+new Intl.NumberFormat(en?'en-MY':'ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}).format(x);
+  return {...d,l,rows,total,n,names,period,fmt,coverage:rows.filter(r=>r.recorded).length};
+}
+function mdeSstTable(v){
+  const {l,rows,names,fmt,total,coverage,period}=v;
+  const heads=[l('Month','Bulan'),l('PS Rental','Sewaan PS'),l('Estimated SST','Anggaran SST'),l('Other Income','Pendapatan Lain'),l('Expenses','Perbelanjaan')];
+  const vals=r=>[r.psTotal,r.sstAmt,r.otherInc,r.exp];
+  return '<table class="sst-table"><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>'<tr'+(v.selected===v.year&&i===v.month-1?' class="sst-total-row"':'')+'><th scope="row">'+names[i]+' '+v.selected+'</th>'+
+    (r.recorded?vals(r).map((x,k)=>'<td'+(k<2?' class="mde-sst-tax"':'')+'>'+fmt(x)+(k===0&&r.psBkAmt>0&&r.txSewaan>0?'*':'')+'</td>').join(''):
+    '<td colspan="4" class="mde-sst-missing">'+l('No records','Tiada rekod')+'</td>')+'</tr>').join('')+
+   '<tr class="mde-sst-total"><th scope="row">'+l('Total','Jumlah')+' · '+period+'</th>'+[total.rental,total.sst,total.other,total.exp].map(x=>'<td>'+(coverage?fmt(x):'—')+'</td>').join('')+'</tr></tbody></table>';
+}
+function mdeSstNotes(v){
+ const l=v.l;return '<p>'+l('* Where both sources have rental recorded, the estimate uses the higher monthly amount (existing rule). Review both sources before relying on the total.','* Jika kedua-dua sumber ada rekod sewaan, anggaran guna amaun bulanan yang lebih tinggi (kaedah sedia ada). Semak kedua-dua sumber sebelum guna jumlah ini.')+'</p>'+
+ '<p>'+l('Internal estimate based on available records; not an official SST filing.','Anggaran dalaman berdasarkan rekod yang ada; bukan penyata SST rasmi.')+'</p>';
+}
+function renderSstReport(){
+  const v=mdeSstView(),{l,selected,years,period,fmt,total,coverage,n}=v;
+  const rate=new Intl.NumberFormat(mdeFinanceLang==='en'?'en-MY':'ms-MY',{style:'percent'}).format(MDE_SST_RATE);
+  return `
+    <div class="mde-sst-toolbar">
+      <label for="mdeSstYear">${l('View by year','Lihat ikut tahun')}</label>
+      <select id="mdeSstYear" onchange="setMdeSstYear(this.value)">${years.map(y=>'<option value="'+y+'"'+(y===selected?' selected':'')+'>'+y+'</option>').join('')}</select>
+      <span class="mde-sst-period">${period}</span>
+      <button type="button" onclick="pdfSstReport()">${l('Print SST PDF','Cetak PDF SST')}</button>
     </div>
-
-    <div class="sst-card" id="sst-main-card">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
-        <div>
-          <div class="sst-rate">6%</div>
-          <div class="sst-label">Kadar SST Semasa · Service Tax</div>
-          <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:6px">Sewaan Station PS Gaming</div>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:700;text-transform:uppercase;letter-spacing:.5px">Bulan Ini (${curM.label})</div>
-          <div style="font-size:28px;font-weight:900;color:#fbbf24;margin-top:4px">RM ${curM.sstAmt.toFixed(2)}</div>
-          <div style="font-size:11px;color:rgba(255,255,255,.4)">SST atas RM ${curM.psTotal.toFixed(2)}</div>
-        </div>
+    <section class="sst-card" id="sst-main-card">
+      <div class="mde-sst-head"><div><div class="sst-rate">${rate}</div>
+        <div class="sst-label">${l('Rate used in this estimate','Kadar digunakan dalam anggaran')}</div>
+        <div class="mde-sst-coverage">${coverage}/${n} ${l('months with records','bulan ada rekod')} · ${period}</div></div>
+        <div class="mde-sst-hero"><div>${l('Estimated SST','Anggaran SST')} · ${selected}</div><strong>${coverage?fmt(total.sst):'—'}</strong></div>
       </div>
-
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;padding:12px;background:rgba(255,255,255,.05);border-radius:10px">
-        <div style="text-align:center"><div style="font-size:16px;font-weight:900;color:#4ade80">RM ${totInc.toFixed(2)}</div><div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px">JUMLAH INCOME</div></div>
-        <div style="text-align:center"><div style="font-size:16px;font-weight:900;color:#fbbf24">RM ${totPS.toFixed(2)}</div><div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px">SEWAAN PS</div></div>
-        <div style="text-align:center"><div style="font-size:16px;font-weight:900;color:#f87171">RM ${totSST.toFixed(2)}</div><div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px">JUMLAH SST</div></div>
-      </div>
-
-      <div style="overflow-x:auto">
-        <table class="sst-table">
-          <thead><tr><th>Bulan</th><th>Sewaan PS (RM)</th><th>SST 6% (RM)</th><th>Income Lain (RM)</th><th>Perbelanjaan (RM)</th></tr></thead>
-          <tbody>
-            ${rows.map((r,i)=>{
-              const isCur=i===rows.length-1;
-              const srcNote=r.psBkAmt>0&&r.txSewaan>0?'*':'';
-              return`<tr ${isCur?'class="sst-total-row"':''}>
-                <td style="font-weight:${isCur?'900':'600'}">${r.label}</td>
-                <td style="${r.psTotal>0?'color:#fbbf24;font-weight:800':''}">RM ${r.psTotal.toFixed(2)}${srcNote}</td>
-                <td style="color:#fbbf24;font-weight:800">RM ${r.sstAmt.toFixed(2)}</td>
-                <td>RM ${r.otherInc.toFixed(2)}</td>
-                <td>RM ${r.exp.toFixed(2)}</td>
-              </tr>`;
-            }).join('')}
-            <tr style="background:rgba(255,215,0,.12)">
-              <td style="font-weight:900;color:#fbbf24">JUMLAH (6 Bln)</td>
-              <td style="font-weight:900;color:#fbbf24">RM ${totPS.toFixed(2)}</td>
-              <td style="font-weight:900;color:#fbbf24">RM ${totSST.toFixed(2)}</td>
-              <td style="color:rgba(255,255,255,.5)">—</td>
-              <td style="color:rgba(255,255,255,.5)">—</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:8px">* Nilai mengambil kira PS Booking dan Transaksi bertajuk Sewaan — diambil nilai tertinggi untuk elak pengiraan berganda.</div>
-    </div>
-
-    <div style="margin:0 12px 12px;background:rgba(30,58,95,.08);border-radius:16px;padding:16px;border:1px solid rgba(30,58,95,.15)">
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:var(--t1)">ℹ️ Nota SST</div>
-      <div style="font-size:12px;color:var(--t2);line-height:1.7">
-        • SST 6% dikenakan ke atas perkhidmatan sewaan peralatan rekreasi<br>
-        • Threshold pendaftaran SST: RM500,000 setahun<br>
-        • Pengiraan berdasarkan <strong>PS Booking</strong> dan transaksi income bertajuk <strong>Sewaan</strong><br>
-        • Bulan sebelum PS Booking digunakan: data diambil dari Transaksi manual<br>
-        • Laporan ini adalah anggaran — rujuk akaun profesional untuk pematuhan cukai rasmi
-      </div>
-    </div>
-
-    <div style="margin:0 12px 24px;background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--border)">
-      <div style="font-size:13px;font-weight:800;margin-bottom:12px">🔄 Backup & Laporan</div>
+      <div class="mde-sst-kpis">${[[l('Recorded Income','Pendapatan Direkodkan'),total.inc],[l('PS Rental','Sewaan PS'),total.rental],[l('Estimated SST','Anggaran SST'),total.sst]].map(([label,x],i)=>'<div><strong class="mde-sst-kpi-'+i+'">'+(coverage?fmt(x):'—')+'</strong><small>'+label+'</small></div>').join('')}</div>
+      <div class="mde-sst-grid">${mdeSstTable(v)}</div>
+      <div class="mde-sst-notes">${mdeSstNotes(v)}</div>
+    </section>
+    <div class="mde-sst-backup" style="margin:0 12px 24px;background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--border)">
+      <div style="font-size:13px;font-weight:800;margin-bottom:12px">${l('Backup & Reports','Backup & Laporan')}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-        <button onclick="doManualBackup()" style="flex:1;padding:11px;border:none;border-radius:12px;background:linear-gradient(135deg,#34c759,#28a745);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 3px 10px rgba(52,199,89,.3)">💾 Backup Sekarang (JSON)</button>
-        <button onclick="generateMonthlyPDF()" style="flex:1;padding:11px;border:none;border-radius:12px;background:linear-gradient(135deg,#007aff,#0051d5);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 3px 10px rgba(0,122,255,.3)">📄 Laporan Bulanan PDF</button>
+        <button class="btn btn-p" onclick="doManualBackup()">${l('Back up now (JSON)','Backup sekarang (JSON)')}</button>
+        <button class="btn" onclick="generateMonthlyPDF()">${l('General monthly PDF','PDF bulanan umum')}</button>
       </div>
       <div id="backup-status" style="font-size:12px;color:var(--t2);min-height:20px"></div>
     </div>`;
@@ -11165,7 +11156,17 @@ th{background:#d4006b;color:#fff;padding:7px 10px;text-align:left;font-size:11px
   w.document.write(html);w.document.close();
 }
 
-function pdfSstReport(){ generateMonthlyPDF(); }
+
+function pdfSstReport(){
+  const v=mdeSstView(),l=v.l;
+  const title=l('SST Report','Laporan SST')+' · '+v.selected;
+  const pop=window.open('','_blank');
+  if(!pop){alert(l('Allow pop-ups to print this report.','Benarkan tetingkap timbul untuk cetak laporan.'));return;}
+  pop.document.open();
+  pop.document.write('<!doctype html><html lang="'+(mdeFinanceLang==='en'?'en':'ms')+'"><head><meta charset="utf-8"><title>'+title+'</title><style>@page{size:A4 landscape;margin:14mm}body{font-family:Arial,sans-serif;color:#172733}h1{margin:0 0 7px;font-size:26px}p{font-size:12px;margin:7px 0}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:11px}th,td{padding:8px;border:1px solid #cbd5e1;text-align:left}thead,.mde-sst-total{background:#edf3f8;font-weight:bold}.mde-sst-missing{color:#526475}</style></head><body><h1>'+title+'</h1><p>'+v.period+' | '+v.coverage+'/'+v.n+' '+l('months with records','bulan ada rekod')+' | '+l('Estimated SST','Anggaran SST')+': <b>'+(v.coverage?v.fmt(v.total.sst):'—')+'</b></p>'+mdeSstTable(v)+mdeSstNotes(v)+'</body></html>');
+  pop.document.close();pop.focus();pop.print();
+}
+
 
 // ================================================================
 //  MANUAL BACKUP (JSON download)
@@ -13076,6 +13077,7 @@ function setMdeFinanceLang(lang,trigger){
  detailed=document.querySelector('.mde-fin-scope .mde-show-legacy[aria-expanded=true]');
  mdeFinanceLang=lang;
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
+ if(old!==lang&&activeTab==='sst_report')render();
  if(old!==lang&&activeTab==='finance_analytics'){
    render();
    if(cash){const input=document.querySelector('.mde-fin-scope #mde-cf-exp');if(input)input.checked=true;}
