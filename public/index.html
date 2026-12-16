@@ -3723,6 +3723,46 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #numpadModal .key-confirm{grid-column:4;grid-row:2/span 3;background:#922269;border-color:transparent;color:#fff;font-size:24px}
 #numpadModal .numpad-key:active{filter:brightness(.93)}
 #numpadModal :focus-visible{outline:2px solid #751652;outline-offset:2px}
+
+#root .mde-rec{max-width:none;padding:0;margin:0 clamp(12px,1.6vw,24px) 14px;display:grid;gap:10px;min-width:0;color:#22242a}
+#root .mde-rec .rec-sum-bar{margin:0;background:transparent;border:0;border-radius:0;box-shadow:none;gap:8px}
+#root .mde-rec .rsb-item{min-width:0;text-align:left;background:#e4e5e8;border:0;border-radius:15px;padding:9px 11px}
+#root .mde-rec .mde-rec-in{color:#17653c}
+#root .mde-rec .mde-rec-out{color:#a32736}
+#root .mde-rec .mde-rec-net{background:#f4e3ef;color:#93216a}
+#root .mde-rec .rsb-lbl,#root .mde-rec .rsb-val{color:inherit;overflow-wrap:anywhere}
+#root .mde-rec .rsb-lbl{margin-bottom:3px;text-transform:none;letter-spacing:0;font-size:11px}
+#root .mde-rec .rsb-val{font-size:clamp(13px,2vw,26px);line-height:1.1;font-variant-numeric:tabular-nums}
+#root .mde-rec .filter-card,#root .mde-rec-list{margin:0;background:#e4e5e8;border:0;border-radius:18px;box-shadow:none;min-width:0;padding:10px}
+#root .mde-rec-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:end}
+#root .mde-rec-filters .fi{min-width:0;margin:0}
+#root .mde-rec-filters label{display:block;color:#454a53;font-size:11px;font-weight:750;margin-bottom:4px}
+#root .mde-rec-filters :is(input,select){width:100%;min-width:0;min-height:36px;border-radius:9px;background:#fafafb;color:#25262b;padding:6px;border:1px solid #d2d5db;font-size:12px}
+#root .mde-rec-filter-actions{display:flex;gap:5px;grid-column:1/-1}
+#root .mde-rec-filter-actions button{flex:1}
+#root .mde-rec #applyF{background:#292a2e;color:#fff}
+#root .mde-rec-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:1px 2px 8px}
+#root .mde-rec .insight-bar{background:transparent;border:0;box-shadow:none;margin:0;padding:0;color:#434851;font-size:12px}
+#root .mde-rec .bulk-bar{margin:0;padding:0;gap:5px}
+#root .mde-rec #selCount{font-size:11px;font-weight:700;color:#515762}
+#root .mde-rec :is(.bulk-bar,.export-row,.mde-rec-filter-actions) .btn{border-radius:9px;min-height:34px;padding:5px 9px;font-size:11px;white-space:nowrap}
+#root .mde-rec .exp-doc-btn{background:#f4e3ef;color:#832062;border:1px solid #edd5e6}
+#root .mde-rec .rec-wrap-card{overflow:auto;border-radius:12px;box-shadow:none;background:#fff;border:1px solid #dadddf}
+#root .mde-rec .rec-tbl{width:100%;min-width:575px;border-collapse:separate;border-spacing:0}
+#root .mde-rec .rec-tbl th{position:sticky;top:0;z-index:2;background:#f3f4f6;color:#414652}
+#root .mde-rec .rec-tbl :is(td,th){padding-block:7px}
+#root .mde-rec .rec-tbl td:nth-child(4),#root .mde-rec .rec-tbl td:nth-child(5){max-width:200px!important}
+#root .mde-rec .rec-tbl .act-ico-btn{width:30px;height:30px;margin-inline-end:2px}
+#root .mde-rec .mde-rec-empty{padding:22px 10px;text-align:center;color:#535963}
+#root .mde-rec-export{margin-top:8px;color:#292b30;font-size:12px;font-weight:750}
+#root .mde-rec-export summary{cursor:pointer;padding:5px 3px}
+#root .mde-rec-export .export-row{margin-top:3px}
+#root .mde-rec-export .btn{background:#f7f7f9!important;color:#30323a!important;border:1px solid #d0d3d9!important}
+@media(min-width:1050px){
+  #root .mde-rec-filters{grid-template-columns:1fr 1fr .8fr 1.1fr .75fr .7fr auto}
+  #root .mde-rec-filter-actions{grid-column:auto}
+  #root .mde-rec .rec-wrap-card{max-height:clamp(220px,51dvh,630px)}
+}
 </style>
 <script>
 // ================================================================
@@ -5308,7 +5348,8 @@ function getFiltered() {
 }
 
 function renderRecord() {
-  const f=getFiltered();
+  const f=getFiltered(), en=mdeFinanceLang==='en', name=(a,b)=>en?a:b;
+  const all=name('All','Semua');
   const allCats=[...new Set(tx.map(t=>t.category))];
   const totIn=f.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
   const totEx=f.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
@@ -5340,80 +5381,62 @@ function renderRecord() {
       </td>
     </tr>`).join('');
 
-  let yearOpts='<option value="">Semua</option>';
+  let yearOpts=`<option value="">${all}</option>`;
   for(let y=2025;y<=2030;y++) yearOpts+=`<option value="${y}"${recF.year===String(y)?' selected':''}>${y}</option>`;
-  const mNames=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
-
-  return `<div class="rec-wrap">
-    <div class="sec-hdr" style="padding-top:16px"><span class="sec-title" data-mde-legacy-page-title>📋 List of Records</span></div>
-    <div class="filter-card">
-      <div class="fg">
-        <div class="fi"><label>FROM</label><input type="date" id="fFrom" class="fi-in" value="${recF.from}"></div>
-        <div class="fi"><label>UP TO</label><input type="date" id="fTo" class="fi-in" value="${recF.to}"></div>
-      </div>
-      <div class="fg">
-        <div class="fi"><label>TYPES</label>
-          <select id="fType" class="fi-sel">
-            <option value="">All</option>
-            <option value="income"${recF.type==='income'?' selected':''}>Revenue</option>
-            <option value="expense"${recF.type==='expense'?' selected':''}>Expenses</option>
-          </select>
-        </div>
-        <div class="fi"><label>CATEGORIES</label>
-          <select id="fCat" class="fi-sel">
-            <option value="">All</option>
-            ${allCats.map(c=>`<option value="${c}"${recF.cat===c?' selected':''}>${c}</option>`).join('')}
-          </select>
-        </div>
-      </div>
-      <div class="fg">
-        <div class="fi"><label>MONTH</label>
-          <select id="fMonth" class="fi-sel">
-            <option value="">All</option>
-            ${mNames.map((m,i)=>`<option value="${i}"${recF.month===String(i)?' selected':''}>${m}</option>`).join('')}
-          </select>
-        </div>
-        <div class="fi"><label>YEAR</label><select id="fYear" class="fi-sel">${yearOpts}</select></div>
-        <div class="fi" style="display:flex;gap:6px;align-items:flex-end">
-          <button class="btn btn-p sm" id="applyF" style="flex:2">Look for</button>
-          <button class="btn btn-s sm" id="resetF" style="padding:8px 10px">↺</button>
-        </div>
-      </div>
+  const months=name(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']);
+  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const opt=(v,l,selected)=>`<option value="${esc(v)}"${selected?' selected':''}>${esc(l)}</option>`;
+  const field=(id,label,inner)=>`<div class="fi"><label for="${id}">${label}</label>${inner}</div>`;
+  const select=(id,body)=>`<select id="${id}" class="fi-sel">${body}</select>`;
+  return `<section class="rec-wrap mde-rec">
+    <div class="rec-sum-bar" aria-label="${name('Filtered totals','Jumlah mengikut penapis')}">
+      <div class="rsb-item mde-rec-in"><div class="rsb-lbl">${name('Income','Pendapatan')}</div><div class="rsb-val">${fmtFull(totIn)}</div></div>
+      <div class="rsb-item mde-rec-out"><div class="rsb-lbl">${name('Expenses','Perbelanjaan')}</div><div class="rsb-val">${fmtFull(totEx)}</div></div>
+      <div class="rsb-item mde-rec-net"><div class="rsb-lbl">${name('Balance','Baki')}</div><div class="rsb-val">${fmtFull(totIn-totEx)}</div></div>
     </div>
+    <div class="filter-card mde-rec-filters">
+      ${field('fFrom',name('From','Dari'),`<input type="date" id="fFrom" class="fi-in" value="${esc(recF.from)}">`)}
+      ${field('fTo',name('To','Hingga'),`<input type="date" id="fTo" class="fi-in" value="${esc(recF.to)}">`)}
+      ${field('fType',name('Type','Jenis'),select('fType',opt('',all)+opt('income',name('Income','Pendapatan'),recF.type==='income')+opt('expense',name('Expenses','Perbelanjaan'),recF.type==='expense')))}
+      ${field('fCat',name('Category','Kategori'),select('fCat',opt('',all)+allCats.map(c=>opt(c,c,recF.cat===c)).join('')))}
+      ${field('fMonth',name('Month','Bulan'),select('fMonth',opt('',all)+months.map((m,k)=>opt(k,m,recF.month===String(k))).join('')))}
+      ${field('fYear',name('Year','Tahun'),select('fYear',yearOpts))}
+      <div class="mde-rec-filter-actions"><button type="button" class="btn btn-p sm" id="applyF">${name('Apply','Tapis')}</button><button type="button" class="btn btn-s sm" id="resetF">${name('Reset','Set Semula')}</button></div>
+    </div>
+    <div class="mde-rec-list">
+    <div class="mde-rec-tools">
     <div class="insight-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-      <span>📊 <strong>${f.length} rekod</strong>${topCat?` &nbsp;·&nbsp; 🏆 Tertinggi: <strong style="color:var(--p)">${topCat[0]}</strong> (${fmtFull(topCat[1])})`:''}</span>
-      ${sCnt>0?`<span style="background:var(--p-lt);color:var(--p);padding:4px 10px;border-radius:var(--r-full);font-size:12px;font-weight:700">${sCnt} dipilih</span>`:''}
+      <span>📊 <strong>${f.length} ${name('records','rekod')}</strong>${topCat?` &nbsp;·&nbsp; ${name('Top category:','Kategori tertinggi:')} <strong style="color:var(--p)">${topCat[0]}</strong> (${fmtFull(topCat[1])})`:''}</span>
+      ${sCnt>0?`<span style="background:var(--p-lt);color:var(--p);padding:4px 10px;border-radius:var(--r-full);font-size:12px;font-weight:700">${sCnt} ${name('selected','dipilih')}</span>`:''}
     </div>
     <div class="bulk-bar">
-      <button class="btn btn-p sm" id="bulkEditBtn">✏️ Edit Categories</button>
-      <button class="btn btn-d sm" id="bulkDelBtn">🗑️ Delete Selected</button>
-      <span id="selCount" style="font-size:11px;color:var(--t2);font-weight:600">${sCnt} selected</span>
+      <button class="btn btn-p sm" id="bulkEditBtn">${name('Edit Categories','Edit Kategori')}</button>
+      <button class="btn btn-d sm" id="bulkDelBtn">${name('Delete Selected','Padam Dipilih')}</button>
+      <span id="selCount" style="font-size:11px;color:var(--t2);font-weight:600">${sCnt} ${name('selected','dipilih')}</span>
     </div>
-    <div class="rec-wrap-card">
+    </div>
+    <div class="rec-wrap-card" tabindex="0" aria-label="${name('Transaction table','Jadual transaksi')}">
       <table class="rec-tbl">
         <thead><tr>
           <th style="width:36px;padding:11px 8px 11px 14px"><input type="checkbox" id="selAll"${f.length>0&&[...f].every(t=>selIds.has(t.id))?' checked':''}></th>
-          <th>DATE</th><th>TYPES</th><th>CATEGORIES</th>
-          <th>REMARKS</th><th>QUANTITY</th><th>ACTION</th>
+          <th>${name('Date','Tarikh')}</th><th>${name('Type','Jenis')}</th><th>${name('Category','Kategori')}</th>
+          <th>${name('Description','Keterangan')}</th><th>${name('Amount','Jumlah')}</th><th>${name('Actions','Tindakan')}</th>
         </tr></thead>
-        <tbody id="recBody">${rows}</tbody>
+        <tbody id="recBody">${rows||`<tr><td colspan="7" class="mde-rec-empty">${name('No matching transactions.','Tiada transaksi sepadan.')}</td></tr>`}</tbody>
       </table>
     </div>
-    <div class="export-row">
+    <details class="mde-rec-export"><summary>${name('Export & Import','Eksport & Import')}</summary><div class="export-row">
       <button class="btn btn-p sm" id="expCSV">CSV</button>
       <button class="btn btn-p sm" id="expXLSX">Excel</button>
-      <button class="btn btn-p sm" id="expReport">Reports</button>
+      <button class="btn btn-p sm" id="expReport">${name('Reports','Laporan')}</button>
       <button class="btn btn-s sm" id="expJSONBtn" style="background:#e0f2fe;color:#0369a1;border:1.5px solid #7dd3fc">📤 JSON</button>
       <button class="btn btn-s sm" id="impJSON">📥 Import JSON</button>
       <button class="btn btn-s sm" id="prtPDF">PDF</button>
-      <button class="btn exp-doc-btn" id="selDocBtn" title="Buat dokumen dari item terpilih">📄 Documents</button>
+      <button class="btn exp-doc-btn" id="selDocBtn" title="Buat dokumen dari item terpilih">${name('Documents','Dokumen')}</button>
     </div>
-    <div class="rec-sum-bar">
-      <div class="rsb-item"><div class="rsb-lbl">REVENUE</div><div class="rsb-val income">${fmtFull(totIn)}</div></div>
-      <div class="rsb-item"><div class="rsb-lbl">EXPENSES</div><div class="rsb-val expense">${fmtFull(totEx)}</div></div>
-      <div class="rsb-item"><div class="rsb-lbl">BALANCE</div><div class="rsb-val ${totIn-totEx<0?'expense':''}" style="${totIn-totEx>=0?'color:var(--t1)':''}">${fmtFull(totIn-totEx)}</div></div>
+    </details>
     </div>
-  </div>`;
+  </section>`;
 }
 
 // ================================================================
@@ -7500,7 +7523,7 @@ function attachRecEvents() {
 }
 
 function updateSelCount() {
-  const sp=$('selCount');if(sp) sp.textContent=`${selIds.size} selected`;
+  const sp=$('selCount');if(sp) sp.textContent=`${selIds.size} ${mdeFinanceLang==='en'?'selected':'dipilih'}`;
   const sa=$('selAll');
   if(sa){const all=document.querySelectorAll('.r-cb');sa.checked=all.length>0&&[...all].every(c=>c.checked);}
 }
@@ -13309,6 +13332,14 @@ function setMdeFinanceLang(lang,trigger){
  mdeFinanceLang=lang;
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
  if(old!==lang&&['sst_report','calendar'].includes(activeTab))render();
+ if(old!==lang&&activeTab==='record'){
+   const ids=['fFrom','fTo','fType','fCat','fMonth','fYear'];
+   const draft=ids.map(id=>document.getElementById(id)?.value);
+   const expanded=!!document.querySelector('.mde-rec-export[open]');
+   render();
+   ids.forEach((id,i)=>{const el=document.getElementById(id);if(el&&draft[i]!==undefined)el.value=draft[i];});
+   if(expanded)document.querySelector('.mde-rec-export')?.setAttribute('open','');
+ }
  if(old!==lang&&activeTab==='finance_analytics'){
    render();
    if(cash){const input=document.querySelector('.mde-fin-scope #mde-cf-exp');if(input)input.checked=true;}
