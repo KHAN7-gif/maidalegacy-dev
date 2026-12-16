@@ -4153,6 +4153,16 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-ps-booking .mde-ps-nav-active{margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;padding:5px 9px;border-radius:99px;background:#e4efe8;color:#17653c;font-size:12px;font-weight:750}
 #root .mde-ps-booking .mde-ps-nav-active i{width:6px;height:6px;border-radius:50%;background:currentColor}
 #root .mde-ps-booking .mde-ps-mobile-active{position:absolute;top:2px;left:calc(50% + 6px);min-width:14px;padding:2px 3px;border-radius:99px;background:#dcefe2;color:#17653c;text-align:center;font:850 9px/1 system-ui;box-shadow:0 0 0 1px #fafafb}
+
+/* Match the Booking Records title on all PS Booking sections. */
+#root .mde-ps-booking .mde-ps-section-head{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 12px;min-height:47px;padding:12px 16px 10px;background:#f8f8fa}
+#root .mde-ps-booking .mde-ps-section-head .mde-ps-title{font-size:clamp(16px,2vw,20px);font-weight:850;letter-spacing:-.03em;line-height:1.2;color:#272830;margin:0;gap:8px}
+#root .mde-ps-booking .mde-ps-section-head .mde-ps-nav-icon{width:17px;height:17px;color:#93216a}
+#root .mde-ps-booking :is(.mde-book-panel,.mde-new-booking,#ps-vStation)>.mde-ps-section-head{border-radius:15px;margin:0 0 9px}
+#root .mde-ps-booking .mde-book-panel{padding-top:0;padding-inline:0}
+#root .mde-ps-booking .mde-ps-head-date{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#525660}
+#root .mde-ps-booking .mde-ps-head-date input{width:clamp(105px,14vw,150px);min-width:0;padding:5px 7px;border:1px solid #d9dbe2;border-radius:8px;background:#fff;color:#272830}
+#root #ps-vStation .ps-ch h3.ps-ct{margin:0}
 </style>
 <script>
 // ================================================================
@@ -9322,10 +9332,7 @@ function psRPanel(){
   const panel=document.getElementById('ps-vPanel');
   if(!panel)return;
   panel.innerHTML=`<div class="mde-book-panel">
-    <div class="mde-book-head">
-      <div><h2>${l('Station Panel','Panel Stesen')}</h2><span>${l('Bookings and station status','Tempahan dan status stesen')}</span></div>
-      <label><span>${l('Date','Tarikh')}</span><input type="date" class="ps-fb" value="${esc(ps_pDate)}" onchange="ps_pDate=this.value;psRPanel()"></label>
-    </div>
+    ${mdePsSectionHeader('panel','Station Panel','Panel Stesen',`<label class="mde-ps-head-date"><span>${l('Date','Tarikh')}</span><input type="date" class="ps-fb" value="${esc(ps_pDate)}" onchange="ps_pDate=this.value;psRPanel()"></label>`)}
     <section class="mde-book-kpis" aria-label="${l('Booking summary','Ringkasan tempahan')}">
       ${stats.map(([k,label,v])=>`<div class="mde-book-kpi mde-book-${k}"><span>${label}</span><strong>${v}</strong></div>`).join('')}
     </section>
@@ -9454,7 +9461,7 @@ function psRBook(openDetails=false){
   const dialogScroll=oldDialog?.querySelector('.mde-new-dialog-body')?.scrollTop||0;
   panel.innerHTML=`
     <div class="mde-new-booking">
-      <div class="mde-new-header"><h2 class="ps-ct mde-ps-title">${mdePsTitle('booking','New Booking','Tempahan Baharu')}</h2></div>
+      ${mdePsSectionHeader('booking','New Booking','Tempahan Baharu')}
       <div class="mde-new-layout">
         <section class="mde-new-stations">
           <div class="mde-new-step"><i>1</i><div><h3>${l('Choose a station','Pilih stesen')}</h3><p>${l('Select an available station to begin.','Pilih stesen yang kosong untuk mula.')}</p></div></div>
@@ -9739,7 +9746,7 @@ function psRList(){
   const fy=(k,lbl,cls='')=>`<button class="ps-fp${ps_lFilt.payment===k?' on'+(cls?' '+cls:''):''}" onclick="psSetLFilt('payment','${k}')">${lbl}</button>`;
   document.getElementById('ps-vList').innerHTML=`
     <div class="ps-card">
-      <div class="ps-ch"><h2 class="ps-ct mde-ps-title">${mdePsTitle('senarai','Booking Records','Senarai Tempahan')}</h2></div>
+      ${mdePsSectionHeader('senarai','Booking Records','Senarai Tempahan')}
       <div class="ps-list-topbar">
         <div>
           <div class="ps-list-total">RM ${tot.toFixed(2)}</div>
@@ -9954,9 +9961,7 @@ function psRAnalFull(){
 
   document.getElementById('ps-vAnal').innerHTML=`
     <div class="ps-card">
-      <div class="ps-ch" style="padding-bottom:12px">
-        <h2 class="ps-ct mde-ps-title">${mdePsTitle('analisis','Booking Analytics','Analisis Tempahan')}</h2>
-      </div>
+      ${mdePsSectionHeader('analisis','Booking Analytics','Analisis Tempahan')}
 
       <!-- ===== DAILY ===== -->
       <div style="padding:0 22px">
@@ -10132,7 +10137,7 @@ function psRPrice(){
 
   document.getElementById('ps-vPrice').innerHTML=`
     <div class="ps-card">
-      <div class="ps-ch"><h2 class="ps-ct mde-ps-title">${mdePsTitle('price','Booking Rates','Kadar Tempahan')}</h2></div>
+      ${mdePsSectionHeader('price','Booking Rates','Kadar Tempahan')}
       <div class="ps-price-action-bar">${editBtn}</div>
       <div style="padding:14px 22px">
         <div style="font-size:12px;color:var(--t2);margin-bottom:14px">Klik <strong>Edit Harga</strong> untuk mengubah nilai. Simpan setelah selesai.</div>
@@ -10169,6 +10174,9 @@ function mdePsLabel(en,ms){return mdeFinanceLang==='en'?en:ms}
 function mdePsTitle(key,en,ms){
  const tab=PS_TABS_ALL.find(x=>x.k===key);
  return '<svg class="mde-ps-nav-icon" viewBox="0 0 24 24" aria-hidden="true">'+(tab?.icon||'')+'</svg><span data-ps-en="'+en+'" data-ps-ms="'+ms+'">'+mdePsLabel(en,ms)+'</span>';
+}
+function mdePsSectionHeader(key,en,ms,actions=''){
+ return '<header class="mde-ps-section-head"><h2 class="ps-ct mde-ps-title">'+mdePsTitle(key,en,ms)+'</h2>'+actions+'</header>';
 }
 function mdePsSubText(){
  const wrap=document.querySelector('#root .mde-ps-booking');
@@ -12506,10 +12514,11 @@ function psRStation(){
   }).join('');
 
   el.innerHTML=`
+  ${mdePsSectionHeader('station','Manage Stations','Urus Station')}
   ${psVoiceSettingsCard()}
   <div class="ps-card">
     <div class="ps-ch">
-      <h2 class="ps-ct mde-ps-title">${mdePsTitle('station','Manage Stations','Urus Station')}</h2>
+      <h3 class="ps-ct" data-ps-en="Station List" data-ps-ms="Senarai Stesen">${mdePsLabel('Station List','Senarai Stesen')}</h3>
       <div style="font-size:12px;color:var(--t2);font-weight:600">${aktif} daripada ${PS_STATIONS.length} aktif</div>
     </div>
     <div style="padding:0 16px 8px;font-size:12px;color:var(--t2);line-height:1.6">
@@ -14080,7 +14089,7 @@ function mdeQuickNewBooking(){
     if(activeTab!=='ps_booking')switchTab('ps_booking');
     if(activeTab!=='ps_booking')return;
     if(ps_av!=='booking')psSv('booking');
-    document.querySelector('#ps-vBook .mde-new-header')?.scrollIntoView({block:'nearest'});
+    document.querySelector('#ps-vBook .mde-ps-section-head')?.scrollIntoView({block:'nearest'});
   };
   if(wasOpen)setTimeout(open,220);else open();
 }
