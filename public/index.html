@@ -4072,6 +4072,56 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root #ps-vBook .ps-stn:disabled :is(.ps-stn-id,.ps-stn-ty){color:#646a78}
 #root #ps-vBook .ps-stn:focus-visible{outline:2px solid #93216a;outline-offset:2px}
 @media(max-width:700px){#root #ps-vBook .ps-stn-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#root #ps-vBook .ps-stn{min-height:82px}}
+
+/* Station-first booking workspace, with a real details column instead of an empty gutter. */
+#root #ps-vBook .mde-new-booking{padding:0 0 14px;color:#272830}
+#root #ps-vBook .mde-new-header{padding:4px 1px 9px}
+#root #ps-vBook .mde-new-layout{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+#root #ps-vBook .mde-new-right{display:grid;gap:10px;min-width:0}
+#root #ps-vBook :is(.mde-new-stations,.mde-new-details){background:#e4e5e8;border-radius:16px;padding:clamp(10px,1.2vw,15px);min-width:0}
+#root #ps-vBook .mde-new-step{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+#root #ps-vBook .mde-new-step>i{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#f4e3ef;color:#93216a;font-style:normal;font-weight:850;flex:none}
+#root #ps-vBook .mde-new-step h3{font-size:15px;letter-spacing:-.02em;margin:0}
+#root #ps-vBook .mde-new-step p{font-size:11px;line-height:1.2;color:#50545e;margin:3px 0 0}
+#root #ps-vBook .mde-new-group{padding:8px;background:#f3f4f6;border-radius:12px;margin-bottom:8px}
+#root #ps-vBook .mde-new-group:last-child{margin-bottom:0}
+#root #ps-vBook .mde-new-group-head{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:6px}
+#root #ps-vBook .mde-new-group-head h4{display:flex;align-items:center;gap:5px;margin:0;color:var(--tone);font-size:12px;font-weight:850}
+#root #ps-vBook .mde-new-group-head>span{color:#535763;font-size:11px;font-weight:700;white-space:nowrap}
+#root #ps-vBook .mde-new-platform-icon{width:26px;height:18px;fill:none;color:var(--tone);stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#root #ps-vBook .mde-new-platform-icon .ov-shell{fill:var(--wash)}
+#root #ps-vBook .mde-new-stations .ps-stn-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#root #ps-vBook .mde-new-racing .ps-stn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#root #ps-vBook .mde-new-stations .ps-stn{min-height:68px;gap:5px;box-shadow:none;background:#fff;border:1px solid #dcdde4;transform:none;padding:7px 3px;border-radius:10px}
+#root #ps-vBook .mde-new-stations .ps-stn-id{color:#272830;font-size:clamp(20px,2.15vw,31px)}
+#root #ps-vBook .mde-new-stations .ps-stn.on{border:2px solid #93216a;background:#f8e9f3}
+#root #ps-vBook .mde-new-stations .ps-stn.on::after{color:#93216a}
+#root #ps-vBook .mde-new-stations .ps-stn:disabled{background:#e9eaee;border-color:#e0e1e7}
+#root #ps-vBook .mde-new-stations .ps-stn:disabled .ps-stn-id{color:#646976}
+#root #ps-vBook .mde-new-station-state{display:flex;gap:4px;align-items:center;color:#17653c;font-size:11px;font-weight:750}
+#root #ps-vBook .mde-new-station-state>i{flex:none;width:6px;height:6px;background:currentColor;border-radius:50%}
+#root #ps-vBook .ps-stn:disabled .mde-new-station-state{color:#953145}
+#root #ps-vBook .ps-stn.on .mde-new-station-state{color:#88205f}
+#root #ps-vBook .mde-new-fields{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#root #ps-vBook .mde-new-field{min-width:0}
+#root #ps-vBook .mde-new-field .ps-fl{margin-bottom:4px;font-size:10px}
+#root #ps-vBook .mde-new-field .ps-tg-g{gap:4px;flex-wrap:wrap}
+#root #ps-vBook .mde-new-field .ps-tb{padding:5px 8px;min-height:31px;font-size:11px}
+#root #ps-vBook :is(.mde-new-field input,.mde-new-field textarea){display:block;min-width:0;background:#fff;padding:6px 7px;border-radius:8px;font-size:12px}
+#root #ps-vBook .mde-new-start{display:grid;gap:5px;grid-template-columns:minmax(0,1fr) auto}
+#root #ps-vBook .mde-new-wide{grid-column:1/-1}
+#root #ps-vBook .mde-new-loyalty{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:750;color:#4c505a}
+#root #ps-vBook .mde-new-loyalty input{accent-color:#93216a}
+#root #ps-vBook .mde-new-right .ps-rcard{position:static}
+#root #ps-vBook .mde-new-right .ps-rh{padding:9px 12px}
+#root #ps-vBook .mde-new-right .ps-rbody{padding:6px 12px}
+#root #ps-vBook .mde-new-right .ps-rr{padding-top:4px;padding-bottom:4px}
+#root #ps-vBook .mde-new-right .ps-svbtn{padding:10px}
+#root #ps-vBook .mde-new-empty{margin:5px 0;padding:6px 0;color:#545963;font-size:12px}
+#root #ps-vBook .mde-new-peak{color:#8a4d0b}
+@media(min-width:600px){#root #ps-vBook .mde-new-stations .ps-stn-grid{grid-template-columns:repeat(5,minmax(0,1fr))}#root #ps-vBook .mde-new-stations .mde-new-racing .ps-stn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){#root #ps-vBook .mde-new-layout{grid-template-columns:minmax(0,1.55fr) minmax(325px,1fr)}#root #ps-vBook .mde-new-stations .ps-stn{min-height:clamp(75px,8vw,98px)}}
+@media(max-width:340px){#root #ps-vBook .mde-new-fields{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 // ================================================================
@@ -9321,6 +9371,14 @@ function psAddJoyPanel(id){
 
 // Booking Form
 function psRBook(){
+  const l=mdePsLabel;
+  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const titleFor=t=>t==='eRacing'?'SIM RACING':t;
+  const artwork={
+    PS5:'<path class="ov-shell" d="M17 18c2-4 6-6 10-6h8l3 3h20l3-3h8c5 0 9 3 11 8l8 22c3 9-5 14-11 9L63 40H33L19 51c-6 5-14 0-11-9z"/><path d="M34 16l5 10h18l5-10M21 28h10m-5-5v10"/><circle cx="38" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><circle cx="69" cy="22" r="1.8"/><circle cx="75" cy="28" r="1.8"/><circle cx="69" cy="34" r="1.8"/><circle cx="63" cy="28" r="1.8"/>',
+    PS4:'<path class="ov-shell" d="M18 18c3-4 7-5 12-5h36c5 0 9 1 12 5l9 21c4 10-4 16-11 11l-12-9H32l-12 9c-7 5-15-1-11-11z"/><rect x="38" y="17" width="20" height="11" rx="2"/><path d="M20 27h12m-6-6v12"/><circle cx="38" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><path d="m70 19-2 4h4zM74 31l4 4m0-4-4 4"/><circle cx="77" cy="25" r="2"/><rect x="64" y="27" width="4" height="4" rx=".6"/>',
+    eRacing:'<path class="ov-shell" d="M22 19c4-7 13-10 26-10s22 3 26 10c4 7 5 16 0 23-5 8-14 12-26 12s-21-4-26-12c-5-7-4-16 0-23Z"/><path d="M25 24c7-2 14-3 23-3s16 1 23 3M26 34l16 4 6 12 6-12 16-4M43 12h10"/><rect x="41" y="26" width="14" height="11" rx="3"/><circle cx="33" cy="28" r="2"/><circle cx="64" cy="28" r="2"/>'
+  };
   const st=ps_bF.sid?PS_STATIONS.find(s=>s.id===ps_bF.sid):null;
   const base=psCalcBase(ps_bF.sid,ps_bF.players,ps_bF.dur,ps_bF.loyalty,ps_bF.st);
   const xtra=psCalcX(ps_bF);const tot=base+xtra;
@@ -9330,17 +9388,70 @@ function psRBook(){
   let rec=`<div class="ps-rcard"><div class="ps-rh" data-ps-en="Payment Summary" data-ps-ms="Ringkasan Bayaran">${mdePsLabel('Payment Summary','Ringkasan Bayaran')}</div><div class="ps-rbody">`;
   if(st&&ps_bF.players&&ps_bF.payment){
     const baseRaw=PS_RATES[st.type]?.[ps_bF.players]?.[ps_bF.dur]||0;
-    rec+=`<div class="ps-rr"><span>Station</span><span class="rv">${st.name} (${st.type})</span></div><div class="ps-rr"><span>Pemain</span><span class="rv">${ps_bF.players} Player</span></div><div class="ps-rr"><span>Joystik</span><span class="rv">${ps_bF.joy} unit</span></div><div class="ps-rr"><span>Bayaran</span><span class="rv">${ps_bF.payment.toUpperCase()}</span></div><div class="ps-rr"><span>Tempoh</span><span class="rv">${ps_bF.dur} jam</span></div><div class="ps-rr"><span>Mula</span><span class="rv">${psFmtT(sd)}</span></div><div class="ps-rr"><span>Tamat</span><span class="rv">${psFmtT(ed)}</span></div><div class="ps-rr" style="margin-top:10px"><span>Harga asas</span><span class="rv">RM ${baseRaw.toFixed(2)}</span></div>`;
+    rec+=`<div class="ps-rr"><span>Station</span><span class="rv">${esc(st.name)} (${esc(titleFor(st.type))})</span></div><div class="ps-rr"><span>${l('Players','Pemain')}</span><span class="rv">${ps_bF.players} Player</span></div><div class="ps-rr"><span>${l('Controllers','Joystik')}</span><span class="rv">${ps_bF.joy} unit</span></div><div class="ps-rr"><span>${l('Payment','Bayaran')}</span><span class="rv">${ps_bF.payment.toUpperCase()}</span></div><div class="ps-rr"><span>${l('Duration','Tempoh')}</span><span class="rv">${ps_bF.dur} jam</span></div><div class="ps-rr"><span>${l('Start','Mula')}</span><span class="rv">${psFmtT(sd)}</span></div><div class="ps-rr"><span>${l('End','Tamat')}</span><span class="rv">${psFmtT(ed)}</span></div><div class="ps-rr" style="margin-top:10px"><span>${l('Base rate','Harga asas')}</span><span class="rv">RM ${baseRaw.toFixed(2)}</span></div>`;
     if(isPeak)rec+=`<div class="ps-rr pk"><span>Peak hours +${((PS_PEAK.hours[0].mult-1)*100).toFixed(0)}%</span><span>RM ${(base-baseRaw*(1-PS_DISCOUNTS.pct/100)).toFixed(2)}</span></div>`;
     if(PS_DISCOUNTS.pct>0)rec+=`<div class="ps-rr" style="color:#34c759"><span>Diskaun ${PS_DISCOUNTS.pct}%</span><span>-RM ${(baseRaw*PS_DISCOUNTS.pct/100).toFixed(2)}</span></div>`;
     if(ps_bF.xDS4)rec+=`<div class="ps-rr"><span>+DS4 (ekstra)</span><span class="rv">RM 5.00</span></div>`;
     if(ps_bF.xDS5)rec+=`<div class="ps-rr"><span>+DS5 (ekstra)</span><span class="rv">RM 8.00</span></div>`;
     if(ps_bF.loyalty)rec+=`<div class="ps-rr ly"><span>Loyalty (percuma)</span><span>-RM ${base.toFixed(2)}</span></div>`;
-    rec+=`<div class="ps-rr tot"><span>JUMLAH</span><span class="rv">RM ${ps_bF.loyalty?'0.00':tot.toFixed(2)}</span></div>`;
-  }else{rec+=`<div style="color:var(--t3);font-size:13px;text-align:center;padding:20px 0">Lengkapkan borang<br>untuk lihat ringkasan</div>`;}
+    rec+=`<div class="ps-rr tot"><span>${l('Total','Jumlah')}</span><span class="rv">RM ${ps_bF.loyalty?'0.00':tot.toFixed(2)}</span></div>`;
+  }else{rec+=`<p class="mde-new-empty">${l('Choose a station to see the total.', 'Pilih stesen untuk lihat jumlah bayaran.')}</p>`;}
   rec+=`</div><button class="ps-svbtn" onclick="psSaveBk()" data-ps-en="Save Booking" data-ps-ms="Simpan Tempahan">${mdePsLabel('Save Booking','Simpan Tempahan')}</button></div>`;
-  document.getElementById('ps-vBook').innerHTML=`<div class="ps-card"><div class="ps-ch"><h2 class="ps-ct mde-ps-title">${mdePsTitle('booking','New Booking','Tempahan Baharu')}</h2></div><div class="ps-blay"><div><div class="ps-top2"><div><span class="ps-fl" data-ps-en="1. Players" data-ps-ms="1. Pemain">${mdePsLabel('1. Players','1. Pemain')}</span><div class="ps-tg-g" style="flex-direction:column"><button class="ps-tb${ps_bF.players===1?' on':''}" onclick="psSetBF('players',1)"><span class="ps-tb-icon">🎮</span> 1 Player</button><button class="ps-tb${ps_bF.players===2?' on':''}" onclick="psSetBF('players',2)"><span class="ps-tb-icon">👥</span> 2 Player</button></div><div class="ps-joy-note">🕹️ ${ps_bF.players} joystik disediakan</div></div><div><span class="ps-fl" data-ps-en="2. Payment" data-ps-ms="2. Bayaran">${mdePsLabel('2. Payment','2. Bayaran')}</span><div class="ps-tg-g" style="flex-direction:column"><button class="ps-tb pay-cash${ps_bF.payment==='cash'?' on':''}" onclick="psSetBF('payment','cash')"><span class="ps-tb-icon">💵</span> Cash</button><button class="ps-tb pay-qr${ps_bF.payment==='qr'?' on':''}" onclick="psSetBF('payment','qr')"><span class="ps-tb-icon">📱</span> QR</button><button class="ps-tb pay-fpx${ps_bF.payment==='fpx'?' on':''}" onclick="psSetBF('payment','fpx')"><span class="ps-tb-icon">🏦</span> FPX</button></div></div></div><div class="ps-fg"><span class="ps-fl">Station <span style="color:#ef4444">*</span></span><div class="ps-stn-grid">${psActiveStations().map(s=>{const busy=psIsBusy(s.id)&&ps_bF.sid!==s.id;const C=psTypeColor(s.type);const sel=ps_bF.sid===s.id;return`<button type="button" aria-pressed="${sel}" class="ps-stn${sel?' on':''}" ${busy?'disabled':''} onclick="psSetBF('sid',${s.id})" title="${s.name} · ${s.type}" style="--sc:${C.bd};--sbg:${C.bg};--stx:${C.tx};--sbd:${C.bd}47;--ssh:${C.bd}5c"><span class="ps-stn-id">S${s.id}</span><span class="ps-stn-ty">${s.type==='eRacing'?'SIM RACING':s.type}</span>${psIsBusy(s.id)?`<span class="ps-stn-bz">● ${mdePsLabel('In Use','Digunakan')}</span>`:''}</button>`;}).join('')}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px"><div><span class="ps-fl">Tempoh</span><div class="ps-tg-g">${[1,2,3].map(d=>`<button class="ps-tb${ps_bF.dur===d?' on':''}" onclick="psSetBF('dur',${d})">${d} jam</button>`).join('')}</div></div><div><span class="ps-fl">Extra Controller</span><div class="ps-tg-g"><button class="ps-tb${ps_bF.xDS4?' on':''}" onclick="psTExt('xDS4')">+DS4 (RM5)</button><button class="ps-tb${ps_bF.xDS5?' on':''}" onclick="psTExt('xDS5')">+DS5 (RM8)</button></div></div></div><div class="ps-fg"><span class="ps-fl">Masa Mula (Malaysia)</span><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><button class="ps-nb" onclick="psSetNow()">⏰ Sekarang (${psFmtT(new Date())})</button></div><input type="datetime-local" class="ps-fi" id="ps-bfSt" value="${ps_bF.st}" onchange="psSetBF('st',this.value)">${isPeak?`<div style="margin-top:6px;font-size:12px;color:#ff9500;font-weight:700">⚡ Peak Hours — kadar +${((PS_PEAK.hours[0]?.mult-1)*100).toFixed(0)}% dikenakan</div>`:''}</div><div class="ps-lyw" onclick="psTogLoy()"><input type="checkbox" id="ps-bfLy" ${ps_bF.loyalty?'checked':''} onclick="event.stopPropagation();psSetBF('loyalty',this.checked)"><label for="ps-bfLy">🎁 Loyalty / Percuma (potongan harga asas)</label></div><div class="ps-fg"><span class="ps-fl">Rujukan Loyalty</span><input type="text" class="ps-fi" value="${ps_bF.lref}" placeholder="No. kad / rujukan..." oninput="ps_bF.lref=this.value"></div><div class="ps-fg"><span class="ps-fl">Catatan</span><textarea class="ps-fi" rows="3" style="resize:vertical;border-radius:12px" oninput="ps_bF.notes=this.value">${ps_bF.notes}</textarea></div></div>${rec}</div></div>`;
+  const icon=t=>`<svg class="mde-new-platform-icon" viewBox="0 0 96 62" aria-hidden="true">${artwork[t]||artwork.PS5}</svg>`;
+  const active=psActiveStations();
+  const rows=['PS5','PS4','eRacing',...new Set(active.map(s=>s.type).filter(t=>!['PS5','PS4','eRacing'].includes(t)))].map(type=>{
+    const items=active.filter(s=>s.type===type).sort((a,b)=>a.id-b.id).map(s=>({s,busy:psIsBusy(s.id)}));
+    return {type,items};
+  }).filter(row=>row.items.length);
+  const line=(label,buttons)=>`<div class="mde-new-field"><span class="ps-fl">${label}</span><div class="ps-tg-g">${buttons}</div></div>`;
+  const btn=(selected,call,label,cls='')=>`<button type="button" aria-pressed="${selected}" class="ps-tb ${cls}${selected?' on':''}" onclick="${call}">${label}</button>`;
+  const panel=document.getElementById('ps-vBook');
+  if(!panel)return;
+  panel.innerHTML=`
+    <div class="mde-new-booking">
+      <div class="mde-new-header"><h2 class="ps-ct mde-ps-title">${mdePsTitle('booking','New Booking','Tempahan Baharu')}</h2></div>
+      <div class="mde-new-layout">
+        <section class="mde-new-stations">
+          <div class="mde-new-step"><i>1</i><div><h3>${l('Choose a station','Pilih stesen')}</h3><p>${l('Select an available station to begin.','Pilih stesen yang kosong untuk mula.')}</p></div></div>
+          ${rows.map(({type,items})=>{
+            const color=psTypeColor(type), free=items.filter(x=>!x.busy).length;
+            return `<section class="mde-new-group${type==='eRacing'?' mde-new-racing':''}" style="--tone:${color.tx};--wash:${color.bg}">
+              <div class="mde-new-group-head"><h4>${icon(type)}${esc(titleFor(type))}</h4><span>${free}/${items.length} ${l('available','kosong')}</span></div>
+              <div class="ps-stn-grid">${items.map(({s,busy})=>{
+                const sel=ps_bF.sid===s.id, disabled=busy&&!sel, n=Number(s.id);
+                return `<button type="button" aria-pressed="${sel}" class="ps-stn${sel?' on':''}" ${disabled?'disabled':''}
+                  onclick="psSetBF('sid',${n})" title="${esc(s.name||('Station '+n))} · ${esc(titleFor(type))}">
+                  <span class="ps-stn-id">S${n}</span>
+                  <span class="mde-new-station-state"><i aria-hidden="true"></i>${sel?l('Selected','Dipilih'):disabled?l('In Use','Digunakan'):l('Free','Kosong')}</span>
+                </button>`;
+              }).join('')}</div>
+            </section>`;
+          }).join('')||`<p class="mde-new-empty">${l('No stations to show.','Tiada stesen untuk dipaparkan.')}</p>`}
+        </section>
+        <div class="mde-new-right">
+          <section class="mde-new-details">
+            <div class="mde-new-step"><i>2</i><div><h3>${l('Session details','Butiran sesi')}</h3><p>${ps_bF.players} ${l(ps_bF.players===1?'controller included':'controllers included','alat kawalan disediakan')}</p></div></div>
+            <div class="mde-new-fields">
+              ${line(l('Players','Pemain'),[1,2].map(v=>btn(ps_bF.players===v,"psSetBF('players',"+v+")",String(v))).join(''))}
+              ${line(l('Payment','Bayaran'),[['cash','Cash','Tunai'],['qr','QR','QR'],['fpx','FPX','FPX']].map(([k,en,ms])=>btn(ps_bF.payment===k,"psSetBF('payment','"+k+"')",l(en,ms),'pay-'+k)).join(''))}
+              ${line(l('Duration','Tempoh'),[1,2,3].map(v=>btn(ps_bF.dur===v,"psSetBF('dur',"+v+")",v+' '+l('h','jam'))).join(''))}
+              ${line(l('Extra controllers','Alat kawalan tambahan'),[['xDS4','+DS4 (RM5)'],['xDS5','+DS5 (RM8)']].map(([k,label])=>btn(!!ps_bF[k],"psTExt('"+k+"')",label)).join(''))}
+              <div class="mde-new-field mde-new-wide"><label class="ps-fl" for="ps-bfSt">${l('Start time (Malaysia)','Masa mula (Malaysia)')}</label>
+                <div class="mde-new-start"><input type="datetime-local" class="ps-fi" id="ps-bfSt" value="${esc(ps_bF.st)}" onchange="psSetBF('st',this.value)">
+                <button type="button" class="ps-tb" onclick="psSetNow()" title="${esc(psFmtT(new Date()))}">${l('Now','Sekarang')}</button></div>
+                ${isPeak?`<small class="mde-new-peak">${l('Peak rate applies','Kadar waktu puncak dikenakan')}</small>`:''}
+              </div>
+              <label class="mde-new-loyalty mde-new-wide"><input type="checkbox" id="ps-bfLy" ${ps_bF.loyalty?'checked':''} onchange="psSetBF('loyalty',this.checked)">${l('Loyalty / complimentary base rate','Loyalty / harga asas percuma')}</label>
+              <div class="mde-new-field"><label class="ps-fl" for="mdeNewBookingRef">${l('Loyalty reference','Rujukan Loyalty')}</label><input type="text" id="mdeNewBookingRef" class="ps-fi" value="${esc(ps_bF.lref)}" placeholder="${l('Card or reference no.','No. kad atau rujukan')}" oninput="ps_bF.lref=this.value"></div>
+              <div class="mde-new-field"><label class="ps-fl" for="mdeNewBookingNotes">${l('Notes','Catatan')}</label><textarea id="mdeNewBookingNotes" class="ps-fi" rows="2" oninput="ps_bF.notes=this.value">${esc(ps_bF.notes)}</textarea></div>
+            </div>
+          </section>
+          ${rec}
+        </div>
+      </div>
+    </div>`;
 }
+
 function psSetBF(f,v){ps_bF[f]=v;if(f==='players')ps_bF.joy=v;psRBook();}
 function psTExt(id){ps_bF[id]=!ps_bF[id];psRBook();}
 function psTogLoy(){ps_bF.loyalty=!ps_bF.loyalty;psRBook();}
@@ -13686,6 +13797,7 @@ function setMdeFinanceLang(lang,trigger){
  if(old!==lang&&['sst_report','calendar','ops','ps_overlay'].includes(activeTab))render();
  if(old!==lang&&activeTab==='ps_booking'){
    if(ps_av==='panel')psRPanel();
+   if(ps_av==='booking')psRBook();
    psRNav();mdePsSubText();
    const voiceCard=document.querySelector('#ps-vStation .mde-ps-voice-settings');
    if(voiceCard)voiceCard.outerHTML=psVoiceSettingsCard();
