@@ -3806,10 +3806,13 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-op-track i{height:100%;display:block;border-radius:99px}
 #root .mde-op-summary{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;font-size:11px}
 #root .mde-op-summary>*{padding:4px 7px;border-radius:99px;background:#f7f7f9}
-#root .mde-op-table{overflow:auto;border-radius:10px;background:#f8f8fa;max-height:clamp(170px,33dvh,370px)}
+#root .mde-op-table{overflow-x:auto;border-radius:10px;background:#f8f8fa}
 #root .mde-op-table table{min-width:338px;margin:0;border-collapse:separate;border-spacing:0}
-#root .mde-op-table th{position:sticky;top:0;background:#f3f4f6;z-index:1}
-#root .mde-op-table :is(td,th){padding:6px 7px}
+#root .mde-op-table th{background:#f3f4f6}
+#root .mde-op-table :is(td,th){padding:5px 7px}
+#root .mde-op-table td:last-child{position:relative;white-space:nowrap}
+#root .mde-op-table .mde-op-track{position:absolute;inset:auto 7px 1px;height:2px;margin:0}
+@media(min-width:900px){#root .mde-op-table :is(td,th){padding-block:3px;line-height:1.2}#root .mde-op-table .mde-op-type{padding-block:2px}}
 #root .mde-op-type{display:inline-block;border-radius:99px;padding:3px 6px;font-size:10px;font-weight:750}
 #root .mde-op-hist{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:94px}
 #root .mde-op-hist>div{display:grid;grid-template-rows:1fr 12px;align-items:end;min-width:0;font-size:9px;color:#585e67}
@@ -13559,11 +13562,11 @@ function renderOpsDashboard(){
           <div class="mde-op-card-head"><h2>${l('Station Performance','Prestasi Stesen')}</h2>
             <select class="ops-msel" onchange="setOpsBulan(this.value)" aria-label="${l('Report month','Bulan laporan')}">${monthOptions}</select>
           </div>
-          <div class="mde-op-summary"><span>1–${hariDlmBulan} ${NB[(+_by[1])-1]}</span><span>${bulanJumBk} ${l('bookings','tempahan')}</span><strong>${rm(bulanJumHasil)}</strong></div>
+          <div class="mde-op-summary"><span>${perStation.length} ${l('stations','stesen')}</span><span>1–${hariDlmBulan} ${NB[(+_by[1])-1]}</span><span>${bulanJumBk} ${l('bookings','tempahan')}</span><strong>${rm(bulanJumHasil)}</strong></div>
           <div class="mde-op-table" tabindex="0" aria-label="${l('Station performance table','Jadual prestasi stesen')}">
             <table class="fin-tbl">
               <thead><tr><th>${l('Station','Stesen')}</th><th>${l('Type','Jenis')}</th><th>${l('Bookings','Tempahan')}</th><th>${l('Hours','Jam')}</th><th>${l('Revenue','Hasil')}</th></tr></thead>
-              <tbody>${perStation.map(x=>{const cc=col(x.s.type);return `<tr><td>${esc(x.s.name||l('Station ','Stesen ')+x.s.id)}</td><td><span class="mde-op-type" style="background:${cc.bg};color:${cc.tx}">${esc(x.s.type)}</span></td><td>${x.bil}</td><td>${x.jam}${hours}</td><td><b>${rm(x.hasil)}</b>${track(x.hasil/hasilMaks*100,cc.bd)}</td></tr>`;}).join('')||`<tr><td colspan="5">${l('No stations to show','Tiada stesen untuk dipaparkan')}</td></tr>`}</tbody>
+              <tbody>${perStation.map(x=>{const cc=col(x.s.type);return `<tr><td>${esc(x.s.name||l('Station ','Stesen ')+x.s.id)}</td><td><span class="mde-op-type" style="background:${cc.bg};color:${cc.tx}">${esc(x.s.type)}</span></td><td>${x.bil}</td><td>${x.jam}${hours}</td><td><b>${rm(x.hasil)}</b>${x.hasil>0?track(x.hasil/hasilMaks*100,cc.bd):''}</td></tr>`;}).join('')||`<tr><td colspan="5">${l('No stations to show','Tiada stesen untuk dipaparkan')}</td></tr>`}</tbody>
             </table>
           </div>
         </section>
