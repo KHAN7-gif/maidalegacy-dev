@@ -3763,6 +3763,21 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-rec-filter-actions{grid-column:auto}
   #root .mde-rec .rec-wrap-card{max-height:clamp(220px,51dvh,630px)}
 }
+
+#root .mde-rec-filters{column-gap:10px;row-gap:8px;container-type:inline-size}
+#root .mde-rec-filters input[type=date]{box-sizing:border-box;display:block;text-align:center;padding-inline:8px;min-inline-size:0;max-inline-size:100%;font-variant-numeric:tabular-nums;appearance:none;-webkit-appearance:none}
+#root .mde-rec-filters input[type=date]::-webkit-date-and-time-value{text-align:center;min-width:0}
+#root .mde-rec #selCount{display:inline-flex;align-items:center;min-height:30px;border-radius:9px;padding:4px 8px;background:#f2f3f5;white-space:nowrap}
+#root .mde-rec #selCount.mde-rec-has-selection{background:#f4e3ef;color:#832062}
+#root .mde-rec #bulkDelBtn{background:#a32736;color:#fff;border:1px solid transparent}
+#root .mde-rec #bulkDelBtn:disabled{background:#f1e7e8;color:#72545a;opacity:.8;cursor:not-allowed}
+#root .mde-rec .rec-tbl tr:has(.r-cb:checked)>td{background:#f8edf5}
+#root .mde-rec :is(.r-cb,#selAll){accent-color:#93216a}
+@media(min-width:1050px){
+  #root .mde-rec-filters{grid-template-columns:minmax(125px,1.15fr) minmax(125px,1.15fr) minmax(63px,.75fr) minmax(80px,1.15fr) minmax(68px,.8fr) minmax(65px,.7fr) auto}
+  #root .mde-rec .rec-wrap-card{max-height:clamp(230px,56dvh,670px)}
+}
+@media(min-width:1050px) and (max-width:1150px){#root .mde-rec-filters{column-gap:7px}}
 </style>
 <script>
 // ================================================================
@@ -5350,20 +5365,21 @@ function getFiltered() {
 function renderRecord() {
   const f=getFiltered(), en=mdeFinanceLang==='en', name=(a,b)=>en?a:b;
   const all=name('All','Semua');
+  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const allCats=[...new Set(tx.map(t=>t.category))];
   const totIn=f.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
   const totEx=f.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
   const catTot={};
   f.forEach(t=>{catTot[t.category]=(catTot[t.category]||0)+t.amount;});
   const topCat=Object.entries(catTot).sort((a,b)=>b[1]-a[1])[0];
-  const sCnt = selIds.size;
+  const sCnt=f.filter(t=>selIds.has(String(t.id))).length;
 
   const catIco = c => { const m=c.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u); return m?m[0]:''; };
   const catNm  = c => c.replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\s*/u,'');
 
   const rows=f.map(t=>`
     <tr>
-      <td style="width:36px;padding:10px 8px 10px 14px"><input type="checkbox" class="r-cb" data-id="${t.id}"${selIds.has(t.id)?' checked':''}></td>
+      <td style="width:36px;padding:10px 8px 10px 14px"><input type="checkbox" class="r-cb" data-id="${esc(t.id)}" aria-label="${name('Select record','Pilih rekod')}"${selIds.has(String(t.id))?' checked':''}></td>
       <td style="white-space:nowrap;font-size:12px;font-weight:600;color:var(--t2)">${t.date}</td>
       <td><span class="type-badge ${t.type==='income'?'ti':'te'}" style="font-size:11px;padding:4px 10px">${t.type==='income'?'In':'Out'}</span></td>
       <td style="max-width:90px">
@@ -5384,7 +5400,6 @@ function renderRecord() {
   let yearOpts=`<option value="">${all}</option>`;
   for(let y=2025;y<=2030;y++) yearOpts+=`<option value="${y}"${recF.year===String(y)?' selected':''}>${y}</option>`;
   const months=name(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']);
-  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const opt=(v,l,selected)=>`<option value="${esc(v)}"${selected?' selected':''}>${esc(l)}</option>`;
   const field=(id,label,inner)=>`<div class="fi"><label for="${id}">${label}</label>${inner}</div>`;
   const select=(id,body)=>`<select id="${id}" class="fi-sel">${body}</select>`;
@@ -5407,18 +5422,17 @@ function renderRecord() {
     <div class="mde-rec-tools">
     <div class="insight-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
       <span>📊 <strong>${f.length} ${name('records','rekod')}</strong>${topCat?` &nbsp;·&nbsp; ${name('Top category:','Kategori tertinggi:')} <strong style="color:var(--p)">${topCat[0]}</strong> (${fmtFull(topCat[1])})`:''}</span>
-      ${sCnt>0?`<span style="background:var(--p-lt);color:var(--p);padding:4px 10px;border-radius:var(--r-full);font-size:12px;font-weight:700">${sCnt} ${name('selected','dipilih')}</span>`:''}
     </div>
     <div class="bulk-bar">
       <button class="btn btn-p sm" id="bulkEditBtn">${name('Edit Categories','Edit Kategori')}</button>
-      <button class="btn btn-d sm" id="bulkDelBtn">${name('Delete Selected','Padam Dipilih')}</button>
+      <button type="button" class="btn btn-d sm" id="bulkDelBtn"${sCnt?'':' disabled'}>${name('Delete Selected','Padam Dipilih')}</button>
       <span id="selCount" style="font-size:11px;color:var(--t2);font-weight:600">${sCnt} ${name('selected','dipilih')}</span>
     </div>
     </div>
     <div class="rec-wrap-card" tabindex="0" aria-label="${name('Transaction table','Jadual transaksi')}">
       <table class="rec-tbl">
         <thead><tr>
-          <th style="width:36px;padding:11px 8px 11px 14px"><input type="checkbox" id="selAll"${f.length>0&&[...f].every(t=>selIds.has(t.id))?' checked':''}></th>
+          <th style="width:36px;padding:11px 8px 11px 14px"><input type="checkbox" id="selAll"${f.length>0&&sCnt===f.length?' checked':''}></th>
           <th>${name('Date','Tarikh')}</th><th>${name('Type','Jenis')}</th><th>${name('Category','Kategori')}</th>
           <th>${name('Description','Keterangan')}</th><th>${name('Amount','Jumlah')}</th><th>${name('Actions','Tindakan')}</th>
         </tr></thead>
@@ -7482,23 +7496,23 @@ function attachCalEvents() {
 
 function attachRecEvents() {
   $('applyF')?.addEventListener('click',()=>{
-    recF={from:$('fFrom').value,to:$('fTo').value,type:$('fType').value,cat:$('fCat').value,month:$('fMonth').value,year:$('fYear').value};
+    const from=$('fFrom').value,to=$('fTo').value;
+    if(from&&to&&from>to){alert(mdeFinanceLang==='en'?'From date must be on or before To date.':'Tarikh Dari tidak boleh selepas tarikh Hingga.');return;}
+    recF={from,to,type:$('fType').value,cat:$('fCat').value,month:$('fMonth').value,year:$('fYear').value};
     selIds.clear();render();
   });
   $('resetF')?.addEventListener('click',()=>{recF={from:'',to:'',type:'',cat:'',month:'',year:''};selIds.clear();render();});
   $('selAll')?.addEventListener('click',e=>{
-    document.querySelectorAll('.r-cb').forEach(cb=>{cb.checked=e.target.checked;const id=parseFloat(cb.dataset.id);e.target.checked?selIds.add(id):selIds.delete(id);});
+    document.querySelectorAll('.mde-rec .r-cb').forEach(cb=>{cb.checked=e.target.checked;});
     updateSelCount();
   });
   $('recBody')?.addEventListener('change',e=>{
     if(e.target.classList.contains('r-cb')){
-      const id=parseFloat(e.target.dataset.id);
-      e.target.checked?selIds.add(id):selIds.delete(id);
       updateSelCount();
     }
   });
   $('bulkEditBtn')?.addEventListener('click',()=>{
-    const ids=[...selIds];if(!ids.length){alert('Pilih transaksi dahulu');return;}
+    const ids=mdeRecSelectedIds();if(!ids.length){alert('Pilih transaksi dahulu');return;}
     const sel=tx.filter(t=>ids.includes(t.id)),ft=sel[0]?.type;
     if(sel.some(t=>t.type!==ft)){alert('Pilih transaksi jenis yang sama');return;}
     const catList=cats[ft];
@@ -7508,9 +7522,9 @@ function attachRecEvents() {
     $('confirmBulkBtn').onclick=()=>{const nc=$('bulkCatSel').value;if(!nc)return;bulkCat(ids,nc);selIds.clear();$('bulkModal').style.display='none';render();};
     $('cancelBulkBtn').onclick=()=>$('bulkModal').style.display='none';
   });
-  $('bulkDelBtn')?.addEventListener('click',()=>{const ids=[...selIds];if(!ids.length){alert('Pilih transaksi dahulu');return;}if(confirm(`Padam ${ids.length} transaksi?`)){deleteTxMany(ids);selIds.clear();}});
+  $('bulkDelBtn')?.addEventListener('click',()=>{const ids=mdeRecSelectedIds();if(!ids.length){alert('Pilih transaksi dahulu');return;}if(confirm(mdeFinanceLang==='en'?`Delete ${ids.length} selected transaction(s)?`:`Padam ${ids.length} transaksi dipilih?`)){selIds.clear();deleteTxMany(ids);}});
   $('selDocBtn')?.addEventListener('click',()=>{
-    const ids=[...selIds];
+    const ids=mdeRecSelectedIds();
     if(!ids.length){alert('Pilih sekurang-kurangnya satu rekod, kemudian klik 📄 Documents');return;}
     openDokPickerBulk(ids);
   });
@@ -7520,12 +7534,21 @@ function attachRecEvents() {
   $('expJSONBtn')?.addEventListener('click',exportJSON);
   $('impJSON')?.addEventListener('click',importJSON);
   $('prtPDF')?.addEventListener('click',printPDF);
+  updateSelCount();
 }
 
+function mdeRecSelectedIds(){
+  updateSelCount();
+  return getFiltered().map(t=>t.id).filter(id=>selIds.has(String(id)));
+}
 function updateSelCount() {
-  const sp=$('selCount');if(sp) sp.textContent=`${selIds.size} ${mdeFinanceLang==='en'?'selected':'dipilih'}`;
-  const sa=$('selAll');
-  if(sa){const all=document.querySelectorAll('.r-cb');sa.checked=all.length>0&&[...all].every(c=>c.checked);}
+  const all=[...document.querySelectorAll('.mde-rec .r-cb')];
+  const checked=all.filter(c=>c.checked);
+  selIds=new Set(checked.map(c=>c.dataset.id));
+  const count=checked.length;
+  const sp=$('selCount');if(sp){sp.textContent=`${count} ${mdeFinanceLang==='en'?'selected':'dipilih'}`;sp.classList.toggle('mde-rec-has-selection',count>0);}
+  const sa=$('selAll');if(sa){sa.checked=all.length>0&&count===all.length;sa.indeterminate=count>0&&count<all.length;}
+  const del=$('bulkDelBtn');if(del)del.disabled=count===0;
 }
 
 function attachAnlEvents() {
