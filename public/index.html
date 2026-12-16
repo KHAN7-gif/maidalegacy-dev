@@ -3560,13 +3560,26 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-calendar-top .nav-arr:hover{background:#dbe8e4}
 #root .mde-cal-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px;border:0;padding:0}
 #root .mde-cal-kpis .tb-stat{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;min-height:65px;border:0;border-radius:14px;padding:9px 10px;box-shadow:none;text-align:left}
-#root .mde-cal-kpis .mde-cal-income{background:radial-gradient(ellipse at 93% 82%,#072d27 0%,transparent 68%),radial-gradient(ellipse at 77% 5%,#287d61 0%,transparent 74%),#42712b!important}
-#root .mde-cal-kpis .mde-cal-expense{background:radial-gradient(ellipse at 89% 14%,#450d1e 0%,transparent 57%),radial-gradient(ellipse at 21% 100%,#b63246 0%,transparent 74%),#902338!important}
-#root .mde-cal-kpis .mde-cal-balance{background:radial-gradient(ellipse at 5% 85%,#9b1f66 0%,transparent 72%),linear-gradient(110deg,#a41b69,#500b40)!important}
-#root .mde-cal-kpis .tb-stat-lbl,#root .mde-cal-kpis .tb-stat-val{color:#fff!important}
+#root .mde-cal-kpis .tb-stat{background:#e3e5e9!important;border:1px solid #dadde2}
+#root .mde-cal-kpis .mde-cal-income{color:#17653c}
+#root .mde-cal-kpis .mde-cal-expense{color:#a32736}
+#root .mde-cal-kpis .mde-cal-balance{color:#93216a}
+#root .mde-cal-kpis .tb-stat-lbl,#root .mde-cal-kpis .tb-stat-val{color:inherit!important}
 #root .mde-cal-kpis .tb-stat-lbl{font-size:clamp(10px,1vw,13px);font-weight:750;line-height:1.17}
 #root .mde-cal-kpis .tb-stat-val{font-size:clamp(11px,2.4vw,29px);font-weight:850;line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media(max-width:450px){#root .mde-calendar-top{padding:6px 9px 8px}#root .mde-cal-kpis{gap:5px}#root .mde-cal-kpis .tb-stat{min-height:56px;padding:7px 6px}.mde-cal-period span{font-size:10px}#root .mde-calendar-top .nav-arr{width:32px;height:32px}}
+#root .mde-cal-layout{display:grid;grid-template-columns:minmax(0,1fr)}
+#root .mde-cal-month-grid,#root .mde-cal-weekly{min-width:0}
+#root .mde-cal-legend{padding:8px 12px 4px;display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t2);font-weight:600}
+@media(min-width:1050px){
+  #root .mde-cal-layout{grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr);gap:14px;margin:12px;align-items:start}
+  #root .mde-cal-layout .cal-card{margin-inline:0}
+  #root .mde-cal-legend{padding-inline:0}
+  #root .mde-cal-weekly .sec-hdr{margin:0;padding:5px 0 8px}
+  #root .mde-cal-weekly .week-card{margin-inline:0;padding:10px 12px}
+  #root .mde-cal-weekly .wk-row{gap:8px;flex-wrap:wrap}
+  #root .mde-cal-weekly .wk-amt{white-space:nowrap;font-variant-numeric:tabular-nums}
+}
 </style>
 <script>
 // ================================================================
@@ -4807,7 +4820,7 @@ function renderCalendar() {
     const badge = cls==='wk-best'?`<span class="wk-badge wk-best-badge">🏆 Terbaik</span>`:cls==='wk-low'?`<span class="wk-badge wk-low-badge">📉 Terendah</span>`:'';
     return `<div class="week-card ${cls}">
       <div class="wk-row">
-        <span class="wk-lbl">Minggu ${w.wk} (${w.start}–${w.end} ${MS[curM]}) ${badge}</span>
+        <span class="wk-lbl">${label('Week','Minggu')} ${w.wk} (${w.start}–${w.end} ${MS[curM]}) ${badge}</span>
         <span class="wk-amt">RM ${w.total.toFixed(2)}</span>
       </div>
       ${sparkSVG(w.vals,160,28)}
@@ -4905,7 +4918,9 @@ function renderCalendar() {
         <div class="tb-stat mde-cal-balance"><div class="tb-stat-lbl">${label('Balance','Baki')}</div><div class="tb-stat-val ${bal<0?'tv-neg':'tv-bal'}">${fmtFull(bal)}</div></div>
       </div>
     </div>
-    <div style="padding:8px 12px 4px;display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t2);font-weight:600">
+    <div class="mde-cal-layout">
+      <div class="mde-cal-month-grid">
+    <div class="mde-cal-legend">
       <span>${label('None','Tiada')}</span>
       ${[0,1,2,3,4,5,6,7].map(i=>`<div style="width:14px;height:14px;border-radius:3px;background:${{0:'#fff',1:'#f0fdf4',2:'#dcfce7',3:'#bbf7d0',4:'#86efac',5:'#4ade80',6:'#22c55e',7:'#16a34a'}[i]};border:1px solid #e5e7eb"></div>`).join('')}
       <span>${label('High','Tinggi')}</span>
@@ -4916,8 +4931,12 @@ function renderCalendar() {
       </div>
       <div class="cal-grid">${daysHtml}</div>
     </div>
-    <div class="sec-hdr"><span class="sec-title">📊 Analisa Mingguan</span></div>
-    ${weeksHtml}
+      </div>
+      <section class="mde-cal-weekly" aria-labelledby="mde-cal-weekly-title">
+        <div class="sec-hdr"><span class="sec-title" id="mde-cal-weekly-title">${label('Weekly Analysis','Analisis Mingguan')}</span></div>
+        ${weeksHtml}
+      </section>
+    </div>
     <div class="perf-card" style="margin-top:4px">
       <div class="perf-lbl">Prestasi Bulanan</div>
       <div class="perf-top">
