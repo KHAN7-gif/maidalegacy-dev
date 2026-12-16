@@ -5386,6 +5386,40 @@ th{background:#f5f5f5;font-weight:700}
  .mde-cf-bd-row span{overflow-wrap:anywhere}.mde-cf-bd-row i{height:8px;border-radius:50%}
  .mde-bd-0{background:#24252b}.mde-bd-1{background:#fff;box-shadow:inset 0 0 0 1px #d9dade}.mde-bd-2{background:#dc561f}
 }
+
+.mde-overview-grid,.mde-show-legacy{display:none}
+@media screen and (min-width:1024px){
+ .mde-overview-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(304px,1fr);gap:16px;align-items:stretch;margin-top:14px}
+ .mde-show-legacy{display:block;margin:14px 0 8px auto;background:none;border:0;color:#373942;font-weight:650;cursor:pointer}
+ .mde-show-legacy[aria-expanded=false]+.mde-fin-previous{display:none}
+ .mde-overview-left{display:grid;min-width:0;gap:16px;grid-template-rows:auto 1fr}
+ .mde-overview-kpis{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mde-overview-kpi{display:flex;position:relative;min-width:0;min-height:197px;flex-direction:column;justify-content:space-between;padding:20px 20px 44px;color:#fff;border-radius:22px;background:#b84224}
+ .mde-overview-kpi.in{background:radial-gradient(ellipse at 89% 14%,#470e12 0%,transparent 57%),radial-gradient(ellipse at 21% 100%,#e68640 0%,transparent 74%),#c64325}
+ .mde-overview-kpi.out{background:radial-gradient(ellipse at 93% 82%,#072d27 0%,transparent 68%),radial-gradient(ellipse at 77% 5%,#2d9c7d 0%,transparent 74%),#56882d}
+ .mde-overview-kpi header{display:flex;align-items:center;justify-content:space-between;gap:6px;color:white;font-size:14px;font-weight:750}
+ .mde-overview-kpi header i{font-style:normal;background:#0003;border-radius:11px;padding:8px 9px}
+ .mde-overview-kpi strong{color:white;font-size:clamp(25px,2.9vw,44px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .mde-overview-kpi .mde-kpi-months{inset-inline:20px;bottom:15px}
+ .mde-out-line{height:4px;display:block;margin-top:5px;border-radius:5px;background:linear-gradient(90deg,#fff 88%,#fff6 88%)}
+ .mde-overview-recent,.mde-overview-grid .mde-desktop-cash{background:#e9eaec;border-radius:22px;border:0;margin:0;min-width:0;padding:20px 22px;color:#202124}
+ .mde-overview-grid .mde-cf-track{height:clamp(124px,13vw,198px)}
+ .mde-recent-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}
+ .mde-recent-head h2{margin:0;color:#202124;font-size:20px;letter-spacing:-.03em}
+ .mde-recent-head p,.mde-recent-empty{margin:5px 0;color:#51545b;font-size:12px}
+ .mde-recent-head button{border:0;background:#dddfe3;color:#292b32;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+ .mde-recent-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #dadcdf;color:#202124;font-size:13px}
+ .mde-recent-row i{font-style:normal;text-align:center;padding:7px 0;background:#dddfe2;border-radius:9px}
+ .mde-recent-row small{display:block;color:#51545b;margin-top:3px;font-size:11px}
+ .mde-recent-row span{min-width:0;overflow-wrap:anywhere}
+ .mde-recent-row .out{color:#8a311e}
+ .mde-recent-row>strong{font-variant-numeric:tabular-nums}
+}
+@media screen and (min-width:1024px) and (max-width:1190px){
+ .mde-overview-grid,.mde-overview-left,.mde-overview-kpis{gap:10px}
+ .mde-overview-kpi,.mde-overview-recent,.mde-overview-grid .mde-desktop-cash{padding-inline:13px}
+ .mde-overview-kpi .mde-kpi-months{inset-inline:13px}
+}
 </style>
 </head>
 <body>
@@ -12613,6 +12647,27 @@ function buildDesktopMetricBar(s=periodStats()){
     <div class="mde-metric-period"><div class="mde-metric-date">${date}<small>Report</small></div><div class="mde-metric-options" aria-label="Reporting period">${options.map(([k,l])=>button(k,l)).join('')}<details><summary aria-label="More periods">⋯</summary><div>${HOME_PERIODS.slice(2).map(({k},i)=>button(k,['30 Days','3 Months','6 Months','12 Months','All Time'][i])).join('')}</div></details></div></div>
   </div>`;
 }
+function buildDesktopOverview(s=periodStats()){
+  const now=new Date();
+  const month=Number(new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',month:'numeric'}).format(now));
+  const monthName=new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',month:'long'}).format(now);
+  const marks=Array.from({length:12},(_,i)=>'<i'+(i<month?' class="mde-kpi-month-active"':'')+'></i>').join('');
+  const h=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const txRows=s.list.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,4);
+  const rows=txRows.map(t=>{
+    const income=t.type==='income', cat=String(t.category||'Uncategorized').replace(/^[^\p{L}\p{N}]+/u,'');
+    const category=({'Sewaan Station':'Station Rental','Utiliti':'Utilities','Gaji':'Payroll'}[cat]||cat);
+    const date=new Date(t.date+'T12:00:00');
+    const when=Number.isNaN(+date)?String(t.date||''):new Intl.DateTimeFormat('en-MY',{day:'numeric',month:'short',year:'numeric'}).format(date);
+    return '<div class="mde-recent-row"><i aria-hidden="true">'+(income?'↙':'↗')+'</i><span><b>'+h(t.note||t.description||category)+'</b><small>'+h(when)+' · '+h(category)+'</small></span><strong class="'+(income?'in':'out')+'">'+(income?'+':'−')+_rmFmt(Math.abs(Number(t.amount)||0))+'</strong></div>';
+  }).join('');
+  return '<div class="mde-overview-grid"><div class="mde-overview-left"><div class="mde-overview-kpis">'+
+    '<section class="mde-overview-kpi in"><header>Total Inflow <i aria-hidden="true">↙</i></header><strong>'+_rmFmt(s.inc)+'</strong><span class="mde-kpi-months">'+monthName+' · month '+month+'/12<span class="mde-kpi-month-marks" aria-hidden="true">'+marks+'</span></span></section>'+
+    '<section class="mde-overview-kpi out"><header>Total Outflow <i aria-hidden="true">↗</i></header><strong>'+_rmFmt(s.exp)+'</strong><span class="mde-kpi-months">Spending in selected period<i class="mde-out-line" aria-hidden="true"></i></span></section></div>'+
+    '<section class="mde-overview-recent"><div class="mde-recent-head"><div><h2>Recent Transactions</h2><p>Latest activity in this period</p></div><button type="button" onclick="switchTab(\'calendar\')">View all</button></div>'+
+    (rows||'<p class="mde-recent-empty">No transactions for this period.</p>')+'</section></div>'+buildDesktopCashFlow()+'</div>';
+}
+
 function buildFinanceAnalytics(){
   return `<div class="fin-wrap">
     <div class="fin-head">
@@ -12623,10 +12678,14 @@ function buildFinanceAnalytics(){
       ${buildPeriodBar()}
     </div>
     ${buildDesktopMetricBar()}
+    ${buildDesktopOverview()}
+    <button type="button" class="mde-show-legacy" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">Detailed Reports</button>
+    <div class="mde-fin-previous">
     ${buildKpiCards()}
     <div class="fin-2col">
       <div>${buildTrendChart()}${buildMonthlyTable()}</div>
-      <div>${buildDesktopCashFlow()}${buildExpenseDonut()}${buildInsightPanel()}</div>
+      <div>${buildExpenseDonut()}${buildInsightPanel()}</div>
+    </div>
     </div>
   </div>`;
 }
