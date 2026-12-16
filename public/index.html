@@ -3593,6 +3593,68 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-cal-insights li{display:grid;gap:4px;padding:9px 0;border-bottom:1px solid #d6d8dd;overflow-wrap:anywhere;font-size:13px}
 #root .mde-cal-insights li:last-child{border:0}
 @media(min-width:1050px){#root .mde-cal-bottom{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+
+#root .mde-calendar-top{position:static;margin:0 12px 9px;padding:6px 0;background:transparent!important;box-shadow:none}
+#root .mde-cal-controls{padding-bottom:0}
+#root .mde-cal-kpis .tb-stat{min-height:48px;padding:7px 10px;background:#edf0f2!important}
+#root .mde-cal-kpis .mde-cal-balance{background:#f4e3ef!important}
+#root .mde-cal-kpis .tb-stat-val{font-size:clamp(13px,2.15vw,26px)}
+#root .mde-cal-layout,#root .mde-cal-bottom{gap:9px;margin:0 12px 10px}
+#root .mde-cal-month-grid,#root .mde-cal-weekly,#root .mde-cal-panel{background:#fff;border:1px solid #dfe3e8;border-radius:15px;padding:9px;box-shadow:0 2px 8px #20243006}
+#root .mde-cal-panel{border-top:2px solid #d6e2db}
+#root .mde-cal-panel:has(.mde-cal-insights){border-top-color:#e4cada}
+#root .mde-cal-month-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 9px;padding:2px 1px 5px;color:#24262c;font-size:14px}
+#root .mde-cal-month-strip .mde-cal-legend{padding:0}
+#root .mde-cal-legend div{width:10px!important;height:10px!important}
+#root .mde-cal-layout .cal-card{margin:0!important;box-shadow:none;border:0;border-radius:8px}
+#root .mde-cal-layout .cal-dn{padding:2px 0 5px;grid-template-columns:repeat(7,minmax(0,1fr))}
+#root .mde-cal-layout .cal-grid{padding:0;gap:3px;background:#fff;grid-template-columns:repeat(7,minmax(0,1fr))}
+#root .mde-cal-layout .cal-day{min-height:48px;padding:4px 2px;background:#f3f5f6;border-radius:6px}
+#root .mde-cal-layout .cal-empty{opacity:.35}
+#root .mde-cal-layout .cal-num{color:#2a3440;margin-bottom:2px}
+#root .mde-cal-layout .cal-inc{color:#125638}
+#root .mde-cal-layout .cal-exp{color:#8d2030}
+#root .mde-cal-layout .cal-day.hm-1{background:#f4faf5}
+#root .mde-cal-layout .cal-day.hm-2{background:#e9f6ed}
+#root .mde-cal-layout .cal-day.hm-3{background:#dbf0e2}
+#root .mde-cal-layout .cal-day.hm-4{background:#ccebd7}
+#root .mde-cal-layout .cal-day.hm-5{background:#b9e4c8}
+#root .mde-cal-layout .cal-day.hm-6{background:#a8dbba}
+#root .mde-cal-layout .cal-day.hm-7{background:#95d1aa}
+#root .mde-cal-layout .cal-day.hm-exp{background:#fbe8e9}
+#root .mde-cal-layout .cal-day.cal-today{background:#f8e9ba;box-shadow:inset 0 0 0 2px #956900}
+#root .mde-cal-layout .cal-day:hover{box-shadow:inset 0 0 0 2px #297a64}
+#root .mde-cal-weekly .sec-hdr{padding:2px 1px 7px;margin:0}
+#root .mde-cal-weekly .week-card{margin:0 0 4px;padding:5px 7px;border:1px solid #e8ebee;border-radius:9px;box-shadow:none;cursor:default}
+#root .mde-cal-weekly .week-card:last-child{margin-bottom:0}
+#root .mde-cal-weekly .wk-best{background:#edf7ef;border-color:#d1e7d7}
+#root .mde-cal-weekly .wk-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:3px 6px;margin:0}
+#root .mde-cal-weekly .wk-lbl{font-size:12px;line-height:1.1}
+#root .mde-cal-weekly .wk-lbl small{display:block;color:#575e68;font-size:10px;margin-top:2px}
+#root .mde-cal-weekly .wk-amt{grid-column:3;color:#17653c;font-size:12px;white-space:nowrap}
+#root .mde-cal-weekly .mde-wk-state{color:#59616c;font-size:10px;line-height:1.1}
+#root .mde-cal-weekly .mde-wk-future{background:#f6f7f8}
+#root .mde-cal-weekly .mde-wk-future .wk-amt{color:#59616c}
+#root .mde-cal-weekly .week-card>svg{width:100%;height:10px;margin-top:2px}
+#root .mde-cal-weekly polyline{stroke:#26734b}
+#root .mde-cal-panel h3{margin:0 0 5px}
+#root .mde-cal-panel p.mde-cal-caption{margin:2px 0 6px}
+#root .mde-cal-total{font-size:23px;line-height:1.1}
+#root .mde-cal-bottom-stats>div{padding:5px 6px;gap:2px;background:#f3f5f6}
+#root .mde-cal-bottom-stats b{font-size:13px}
+#root .mde-cal-insights li{padding:6px 0;line-height:1.25;gap:2px}
+#root .mde-cal-insights li:last-child{padding-bottom:1px}
+@media(min-width:900px){
+  #root:has(>.mde-calendar-top)>.mde-page-head{padding-bottom:4px;align-items:center}
+  #root:has(>.mde-calendar-top) .mde-page-title{font-size:clamp(27px,3vw,42px)}
+  #root .mde-cal-layout,#root .mde-cal-bottom{grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);align-items:stretch}
+  #root .mde-cal-layout .cal-day{min-height:clamp(38px,6dvh,55px)}
+  #root .mde-cal-insights li{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6px}
+}
+@media(min-width:900px) and (max-height:790px){
+  #root .mde-cal-layout .cal-day{min-height:38px}
+  #root .mde-cal-weekly .week-card{padding-block:4px}
+}
 </style>
 <script>
 // ================================================================
@@ -4762,7 +4824,7 @@ function renderCalendar() {
   const days=[];
   for(let i=0;i<start;i++) days.push(null);
   for(let d=1;d<=dim;d++) days.push(d);
-  while(days.length<42) days.push(null);
+  while(days.length%7) days.push(null);
 
   const today=new Date(), isThisM=(today.getFullYear()===curY&&today.getMonth()===curM);
   const todD=today.getDate();
@@ -4818,33 +4880,29 @@ function renderCalendar() {
     weeks.push({wk:wkNo++,start:ws,end:we,total:tot,avg:tot/(we-ws+1),best,vals});
     ws=we+1;
   }
-  const maxW=weeks.reduce((a,b)=>b.total>a.total?b:a,{total:0});
-  const minW=weeks.reduce((a,b)=>b.total<a.total?b:a,{total:Infinity});
-  const avgW=totInc/weeks.length;
-
   let monthSel='', yearSel='';
   MS.forEach((m,i)=>monthSel+=`<option value="${i}"${i===curM?' selected':''}>${m}</option>`);
   for(let y=2025;y<=2030;y++) yearSel+=`<option value="${y}"${y===curY?' selected':''}>${y}</option>`;
-
-  const weeksHtml = weeks.map(w=>{
-    let cls='';
-    if(w.total===maxW.total&&maxW.total>0) cls='wk-best';
-    else if(w.total===minW.total&&minW.total<Infinity) cls='wk-low';
-    const badge = cls==='wk-best'?`<span class="wk-badge wk-best-badge">🏆 Terbaik</span>`:cls==='wk-low'?`<span class="wk-badge wk-low-badge">📉 Terendah</span>`:'';
-    return `<div class="week-card ${cls}">
-      <div class="wk-row">
-        <span class="wk-lbl">${label('Week','Minggu')} ${w.wk} (${w.start}–${w.end} ${MS[curM]}) ${badge}</span>
-        <span class="wk-amt">RM ${w.total.toFixed(2)}</span>
-      </div>
-      ${sparkSVG(w.vals,160,28)}
-      <div class="wk-tooltip">📊 Purata: RM ${w.avg.toFixed(2)} &nbsp;|&nbsp; 🏆 Hari terbaik: ${w.best.day} (RM ${w.best.amt.toFixed(2)})</div>
-    </div>`;
-  }).join('');
 
   const monthKey=`${curY}-${String(curM+1).padStart(2,'0')}`, todayMY=psMyToday();
   const current=monthKey===todayMY.slice(0,7), elapsed=current?+todayMY.slice(8,10):monthKey<todayMY.slice(0,7)?dim:0;
   const closed=weeks.filter(w=>current?w.end<elapsed:w.end<=elapsed), ranked=closed.slice().sort((a,b)=>b.total-a.total);
   const high=ranked[0],low=ranked[ranked.length-1];
+  const weeksHtml=weeks.map(w=>{
+    const future=w.start>elapsed, live=current&&!future&&w.end>=elapsed;
+    const best=!future&&w===high&&w.total>0;
+    const note=future?label('Upcoming','Akan datang'):live?label('In progress','Sedang berjalan'):best?label('Best week','Minggu terbaik'):'';
+    const values=live?w.vals.slice(0,Math.max(1,elapsed-w.start+1)):w.vals;
+    return `<div class="week-card${best?' wk-best':''}${future?' mde-wk-future':''}">
+      <div class="wk-row">
+        <span class="wk-lbl">${label('Week','Minggu')} ${w.wk}<small>${w.start}–${w.end} ${MS[curM]}</small></span>
+        ${note?`<span class="mde-wk-state">${note}</span>`:''}
+        <span class="wk-amt">${future?'—':fmtFull(values.reduce((n,v)=>n+v,0))}</span>
+      </div>
+      ${future?'':sparkSVG(values,160,11)}
+    </div>`;
+  }).join('');
+
   const avg=closed.length?closed.reduce((n,w)=>n+w.total,0)/closed.length:null;
   const statsValue=w=>w?`${fmtFull(w.total)}<small>${label('Week','Minggu')} ${w.wk}</small>`:'—';
   const lines=[], insight=(title,value)=>`<li><strong>${title}</strong><span>${value}</span></li>`;
@@ -4889,11 +4947,11 @@ function renderCalendar() {
     </div>
     <div class="mde-cal-layout">
       <div class="mde-cal-month-grid">
-    <div class="mde-cal-legend">
+    <div class="mde-cal-month-strip"><strong>${label('Month View','Paparan Bulan')}</strong><div class="mde-cal-legend">
       <span>${label('None','Tiada')}</span>
-      ${[0,1,2,3,4,5,6,7].map(i=>`<div style="width:14px;height:14px;border-radius:3px;background:${{0:'#fff',1:'#f0fdf4',2:'#dcfce7',3:'#bbf7d0',4:'#86efac',5:'#4ade80',6:'#22c55e',7:'#16a34a'}[i]};border:1px solid #e5e7eb"></div>`).join('')}
+      ${[0,1,2,3,4,5,6,7].map(i=>`<div style="width:14px;height:14px;border-radius:3px;background:${{0:'#fff',1:'#f4faf5',2:'#e9f6ed',3:'#dbf0e2',4:'#ccebd7',5:'#b9e4c8',6:'#a8dbba',7:'#95d1aa'}[i]};border:1px solid #e5e7eb"></div>`).join('')}
       <span>${label('High','Tinggi')}</span>
-    </div>
+    </div></div>
     <div class="cal-card" style="margin-top:4px">
       <div class="cal-dn">
         ${label(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],['Isn','Sel','Rab','Kha','Jum','Sab','Ahd']).map(d=>`<div class="cal-dn-cell">${d}</div>`).join('')}
