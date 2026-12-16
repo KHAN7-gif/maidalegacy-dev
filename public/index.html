@@ -4175,6 +4175,61 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root #ps-vList .ps-dt :is(th,td):last-child{padding-inline-end:var(--ps-book-inner)}
 @media(min-width:1024px){#root .ps-wrap.mde-ps-booking .ps-subtabs{margin-inline:var(--ps-book-edge);padding-inline:0}}
 @media(max-width:450px){#root:has(>.mde-ps-booking){--ps-book-edge:11px;--ps-book-inner:10px}}
+
+/* Compact landscape dashboards: retain every configured station without clipping controls. */
+@media (orientation:landscape) and (min-width:760px){
+  #root:has(>.mde-ps-booking.mde-book-panel-active)>.mde-page-head,
+  #root:has(>.mde-psov)>.mde-page-head{padding-block:0 5px}
+  #root:has(>.mde-ps-booking.mde-book-panel-active) .mde-page-title,
+  #root:has(>.mde-psov) .mde-page-title{font-size:clamp(29px,4.1vw,52px)}
+  #root .mde-book-panel-active .ps-body{padding-top:5px}
+  #root .mde-book-panel>.mde-ps-section-head{min-height:34px;padding-block:5px;margin-bottom:6px}
+  #root .mde-book-panel .mde-book-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
+  #root .mde-book-panel .mde-book-kpi{padding:6px 8px}
+  #root .mde-book-panel .mde-book-kpi strong{margin-top:3px;font-size:clamp(17px,2.15vw,26px)}
+  #root .mde-book-panel .mde-book-inventory{padding:6px;container-type:inline-size}
+  #root .mde-book-panel .mde-book-filters{margin-bottom:5px;gap:4px}
+  #root .mde-book-panel .mde-book-filters button{min-height:25px;padding-block:2px}
+  #root .mde-book-panel .ps-sgrid{gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #root .mde-book-panel .ps-sc{padding:5px 6px 6px;border-radius:10px}
+  #root .mde-book-panel .ps-sct{margin:1px 0 2px;gap:2px}
+  #root .mde-book-panel .ps-scn{font-size:12px;line-height:1.12}
+  #root .mde-book-panel .ps-scs{font-size:9px}
+  #root .mde-book-panel .mde-book-art{padding:3px}
+  #root .mde-book-panel .mde-book-art svg{width:clamp(16px,2.3vw,27px)}
+  #root .mde-book-panel .ps-sbg{padding:1px 5px;margin-bottom:3px;font-size:9px;line-height:1.15}
+  #root .mde-book-panel .ps-stm{font-size:clamp(14px,1.65vw,22px);padding:4px 2px;margin-bottom:3px}
+  #root .mde-book-panel .ps-stm.ps-ty{display:none}
+  #root .mde-book-panel .ps-scm{font-size:9px;line-height:1.08;gap:3px 4px;margin:0 0 2px}
+  #root .mde-book-panel .ps-scm>div{gap:1px;min-width:0}
+  #root .mde-book-panel .ps-scb{gap:3px!important;padding-top:2px}
+  #root .mde-book-panel .ps-bx{min-height:23px;padding:3px 4px!important;font-size:10px!important;box-shadow:none!important}
+  #root .mde-book-panel .ps-scb .ps-bx{flex:1 0 auto}
+  #root .mde-psov{padding-bottom:6px!important}
+  #root .mde-psov-head{margin-bottom:6px}
+  #root .mde-psov-summary{gap:6px;margin-bottom:6px}
+  #root .mde-psov-kpi{gap:5px;padding:5px 8px}
+  #root .mde-psov-kpi strong{margin-top:2px;font-size:clamp(17px,2.15vw,26px)}
+  #root .mde-psov-icon{flex-basis:23px;height:23px}
+  #root .mde-psov .mde-psov-platform{padding:5px 7px!important;margin-bottom:5px!important}
+  #root .mde-psov-platform-head{margin-bottom:3px}
+  #root .mde-psov-platform-head>span{padding-block:1px}
+  #root .mde-psov .psov-grid{gap:5px!important}
+  #root .mde-psov .psov-card{min-height:clamp(70px,12dvh,104px)!important;padding:4px 6px!important;gap:2px 3px}
+  #root .mde-psov .psov-station-number{font-size:clamp(18px,2.2vw,29px)!important}
+  #root .mde-psov .mde-psov-art-bg{width:clamp(22px,5vw,58px);max-height:36px}
+  #root .mde-psov .psov-racing .mde-psov-art-bg{width:clamp(42px,9vw,78px);max-height:36px}
+  #root .mde-psov .mde-psov-art{max-height:34px}
+  #root .mde-psov .psov-status{padding:2px 5px;font-size:10px!important}
+  #root .mde-psov .psov-countdown{font-size:clamp(15px,2vw,24px)!important;padding:3px 2px;gap:4px!important}
+  #root .mde-psov .psov-countdown .mde-psov-svg{width:12px;height:12px}
+}
+@media (orientation:landscape) and (min-width:760px){
+  @container (min-width:660px){#root .mde-book-panel .ps-sgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+}
+@media (orientation:landscape) and (min-width:1000px){
+  @supports not (container-type:inline-size){#root .mde-book-panel .ps-sgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+}
 </style>
 <script>
 // ================================================================
