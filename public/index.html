@@ -3884,6 +3884,35 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 @media(min-width:600px){#root .mde-psov-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1120px){#root .mde-psov .psov-card{grid-template-columns:1fr auto;gap:6px 4px}#root .mde-psov .psov-countdown{grid-column:1/-1}}
 @media(max-width:359px){#root .mde-psov .psov-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Illustrated station cards scale to fill the tablet without clipping the counters. */
+#root .mde-psov [data-platform="PS5"]{--pg:#275995;--ph:#e3ecfb;--pw:#f1f5fd}
+#root .mde-psov [data-platform="PS4"]{--pg:#624985;--ph:#ece5f6;--pw:#f5f1fa}
+#root .mde-psov [data-platform="eRacing"]{--pg:#8c452e;--ph:#f3e4db;--pw:#faf2ec}
+#root .mde-psov-platform-head h2{display:flex;align-items:center;gap:6px}
+#root .mde-psov-platform-head>span{background:#f5f5f7;border-radius:99px;padding:3px 8px}
+#root .mde-psov :is(.mde-psov-group-icon,.mde-psov-art){display:block;fill:none;stroke:var(--pg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#root .mde-psov .ov-shell{fill:var(--pw);stroke-width:2.8}
+#root .mde-psov .mde-psov-group-icon{width:28px;height:20px}
+#root .mde-psov .psov-card{min-height:clamp(79px,13dvh,138px)!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:center;align-content:stretch;column-gap:4px;row-gap:6px;padding:8px clamp(6px,1vw,13px)!important;background:linear-gradient(140deg,#fff 22%,var(--pw));border-color:#fff;box-shadow:0 1px 3px #25242f0d}
+#root .mde-psov .mde-psov-id{grid-row:1;grid-column:1;display:grid;gap:4px}
+#root .mde-psov .psov-station-number{font-size:clamp(22px,3vw,36px)!important}
+#root .mde-psov .mde-psov-art-bg{grid-row:1;grid-column:2;display:grid;place-items:center;width:clamp(28px,6vw,76px);aspect-ratio:1.3;background:linear-gradient(135deg,var(--ph),var(--pw));border-radius:10px;overflow:hidden}
+#root .mde-psov .mde-psov-art{width:90%;height:90%;max-height:100%}
+#root .mde-psov .psov-status{grid-row:2;grid-column:1/-1}
+#root .mde-psov .psov-countdown{grid-row:2;grid-column:1/-1;justify-self:end;gap:3px!important}
+#root .mde-psov .psov-countdown svg{width:13px;height:13px}
+#root .mde-psov .psov-racing .mde-psov-art-bg{width:clamp(45px,11vw,126px);aspect-ratio:1.9;background:radial-gradient(ellipse at center,var(--pw),var(--ph))}
+@media(min-width:600px){#root .mde-psov .mde-psov-platform{margin-bottom:10px!important}}
+@media(max-width:1023px){
+  #root .mde-psov .psov-card{grid-template-rows:1fr auto auto}
+  #root .mde-psov .psov-countdown{grid-row:3;justify-self:start}
+}
+@media(max-width:599px){
+  #root .mde-psov .psov-card{min-height:82px!important}
+  #root .mde-psov .psov-station-label{font-size:9px!important}
+  #root .mde-psov .psov-countdown{font-size:11px!important}
+}
 </style>
 <script>
 // ================================================================
@@ -10183,9 +10212,16 @@ function renderPsOverlay(){
   const en=mdeFinanceLang==='en', l=(a,b)=>en?a:b;
   const stations=psActiveStations();
   const groups=['PS5','PS4','eRacing'].map(type=>({type,rows:stations.filter(st=>st.type===type)}));
+  const artwork={
+    PS5:'<path class="ov-shell" d="M17 18c2-4 6-6 10-6h8l3 3h20l3-3h8c5 0 9 3 11 8l8 22c3 9-5 14-11 9L63 40H33L19 51c-6 5-14 0-11-9z"/><path d="M34 16l5 10h18l5-10M21 28h10m-5-5v10"/><circle cx="38" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><circle cx="69" cy="22" r="1.8"/><circle cx="75" cy="28" r="1.8"/><circle cx="69" cy="34" r="1.8"/><circle cx="63" cy="28" r="1.8"/>',
+    PS4:'<path class="ov-shell" d="M18 18c3-4 7-5 12-5h36c5 0 9 1 12 5l9 21c4 10-4 16-11 11l-12-9H32l-12 9c-7 5-15-1-11-11z"/><rect x="38" y="17" width="20" height="11" rx="2"/><path d="M20 27h12m-6-6v12"/><circle cx="38" cy="34" r="4"/><circle cx="58" cy="34" r="4"/><path d="m70 19-2 4h4zM74 31l4 4m0-4-4 4"/><circle cx="77" cy="25" r="2"/><rect x="64" y="27" width="4" height="4" rx=".6"/>',
+    eRacing:'<path class="ov-shell" d="M22 19c4-7 13-10 26-10s22 3 26 10c4 7 5 16 0 23-5 8-14 12-26 12s-21-4-26-12c-5-7-4-16 0-23Z"/><path d="M25 24c7-2 14-3 23-3s16 1 23 3M26 34l16 4 6 12 6-12 16-4M43 12h10"/><rect x="41" y="26" width="14" height="11" rx="3"/><circle cx="33" cy="28" r="2"/><circle cx="64" cy="28" r="2"/>'
+  };
+  const icon=(type,cls)=>`<svg viewBox="0 0 96 62" class="${cls}" aria-hidden="true" focusable="false">${artwork[type]}</svg>`;
   const stationCard=(n,type)=>`
     <article id="psov-st-${n}" class="psov-card psov-online" data-station="${n}" data-platform="${type}">
       <div class="mde-psov-id"><span class="psov-station-label">${l('Station','Stesen')}</span><strong class="psov-station-number">${n}</strong></div>
+      <div class="mde-psov-art-bg">${icon(type,'mde-psov-art')}</div>
       <div class="psov-status"><span class="psov-dot" aria-hidden="true"></span><span class="psov-status-text">${l('Free','Kosong')}</span></div>
       <div class="psov-countdown"><svg viewBox="0 0 24 24" class="mde-psov-svg" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="psov-time-text">00:00:00</span></div>
     </article>`;
@@ -10201,8 +10237,8 @@ function renderPsOverlay(){
         ${kpi('total','',l('Total Stations','Jumlah Stesen'),'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8m-4-4v4"/>',total)}
       </section>
       ${groups.filter(g=>g.rows.length).map(g=>`
-        <section class="psov-section mde-psov-platform">
-          <div class="mde-psov-platform-head"><h2>${g.type}</h2><span>${g.rows.length} ${l(g.rows.length===1?'station':'stations','stesen')}</span></div>
+        <section class="psov-section mde-psov-platform" data-platform="${g.type}">
+          <div class="mde-psov-platform-head"><h2>${icon(g.type,'mde-psov-group-icon')}${g.type}</h2><span>${g.rows.length} ${l(g.rows.length===1?'station':'stations','stesen')}</span></div>
           <div class="psov-grid${g.type==='eRacing'?' psov-racing':''}">
             ${g.rows.map(st=>stationCard(Number(st.id),g.type)).join('')}
           </div>
