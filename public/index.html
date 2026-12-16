@@ -3233,15 +3233,6 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 .mde-desktop-cash,.mde-kpi-months,.mde-fin-title-desktop{display:none!important}
 @media screen and (min-width:1024px){
   body:has(.mde-fin-scope){background:#cfd0d3}
-  body:has(.mde-fin-scope) .bottom-nav,body:has(.mde-fin-scope) .bottom-nav .glass-overlay{background:#242424!important;border-color:#343434}
-  body:has(.mde-fin-scope) .bottom-nav .glass-content::before{color:#fafafa;border-color:#444}
-  body:not(.sidebar-collapsed):has(.mde-fin-scope) .bottom-nav .glass-content::before{content:"MDE+";font-size:22px;letter-spacing:-.04em}
-  body:has(.mde-fin-scope) .bottom-nav .tab:not(.on){color:#dedee1}
-  body:has(.mde-fin-scope) .bottom-nav .tab:not(.on) .tab-ic svg{stroke:#dedee1}
-  body:has(.mde-fin-scope) .bottom-nav .tab:hover:not(.on){background:#3d3d40}
-  body:has(.mde-fin-scope) .bottom-nav .tab.on{background:#fafafa!important;color:#191919!important}
-  body:has(.mde-fin-scope) .bottom-nav .tab.on .tab-ic,body:has(.mde-fin-scope) .bottom-nav .tab:not(.on) .tab-ic{background:transparent!important;box-shadow:none!important}
-  body:has(.mde-fin-scope) .bottom-nav .tab.on .tab-ic svg{stroke:#202020!important}
   .mde-fin-scope{background:#cfd0d3}.mde-fin-scope .fin-card,.mde-fin-scope .fin-kpi{background:#e4e5e8;border-color:transparent;border-radius:22px}
   .mde-fin-scope .fin-title{color:#171719}.mde-fin-scope .fin-title .mde-fin-title-mobile{display:none}.mde-fin-scope .fin-title .mde-fin-title-desktop{display:inline!important;font-size:clamp(27px,3.6vw,52px);letter-spacing:-.06em;line-height:1.02;color:#45464d;font-weight:600}.mde-fin-title-desktop strong{color:#151517;font-weight:900}.mde-fin-scope .fin-pb.on{background:#212124!important;color:#fff;box-shadow:none}
   .mde-fin-scope .fin-kpis .fin-kpi:nth-child(1){background:radial-gradient(ellipse at 83% 16%,#471213 0%,transparent 65%),radial-gradient(ellipse at 22% 100%,#ce622c 0%,transparent 75%),#bd391c}
@@ -3450,6 +3441,26 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 @media(min-width:1024px){
  #glassNav .mde-nav-section .nav-group-hdr > svg{display:block!important;width:14px!important;height:14px!important;min-width:14px!important;max-width:14px!important;max-height:14px!important;flex:0 0 14px!important}
  #glassNav .mde-nav-section .tab-ic > svg,#glassNav .mde-nav-quick > svg,#glassNav .nav-logout-btn .tab-ic > svg{width:18px!important;height:18px!important;min-width:18px!important;max-width:18px!important;max-height:18px!important;flex:0 0 18px!important}
+}
+
+/* Consistent sidebar theme on every desktop page. */
+@media(min-width:1024px){
+ #glassNav,#glassNav .glass-overlay{background:#242424!important;border-color:#343434!important}
+ #glassNav .glass-content::before{color:#fafafa!important;border-color:#444!important}
+ body:not(.sidebar-collapsed) #glassNav .glass-content::before{content:"MDE+";font-size:22px;letter-spacing:-.04em}
+ #glassNav .nav-group-hdr{color:#bfc0c4}
+ #glassNav .tab:not(.on):not(.nav-logout-btn){color:#dedee1!important;background:transparent!important}
+ #glassNav .tab:not(.on):not(.nav-logout-btn):hover{background:#3d3d40!important}
+ #glassNav .tab.on{color:#191919!important;background:#fafafa!important;box-shadow:inset 3px 0 #238a79!important}
+ #glassNav .tab .tab-ic{background:transparent!important;box-shadow:none!important}
+ #glassNav .tab:not(.on):not(.nav-logout-btn) .tab-ic svg{stroke:#dedee1!important;color:#dedee1}
+ #glassNav .tab.on .tab-ic svg{stroke:#202020!important;color:#202020}
+ #glassNav .nav-sep{background:#48484b!important}
+ #glassNav .nav-logout-btn{color:#ff838b!important}
+ #glassNav .nav-logout-btn .tab-ic svg{stroke:#ff838b!important}
+ #glassNav .nav-logout-btn:hover{background:#3e2a2e!important}
+ #glassNav .sidebar-toggle{background:#fafafa!important;color:#202020!important}
+ #glassNav .mde-nav-quick:focus-visible,#glassNav .sidebar-toggle:focus-visible{outline:2px solid #6ad2bc;outline-offset:2px}
 }
 </style>
 
