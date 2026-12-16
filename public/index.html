@@ -3393,7 +3393,7 @@ body.amenu-open .ps-mob-nav{ display:none !important }
  .mde-performance-insights h3{margin:0 0 8px;font-size:16px}
  .mde-performance-insights ul{margin:0 0 10px;padding-left:18px;display:grid;gap:6px;font-size:12px}
  .mde-performance-insights p{font-size:12px}
- .mde-moved-reports{display:block}.mde-moved-reports details{padding:10px 0;scroll-margin-top:12px}.mde-moved-reports summary{cursor:pointer;font-weight:750}
+ .mde-moved-reports{display:block}.mde-moved-reports>section{padding:10px 0;scroll-margin-top:12px}
 }
 
 @media screen and (min-width:1024px){
@@ -12662,7 +12662,7 @@ function buildDesktopCashBreakdown(totals,incoming){
 function openMdeReport(kind){
   switchTab('analytic');
   const section=document.getElementById(kind==='monthly'?'mde-report-monthly':'mde-report-expenses');
-  if(section){section.open=true;section.scrollIntoView({block:'start'});}
+  if(section)section.scrollIntoView({block:'start'});
 }
 function buildMdePerformanceInsights(s=periodStats()){
   const bm=mdeFinanceLang==='ms';
@@ -12711,7 +12711,7 @@ function buildMdePerformanceInsights(s=periodStats()){
   return '<section class="mde-performance-insights"><h3>'+label('Performance Insights','Insight Prestasi')+'</h3><ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul><button class="mde-fin-report-link" onclick="openMdeReport(\'expenses\')">'+label('Spending Breakdown','Pecahan Perbelanjaan')+'</button></section>';
 }
 function buildMdeMovedReports(){
-  return '<section class="fin-wrap mde-moved-reports"><details id="mde-report-monthly"><summary>Ringkasan Bulanan</summary>'+buildMonthlyTable('12bulan')+'</details><details id="mde-report-expenses"><summary>Pecahan Perbelanjaan</summary><p>Tempoh: '+periodRange().label+'</p>'+buildExpenseDonut()+'</details></section>';
+  return '<section class="fin-wrap mde-moved-reports"><section id="mde-report-monthly" aria-label="Ringkasan Bulanan">'+buildMonthlyTable('12bulan')+'</section><section id="mde-report-expenses" aria-label="Pecahan Perbelanjaan"><p>Tempoh: '+periodRange().label+'</p>'+buildExpenseDonut()+'</section></section>';
 }
 function buildDesktopCashFlow(){
   const totals=periodStats(), today=new Date();
