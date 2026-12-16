@@ -3071,7 +3071,8 @@ body.amenu-open .ps-mob-nav{ display:none !important }
       <span class="numpad-amount zero" id="numpadDisplay">RM0</span>
     </div>
     <div class="mde-np-meta">
-      <span class="numpad-tag" id="npTagType"><span id="npTagTypeText">Income</span></span>
+      <button type="button" class="numpad-tag" id="npTagType"><span id="npTagTypeText">Income</span></button>
+      <button type="button" class="numpad-tag" id="npTagCat">Categories</button>
       <span class="numpad-tag mde-np-date" id="npTagDate"><span id="npTagDateText"></span></span>
     </div>
     <div class="numpad-grid">
@@ -3710,6 +3711,8 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #numpadModal .numpad-amount.zero{color:#595d65}
 #numpadModal .mde-np-meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
 #numpadModal .numpad-tag{background:#f7f7f9;color:#444950;border-radius:99px;padding:5px 9px;cursor:default}
+#numpadModal button.numpad-tag{cursor:pointer}
+#numpadModal button.numpad-tag:hover{filter:brightness(.94)}
 #numpadModal .mde-np-income{background:#e4f1e8;color:#17653c}
 #numpadModal .mde-np-expense{background:#f6e7e9;color:#a32736}
 #numpadModal .numpad-grid{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(48px,.8fr);grid-template-rows:repeat(4,clamp(38px,7dvh,55px));gap:5px;border:0;padding:0}
@@ -4720,6 +4723,7 @@ function openNumpad(currentVal, title, catName, type, dateStr) {
   $('npTagTypeText').textContent=income?(en?'Income':'Pendapatan'):(en?'Expense':'Perbelanjaan');
   $('npTagType').className='numpad-tag '+(income?'mde-np-income':'mde-np-expense');
   const dateObj=dateStr?new Date(dateStr+'T12:00:00Z'):null;
+  $('npTagCat').textContent=en?'Categories':'Kategori';
   $('npTagDateText').textContent=dateObj&&!Number.isNaN(dateObj.getTime())?new Intl.DateTimeFormat(en?'en-MY':'ms-MY',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(dateObj):(dateStr||'—');
   $('numpadClose').setAttribute('aria-label',en?'Close':'Tutup');
   $('npBack').setAttribute('aria-label',en?'Delete digit':'Padam digit');
