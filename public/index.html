@@ -4122,6 +4122,32 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 @media(min-width:600px){#root #ps-vBook .mde-new-stations .ps-stn-grid{grid-template-columns:repeat(5,minmax(0,1fr))}#root #ps-vBook .mde-new-stations .mde-new-racing .ps-stn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:980px){#root #ps-vBook .mde-new-layout{grid-template-columns:minmax(0,1.55fr) minmax(325px,1fr)}#root #ps-vBook .mde-new-stations .ps-stn{min-height:clamp(75px,8vw,98px)}}
 @media(max-width:340px){#root #ps-vBook .mde-new-fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Station board and payment summary mirror the left/right Financial Overview layout. */
+#root #ps-vBook .mde-new-layout{gap:12px}
+#root #ps-vBook .mde-new-stations .ps-stn{min-height:80px}
+#root #ps-vBook .mde-new-stations .ps-stn-id{font-size:clamp(23px,2.45vw,34px)}
+#root #ps-vBook .mde-new-stations .ps-stn .mde-new-station-state{font-size:11px}
+#root #ps-vBook .mde-new-right .ps-rh{font-size:14px;background:#e4e5e8;color:#272830;padding:12px}
+#root #ps-vBook .mde-new-right .ps-rr.tot{background:#f4e3ef;color:#88205f;padding:8px;border-radius:8px;margin-top:8px}
+#root #ps-vBook .mde-new-summary-actions{display:grid;gap:6px;padding:0 9px 9px}
+#root #ps-vBook .mde-new-summary-actions button{border-radius:9px}
+#root #ps-vBook .mde-new-edit{background:#f4f4f6;color:#373b44;border:1px solid #d9dbe1;min-height:34px;font:750 12px system-ui;cursor:pointer}
+#root #ps-vBook .mde-new-dialog{display:none}
+#root #ps-vBook .mde-new-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:fixed;inset:0;margin:auto;width:min(92vw,570px);max-width:100%;max-height:min(88dvh,660px);box-sizing:border-box;padding:0;border:1px solid #fff;z-index:1600;background:#e4e5e8;border-radius:18px;color:#272830;box-shadow:0 20px 66px #16182055;overflow:hidden}
+#root #ps-vBook .mde-new-dialog::backdrop{background:rgba(25,26,34,.5)}
+#root #ps-vBook .mde-new-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:13px 15px 10px;background:#f3f3f6}
+#root #ps-vBook .mde-new-dialog-head .mde-new-step{margin:0}
+#root #ps-vBook .mde-new-close{cursor:pointer;border:0;border-radius:99px;background:#e4e5e8;color:#383b44;font-size:20px;line-height:1;width:32px;height:32px;flex:none}
+#root #ps-vBook .mde-new-dialog-body{overflow:auto;overscroll-behavior:contain;padding:13px 15px}
+#root #ps-vBook .mde-new-dialog .ps-tb{min-height:35px;padding:7px 10px}
+#root #ps-vBook .mde-new-dialog-foot{padding:8px 15px 12px}
+#root #ps-vBook .mde-new-dialog-foot .ps-svbtn{border-radius:10px;padding:10px}
+@media(min-width:820px){
+  #root #ps-vBook .mde-new-layout{grid-template-columns:minmax(0,1fr) clamp(235px,24vw,320px)}
+  #root #ps-vBook .mde-new-right{position:sticky;top:48px}
+  #root #ps-vBook .mde-new-stations .ps-stn{min-height:clamp(94px,10vw,132px)}
+}
 </style>
 <script>
 // ================================================================
@@ -9370,7 +9396,7 @@ function psAddJoyPanel(id){
 }
 
 // Booking Form
-function psRBook(){
+function psRBook(openDetails=false){
   const l=mdePsLabel;
   const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const titleFor=t=>t==='eRacing'?'SIM RACING':t;
@@ -9396,7 +9422,7 @@ function psRBook(){
     if(ps_bF.loyalty)rec+=`<div class="ps-rr ly"><span>Loyalty (percuma)</span><span>-RM ${base.toFixed(2)}</span></div>`;
     rec+=`<div class="ps-rr tot"><span>${l('Total','Jumlah')}</span><span class="rv">RM ${ps_bF.loyalty?'0.00':tot.toFixed(2)}</span></div>`;
   }else{rec+=`<p class="mde-new-empty">${l('Choose a station to see the total.', 'Pilih stesen untuk lihat jumlah bayaran.')}</p>`;}
-  rec+=`</div><button class="ps-svbtn" onclick="psSaveBk()" data-ps-en="Save Booking" data-ps-ms="Simpan Tempahan">${mdePsLabel('Save Booking','Simpan Tempahan')}</button></div>`;
+  rec+=`</div>${st?`<div class="mde-new-summary-actions"><button type="button" class="mde-new-edit" onclick="psOpenBookingDetails()">${l('Edit session details','Ubah butiran sesi')}</button><button type="button" class="ps-svbtn" onclick="psSaveBk()" data-ps-en="Save Booking" data-ps-ms="Simpan Tempahan">${l('Save Booking','Simpan Tempahan')}</button></div>`:''}</div>`;
   const icon=t=>`<svg class="mde-new-platform-icon" viewBox="0 0 96 62" aria-hidden="true">${artwork[t]||artwork.PS5}</svg>`;
   const active=psActiveStations();
   const rows=['PS5','PS4','eRacing',...new Set(active.map(s=>s.type).filter(t=>!['PS5','PS4','eRacing'].includes(t)))].map(type=>{
@@ -9407,6 +9433,11 @@ function psRBook(){
   const btn=(selected,call,label,cls='')=>`<button type="button" aria-pressed="${selected}" class="ps-tb ${cls}${selected?' on':''}" onclick="${call}">${label}</button>`;
   const panel=document.getElementById('ps-vBook');
   if(!panel)return;
+  const oldDialog=panel.querySelector('#mdeBookingDetails');
+  const reopen=!!st&&(openDetails||oldDialog?.open);
+  const focus=oldDialog?.contains(document.activeElement)?document.activeElement:null;
+  const focusId=focus?.id, focusAction=focus?.getAttribute('onclick');
+  const dialogScroll=oldDialog?.querySelector('.mde-new-dialog-body')?.scrollTop||0;
   panel.innerHTML=`
     <div class="mde-new-booking">
       <div class="mde-new-header"><h2 class="ps-ct mde-ps-title">${mdePsTitle('booking','New Booking','Tempahan Baharu')}</h2></div>
@@ -9428,10 +9459,14 @@ function psRBook(){
             </section>`;
           }).join('')||`<p class="mde-new-empty">${l('No stations to show.','Tiada stesen untuk dipaparkan.')}</p>`}
         </section>
-        <div class="mde-new-right">
-          <section class="mde-new-details">
-            <div class="mde-new-step"><i>2</i><div><h3>${l('Session details','Butiran sesi')}</h3><p>${ps_bF.players} ${l(ps_bF.players===1?'controller included':'controllers included','alat kawalan disediakan')}</p></div></div>
-            <div class="mde-new-fields">
+        <aside class="mde-new-right" aria-label="${l('Payment Summary','Ringkasan Bayaran')}">${rec}</aside>
+      </div>
+      ${st?`<dialog class="mde-new-details mde-new-dialog" id="mdeBookingDetails" aria-labelledby="mdeBookingDetailsTitle">
+        <header class="mde-new-dialog-head">
+          <div class="mde-new-step"><i>2</i><div><h3 id="mdeBookingDetailsTitle">${l('Session details','Butiran sesi')}</h3><p>${esc(st.name||('Station '+st.id))} · ${esc(titleFor(st.type))} · ${ps_bF.players} ${l(ps_bF.players===1?'controller included':'controllers included','alat kawalan disediakan')}</p></div></div>
+          <button type="button" class="mde-new-close" onclick="psCloseBookingDetails()" aria-label="${l('Close','Tutup')}">×</button>
+        </header>
+        <div class="mde-new-dialog-body"><div class="mde-new-fields">
               ${line(l('Players','Pemain'),[1,2].map(v=>btn(ps_bF.players===v,"psSetBF('players',"+v+")",String(v))).join(''))}
               ${line(l('Payment','Bayaran'),[['cash','Cash','Tunai'],['qr','QR','QR'],['fpx','FPX','FPX']].map(([k,en,ms])=>btn(ps_bF.payment===k,"psSetBF('payment','"+k+"')",l(en,ms),'pay-'+k)).join(''))}
               ${line(l('Duration','Tempoh'),[1,2,3].map(v=>btn(ps_bF.dur===v,"psSetBF('dur',"+v+")",v+' '+l('h','jam'))).join(''))}
@@ -9444,15 +9479,41 @@ function psRBook(){
               <label class="mde-new-loyalty mde-new-wide"><input type="checkbox" id="ps-bfLy" ${ps_bF.loyalty?'checked':''} onchange="psSetBF('loyalty',this.checked)">${l('Loyalty / complimentary base rate','Loyalty / harga asas percuma')}</label>
               <div class="mde-new-field"><label class="ps-fl" for="mdeNewBookingRef">${l('Loyalty reference','Rujukan Loyalty')}</label><input type="text" id="mdeNewBookingRef" class="ps-fi" value="${esc(ps_bF.lref)}" placeholder="${l('Card or reference no.','No. kad atau rujukan')}" oninput="ps_bF.lref=this.value"></div>
               <div class="mde-new-field"><label class="ps-fl" for="mdeNewBookingNotes">${l('Notes','Catatan')}</label><textarea id="mdeNewBookingNotes" class="ps-fi" rows="2" oninput="ps_bF.notes=this.value">${esc(ps_bF.notes)}</textarea></div>
-            </div>
-          </section>
-          ${rec}
-        </div>
-      </div>
+        </div></div>
+        <footer class="mde-new-dialog-foot"><button class="ps-svbtn" type="button" onclick="psCloseBookingDetails()">${l('Done','Selesai')}</button></footer>
+      </dialog>`:''}
     </div>`;
+  const dialog=panel.querySelector('#mdeBookingDetails');
+  if(dialog){
+    dialog.addEventListener('close',()=>{
+      panel.querySelector('.ps-stn[aria-pressed="true"]')?.focus({preventScroll:true});
+    });
+    if(reopen){
+      psOpenBookingDetails();
+      const body=dialog.querySelector('.mde-new-dialog-body');
+      if(body)body.scrollTop=dialogScroll;
+      const next=focusId?document.getElementById(focusId):focusAction?[...dialog.querySelectorAll('button[onclick]')].find(el=>el.getAttribute('onclick')===focusAction):null;
+      if(next&&next.type!=='datetime-local')next.focus({preventScroll:true});
+    }
+  }
+}
+function psOpenBookingDetails(){
+  const dialog=document.getElementById('mdeBookingDetails');
+  if(!dialog||dialog.open)return;
+  if(typeof dialog.showModal==='function')dialog.showModal();
+  else dialog.setAttribute('open','');
+}
+function psCloseBookingDetails(){
+  const dialog=document.getElementById('mdeBookingDetails');
+  if(!dialog?.open)return;
+  if(typeof dialog.close==='function')dialog.close();
+  else {
+    dialog.removeAttribute('open');
+    document.querySelector('#ps-vBook .ps-stn[aria-pressed="true"]')?.focus({preventScroll:true});
+  }
 }
 
-function psSetBF(f,v){ps_bF[f]=v;if(f==='players')ps_bF.joy=v;psRBook();}
+function psSetBF(f,v){ps_bF[f]=v;if(f==='players')ps_bF.joy=v;psRBook(f==='sid');}
 function psTExt(id){ps_bF[id]=!ps_bF[id];psRBook();}
 function psTogLoy(){ps_bF.loyalty=!ps_bF.loyalty;psRBook();}
 function psSetNow(){ps_bF.st=psMyDtLocal();psRBook();}
