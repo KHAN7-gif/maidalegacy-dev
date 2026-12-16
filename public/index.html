@@ -3400,7 +3400,12 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 }
 
 @media screen and (min-width:1024px){
- .mde-fin-scope .mde-overview-right{display:grid;gap:16px;align-self:start;min-width:0}
+ .mde-fin-scope .mde-overview-right{display:grid;grid-template-rows:minmax(min-content,1fr) auto;gap:16px;align-self:stretch;min-width:0}
+ .mde-fin-scope .mde-overview-right .mde-desktop-cash{display:flex!important;flex-direction:column;min-height:0}
+ .mde-fin-scope .mde-overview-right .mde-desktop-cash:has(input[value="inc"]:checked) .mde-cf-inc,
+ .mde-fin-scope .mde-overview-right .mde-desktop-cash:has(input[value="exp"]:checked) .mde-cf-exp{display:flex;flex:1;flex-direction:column}
+ .mde-fin-scope .mde-overview-right .mde-cf-plot{flex:1;align-content:stretch}
+ .mde-fin-scope .mde-overview-right .mde-cf-track{height:auto;min-height:clamp(124px,13vw,198px);flex:1}
  .mde-fin-scope .mde-overview-right .mde-performance-insights{margin:0;padding:18px 22px;background:#e9eaec;border:0;border-radius:22px}
 }
 </style>
