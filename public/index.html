@@ -2922,6 +2922,7 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 <div class="app-bar" id="appBar">
   <div class="app-bar-logo"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span>MDE Finance</span></div>
   <div class="app-bar-acts">
+    <div class="mde-app-lang" data-mde-app-lang role="group" aria-label="Language"><button type="button" lang="ms" aria-label="Bahasa Melayu" aria-pressed="false" onclick="setMdeFinanceLang('ms',this)">BM</button><button type="button" lang="en" aria-label="English" aria-pressed="true" onclick="setMdeFinanceLang('en',this)">EN</button></div>
     <button class="ab-btn" onclick="switchTab('ringkasan')" aria-label="Notifikasi">
       <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
       <span class="ab-dot" id="abDot"></span>
@@ -3462,6 +3463,15 @@ body.amenu-open .ps-mob-nav{ display:none !important }
  #glassNav .sidebar-toggle{background:#fafafa!important;color:#202020!important}
  #glassNav .mde-nav-quick:focus-visible,#glassNav .sidebar-toggle:focus-visible{outline:2px solid #6ad2bc;outline-offset:2px}
 }
+
+.mde-app-lang{display:inline-flex;align-items:center;gap:2px;border-radius:999px;background:#e6e7ea;padding:3px;flex:none;color:#252730}
+.mde-app-lang button{border:0;background:transparent;border-radius:999px;min-width:27px;min-height:25px;padding:3px 7px;font:750 11px/1 system-ui;color:inherit;cursor:pointer}
+.mde-app-lang button[aria-pressed="true"]{background:#242424;color:#fff}
+.mde-app-lang button:focus-visible{outline:2px solid #148373;outline-offset:2px}
+.mde-global-lang-strip{display:none}
+@media(min-width:1024px){.mde-global-lang-strip{display:flex;align-items:center;justify-content:flex-end;min-height:30px;padding:2px 12px 3px;margin:0 0 2px;flex:none}}
+@media(max-width:1023px){#appBar .mde-app-lang{padding:2px;background:#eceef0}#appBar .mde-app-lang button{min-width:30px;min-height:34px;padding:4px;font-size:10px}}
+@media(max-width:340px){#appBar .app-bar-acts{gap:3px!important}#appBar .mde-app-lang button{min-width:27px}}
 </style>
 
 <script>
@@ -7169,6 +7179,7 @@ function switchTab(tab) {
 function render() {
   const root = $('root');
   document.body.classList.toggle('ps-active', activeTab==='ps_booking');
+  try {
   if(activeTab==='home')           { root.innerHTML=renderAboutSystem(); try{applyLogos();}catch(e){} }
   else if(activeTab==='ringkasan')  { root.innerHTML=renderHome(); attachHomeEvents(); }
   else if(activeTab==='ops')       { root.innerHTML=renderOpsDashboard(); }
@@ -7191,6 +7202,7 @@ function render() {
   window.scrollTo(0,0);
   // Update notif badge
   const nd=$('notifBadgeDot'); if(nd){ const n=getNotifications(); nd.style.display=n.length?'block':'none'; }
+  } finally { syncMdeAppLanguage(); }
 }
 
 function attachHomeEvents() {
@@ -12942,17 +12954,98 @@ function applyMdeFinanceLanguage(root){
  const month=area.querySelector('.mde-overview-kpi.in .mde-kpi-months');
  if(month?.firstChild?.nodeType===3){const name=new Intl.DateTimeFormat('ms-MY',{timeZone:'Asia/Kuala_Lumpur',month:'long'}).format(new Date());month.firstChild.nodeValue=month.firstChild.nodeValue.replace(/^[^·]+ · month /,name+' · bulan ');}
 }
-function setMdeFinanceLang(lang){
+
+const MDE_APP_LANGUAGE_MAP={en:new Map(),ms:new Map()};
+for(const [bm,en] of [["Menu Utama","Main Menu"],["Modul mengikut kategori","Modules by category"],["Transaksi baharu","New Transaction"],["Masuk atau belanja","Income or expense"],["Transaksi","Transactions"],["Kalendar","Calendar"],["Senarai Rekod","Transaction Records"],["List of Records","Transaction Records"],["Operasi PS","PS Operations"],["Dashboard Operasi","Operations Dashboard"],["Kewangan","Finance"],["Ringkasan Kewangan","Financial Overview"],["Analitik Kewangan","Financial Overview"],["Laporan & Analitik","Reports & Analytics"],["Analitik & Laporan","Reports & Analytics"],["Laporan SST","SST Report"],["Pentadbiran","Administration"],["Dokumen","Documents"],["Rekod Gaji","Payroll Records"],["Pembahagian Syer","Share Distribution"],["Tetapan","Settings"],["Tetapan Sistem","System Settings"],["Tentang Aplikasi","About the App"],["About System","About the App"],["Sistem","System"],["Log Keluar","Log Out"],["Log Masuk","Sign In"],["Notifikasi","Notifications"],["Buka sidebar","Expand sidebar"],["Tutup sidebar","Collapse sidebar"],["Pengguna & Akses","Users & Access"],["Peranan & Kebenaran","Roles & Permissions"],["Data & Backup","Data & Backup"],["Import / Eksport","Import / Export"],["Cloud & Sync","Cloud & Sync"],["Modul Sistem","System Modules"],["Analitik","Analytics"],["Ringkasan","Overview"],["Ringkasan Bulanan","Monthly Summary"],["Pecahan Perbelanjaan","Spending Breakdown"],["Laporan Terperinci","Detailed Reports"],["Prestasi Kewangan","Financial Performance"],["Insight Prestasi","Performance Insights"],["Aliran Tunai","Cash Flow"],["Pendapatan","Income"],["Perbelanjaan","Expenses"],["Baki","Balance"],["Untung Bersih","Net Profit"],["Untung Bersih (= Baki)","Net Profit (= Balance)"],["Margin Untung","Profit Margin"],["Tahun","Year"],["Bulan","Month"],["Semua","All"],["Jumlah","Total"],["Dari","From"],["Hingga","To"],["Carian","Search"],["Hari","Days"],["Rekod","Records"],["Pilih Jenis Dokumen","Select Document Type"],["Tambah Transaksi","Add Transaction"],["Urus Kategori","Manage Categories"],["Edit Kategori Pukal","Bulk Edit Categories"],["Status Dokumen","Document Status"],["Nota & Terma","Notes & Terms"],["Logo, Cop & Tandatangan","Logo, Stamp & Signature"],["Slip Gaji","Payslip"],["Butiran Pendapatan","Earnings Details"],["Analisa Mingguan","Weekly Analysis"],["Analisis Harian","Daily Analysis"],["Analisis Bulanan / Tahunan","Monthly / Annual Analysis"],["Prestasi Bulanan","Monthly Performance"],["Cadangan Pintar","Smart Suggestions"],["Prestasi station & operasi harian","Station performance & daily operations"],["Penggunaan Mengikut Jenis","Usage by Type"],["Corak Waktu Sibuk","Peak Hours"],["Kaedah Bayaran","Payment Methods"],["Ringkasan Pantas","Quick Overview"],["Senarai","List"],["Analisis","Analysis"],["Harga","Pricing"],["Tukar Station","Switch Station"],["Station Tersedia","Available Stations"],["Jumlah Station","Total Stations"],["Sewaan Station PS Gaming","PS Gaming Station Rental"],["Jumlah SST","Total SST"],["Nota SST","SST Notes"],["Backup & Laporan","Backup & Reports"],["Jumlah Income","Total Income"],["Jumlah Expenses","Total Expenses"],["Ringkasan Pembahagian","Distribution Summary"],["Sejarah Pembahagian Bulan Ini","This Month’s Distribution History"],["Semua Sejarah Pembahagian","All Distribution History"],["Jumlah Keseluruhan Per Pemegang Syer","Totals by Shareholder"],["Konfigurasi Pembahagian","Distribution Settings"],["Konfigurasi","Configuration"],["Staff","Staff"],["Part Time","Part-Time"],["Pencapaian","Achievements"],["Senarai Pelanggan","Customer List"],["Maklumat Pelanggan","Customer Details"],["Maklumat Peralatan","Equipment Details"],["Pendapatan Semasa","Current Income"],["Pendapatan Mengikut Kategori","Income by Category"],["Target","Target"],["Pembahagian Syer","Share Distribution"],["Keutamaan Bahasa","Language Preference"],["Laporan SST 6%","SST Report 6%"],["Rekod Gaji Staff & Part Time — MAIDA LEGACY","Staff & Part-Time Payroll — MAIDA LEGACY"],["Jumlah Keseluruhan","Grand Total"],["Kadar SST Semasa · Service Tax","Current Service Tax Rate"],["Transaksi — Klik kategori untuk tapis","Transactions — select a category to filter"],["Backup & Pemulihan","Backup & Restore"],["Salinan Sandaran","Backup"],["Pulihkan Sandaran","Restore Backup"],["Log Aktiviti","Activity Log"],["Bahasa","Language"],["Rupa Aplikasi","Appearance"],["Tetapan Aplikasi","App Settings"],["Tukar Kata Laluan","Change Password"],["Perniagaan","Business"],["Profil","Profile"],["Umum","General"]]){
+ MDE_APP_LANGUAGE_MAP.en.set(bm.toLowerCase(),en);
+ MDE_APP_LANGUAGE_MAP.ms.set(en.toLowerCase(),bm);
+}
+for(const [bm,en] of [["Akaun pengguna","User accounts"],["Peranan dan izin","Role & permission"],["Import, export & sandaran","Import, export & backup"],["Pelayan & penyegerakan","Server & synchronization"],["Tetapan aplikasi","Application settings"],["Nota","Notes"],["Semua Tahun","All Years"],["Semua Bulan","All Months"],["Tempoh","Period"],["Tarikh","Date"],["Kategori","Category"],["Amaun","Amount"],["Jumlah Masuk","Total Inflow"],["Jumlah Keluar","Total Outflow"],["Pendapatan Bulanan","Monthly Income"],["Sumber Data","Data Source"],["Nama","Name"],["Status","Status"],["Aksi","Actions"],["Dokumen Baharu","New Document"]]){
+ MDE_APP_LANGUAGE_MAP.en.set(bm.toLowerCase(),en);
+ MDE_APP_LANGUAGE_MAP.ms.set(en.toLowerCase(),bm);
+}
+MDE_APP_LANGUAGE_MAP.ms.set('financial overview','Ringkasan Kewangan');
+MDE_APP_LANGUAGE_MAP.ms.set('transaction records','Senarai Rekod');
+MDE_APP_LANGUAGE_MAP.ms.set('about the app','Tentang Aplikasi');
+const MDE_APP_LANG_TEXT=new WeakMap();
+const MDE_MENU_LABELS='.mde-mobile-intro h2,.mde-mobile-intro p,.mde-mobile-quick strong,.mde-mobile-quick small,.mde-menu-cat-text strong,.mde-menu-cat-text small,.amenu-item>span:last-child,.amenu-out';
+const MDE_APP_HEADINGS='h1,h2,h3,h4,h5,h6,.sec-title,.fin-title,.fin-card-h,.fin-hero-title,.sst-title,.psov-title,.psov-subtitle,.ps-hdr-title,.ps-title,.m-label,.rec-title,.ab-title,.about-title,.mde-report-head h2,.mde-report-filter-label,.mde-fin-title-mobile,th,.ps-hb .nm,button[onclick^="switchSettingsSection("]>div,.ps-tabs .ps-tab,.mde-monthly-filters label,[role="heading"]';
+function mdeUiWord(input,lang=mdeFinanceLang){
+ return String(input).split(' · ').map(part=>{
+   const m=part.match(/^(\s*(?:\p{Extended_Pictographic}\uFE0F?\s*)?)(.*?)(\s*)$/u);
+   if(!m||!m[2])return part;
+   const raw=m[2],v=MDE_APP_LANGUAGE_MAP[lang].get(raw.toLowerCase());
+   const upper=raw.length>3&&raw===raw.toUpperCase()&&raw!==raw.toLowerCase();
+   return v?m[1]+(upper?v.toUpperCase():v)+m[3]:part;
+ }).join(' · ');
+}
+function mdeTranslateUI(area,selectors){
+ if(!area)return;
+ const seen=new Set();
+ for(const el of area.querySelectorAll(selectors)){
+   if(el.closest('.mde-fin-title-desktop,.mde-app-lang,.mde-fin-lang,[contenteditable],option,select,textarea,input'))continue;
+   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   for(let n=w.nextNode();n;n=w.nextNode()){
+     if(seen.has(n)||n.parentElement?.closest('svg,script,style,.mde-fin-title-desktop,.mde-app-lang,.mde-fin-lang,[contenteditable],option'))continue;
+     seen.add(n);
+     const now=n.nodeValue,prev=MDE_APP_LANG_TEXT.get(n);
+     const raw=prev&&prev.output===now?prev.raw:now,v=mdeUiWord(raw);
+     if(now!==v)n.nodeValue=v;
+     if(v!==raw||prev)MDE_APP_LANG_TEXT.set(n,{raw,output:v});
+   }
+ }
+}
+function syncMdeAppLanguage(){
+ document.documentElement.lang=mdeFinanceLang;
+ const root=document.getElementById('root'),nav=document.getElementById('glassNav'),bar=document.getElementById('appBar');
+ if(root){
+   if(!root.querySelector('.mde-fin-scope')&&root.firstElementChild&&!root.querySelector(':scope > .mde-global-lang-strip')){
+     const host=document.createElement('div');host.className='mde-global-lang-strip';host.innerHTML="<div class=\"mde-app-lang\" data-mde-app-lang role=\"group\" aria-label=\"Language\"><button type=\"button\" lang=\"ms\" aria-label=\"Bahasa Melayu\" aria-pressed=\"false\" onclick=\"setMdeFinanceLang('ms',this)\">BM</button><button type=\"button\" lang=\"en\" aria-label=\"English\" aria-pressed=\"true\" onclick=\"setMdeFinanceLang('en',this)\">EN</button></div>";root.prepend(host);
+   }
+   mdeTranslateUI(root,MDE_APP_HEADINGS);
+ }
+ mdeTranslateUI(document.getElementById('txModal'),'.tab-btns button');
+ mdeTranslateUI(nav,'.nav-group-hdr,.tab>span:last-child,.mde-nav-quick>span');
+ mdeTranslateUI(document.getElementById('appMenu'),MDE_MENU_LABELS);
+ for(const el of document.querySelectorAll('[data-mde-app-lang]')){
+   el.setAttribute('aria-label',mdeFinanceLang==='ms'?'Bahasa':'Language');
+   for(const b of el.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.lang===mdeFinanceLang));
+ }
+ if(nav){
+   for(const t of nav.querySelectorAll('.mde-nav-section .tab[data-tab]')){
+     const v=t.querySelector('span:last-child')?.textContent?.trim();if(v)t.title=v;
+   }
+   const toggle=nav.querySelector('#sidebarToggle');
+   if(toggle){const v=mdeUiWord(document.body.classList.contains('sidebar-collapsed')?'Buka sidebar':'Tutup sidebar');toggle.setAttribute('aria-label',v);toggle.title=v;}
+ }
+ bar?.querySelector('.ab-btn')?.setAttribute('aria-label',mdeUiWord('Notifikasi'));
+}
+function setMdeFinanceLang(lang,trigger){
  if(lang!=='en'&&lang!=='ms')return;
- const outflow=Boolean(document.querySelector('.mde-fin-scope #mde-cf-exp:checked'));
- const detailed=Boolean(document.querySelector('.mde-fin-scope .mde-show-legacy[aria-expanded=true]'));
+ const old=mdeFinanceLang, cash=document.querySelector('.mde-fin-scope #mde-cf-exp:checked'),
+ detailed=document.querySelector('.mde-fin-scope .mde-show-legacy[aria-expanded=true]');
  mdeFinanceLang=lang;
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
- render();
- if(outflow){const input=document.querySelector('.mde-fin-scope #mde-cf-exp');if(input)input.checked=true;}
- if(detailed)document.querySelector('.mde-fin-scope .mde-show-legacy')?.setAttribute('aria-expanded','true');
- document.querySelector('.mde-fin-scope .mde-fin-lang button[aria-pressed=true]')?.focus({preventScroll:true});
+ if(old!==lang&&activeTab==='finance_analytics'){
+   render();
+   if(cash){const input=document.querySelector('.mde-fin-scope #mde-cf-exp');if(input)input.checked=true;}
+   if(detailed)document.querySelector('.mde-fin-scope .mde-show-legacy')?.setAttribute('aria-expanded','true');
+ }
+ syncMdeAppLanguage();
+ if(trigger&&!trigger.isConnected)document.querySelector('.mde-fin-scope .mde-fin-lang button[aria-pressed=true]')?.focus({preventScroll:true});
 }
+document.addEventListener('DOMContentLoaded',()=>{
+ syncMdeAppLanguage();
+ const root=document.getElementById('root');
+ if(root&&typeof MutationObserver==='function'){
+   let pending=false;
+   new MutationObserver(()=>{
+     if(pending)return;
+     pending=true;
+     requestAnimationFrame(()=>{pending=false;syncMdeAppLanguage();});
+   }).observe(root,{childList:true,subtree:true});
+ }
+});
 function buildMdeLangControl(){
  return '<div class="mde-fin-lang" role="group" aria-label="'+(mdeFinanceLang==='ms'?'Bahasa':'Language')+'">'+
  [['ms','BM','Bahasa Melayu'],['en','EN','English']].map(([k,l,name])=>'<button type="button" aria-label="'+name+'" aria-pressed="'+(k===mdeFinanceLang)+'" onclick="setMdeFinanceLang(\''+k+'\')">'+l+'</button>').join('')+'</div>';
@@ -13227,6 +13320,7 @@ function buildAppMenu(){
       <button class="amenu-out" onclick="closeAppMenu();setTimeout(()=>showLock(false),260)">Log Keluar</button>` : '';
   }
 
+  mdeTranslateUI(document.getElementById('appMenu'),MDE_MENU_LABELS);
 }
 
 function toggleDesktopSidebar(){
@@ -13238,6 +13332,7 @@ function toggleDesktopSidebar(){
     b.setAttribute('title', collapsed ? 'Buka sidebar' : 'Tutup sidebar');
   }
   try{ localStorage.setItem('mde_sidebar_collapsed', collapsed ? '1' : '0'); }catch(e){}
+  syncMdeAppLanguage();
 }
 (function(){
   try{
