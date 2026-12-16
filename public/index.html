@@ -9419,7 +9419,7 @@ function psRPanel(){
           <button class="ps-bx ps-be" style="font-size:11px;flex:1" onclick="psPanelTamat('${b.id}')">${l('End','Tamat')}</button>
         </div>`;
       }
-    }else{badge=`<span class="ps-sbg ps-bg-k">${l('Free','Kosong')}</span>`;btns=`<div class="ps-scb"><button class="ps-bx" style="background:${_col.bd};color:#fff;border:none;font-weight:800;box-shadow:0 2px 8px ${_col.bd}55" onclick="psQBook(${s.id})">${l('+ Book','+ Tempah')}</button></div>`;}
+    }else{badge=`<span class="ps-sbg ps-bg-k">${l('Available','Kosong')}</span>`;btns=`<div class="ps-scb"><button class="ps-bx" style="background:${_col.bd};color:#fff;border:none;font-weight:800;box-shadow:0 2px 8px ${_col.bd}55" onclick="psQBook(${s.id})">${l('+ Book','+ Tempah')}</button></div>`;}
     const xs=[b?.xDS4&&'DS4',b?.xDS5&&'DS5'].filter(Boolean).join('+');
     const payBadge=b?({'cash':'💵','qr':'📱','fpx':'🏦'}[b.payment]||''):'';
     return `<article class="ps-sc ${cls}" id="ps-sc-${s.id}" style="--station-accent:${_col.bd};--station-tint:${_col.bg};--station-ink:${_col.tx}">
@@ -9442,7 +9442,7 @@ function psRPanel(){
   const digunakan=_sAll.filter(s=>{const b=psGetAB(s.id,ps_pDate);return b&&b.status==='a'&&psGetRemMs(b)>0;}).length;
   const kosong=_sAll.length-digunakan;
   const stats=[
-    ['free',l('Free Stations','Stesen Kosong'),kosong+' / '+_sAll.length],
+    ['free',l('Available Stations','Stesen Kosong'),kosong+' / '+_sAll.length],
     ['busy',l('In Use','Digunakan'),digunakan],
     ['bookings',l('Bookings','Tempahan'),fb.length],
     ['revenue',l('Revenue','Hasil'),'RM'+tot.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})]
@@ -9597,7 +9597,7 @@ function psRBook(openDetails=false){
                 return `<button type="button" aria-pressed="${sel}" class="ps-stn${sel?' on':''}" ${disabled?'disabled':''}
                   onclick="psSetBF('sid',${n})" title="${esc(s.name||('Station '+n))} · ${esc(titleFor(type))}">
                   <span class="ps-stn-id">S${n}</span>
-                  <span class="mde-new-station-state"><i aria-hidden="true"></i>${sel?l('Selected','Dipilih'):disabled?l('In Use','Digunakan'):l('Free','Kosong')}</span>
+                  <span class="mde-new-station-state"><i aria-hidden="true"></i>${sel?l('Selected','Dipilih'):disabled?l('In Use','Digunakan'):l('Available','Kosong')}</span>
                 </button>`;
               }).join('')}</div>
             </section>`;
@@ -10609,7 +10609,7 @@ function psOverlayStateForStation(sid){
     if(Number(bk.sid)!==Number(sid) || bk.status!=='a') return false;
     return new Date(bk.st).getTime()<=now && new Date(bk.et).getTime()>now;
   });
-  if(!b) return {status:'online',label:'Free',time:'00:00:00',booking:null,rem:0};
+  if(!b) return {status:'online',label:'Available',time:'00:00:00',booking:null,rem:0};
   const rem=Math.max(0,psGetRemMs(b));
   const warn=rem<=600000;
   return {
@@ -10708,7 +10708,7 @@ function psOverlayTick(){
 
     if(status){
       const en=mdeFinanceLang==='en';
-      status.textContent=s.status==='online'?(en?'Free':'Kosong'):s.status==='standby'?'≤ 10 min':(en?'In Use':'Diguna');
+      status.textContent=s.status==='online'?(en?'Available':'Kosong'):s.status==='standby'?'≤ 10 min':(en?'In Use':'Diguna');
     }
     if(time)time.textContent=s.time;
 
@@ -10721,7 +10721,7 @@ function psOverlayTick(){
 
     card.title=s.booking
       ? `Booking #${s.booking.no||s.booking.id} · ${s.booking.players||1}P · RM ${(Number(s.booking.amt)||0).toFixed(2)}`
-      : mdeFinanceLang==='en'?`Station ${st.id} free`:`Stesen ${st.id} kosong`;
+      : mdeFinanceLang==='en'?`Station ${st.id} available`:`Stesen ${st.id} kosong`;
   });
 
   if(psOverlayVoiceOn){
@@ -10790,7 +10790,7 @@ function renderPsOverlay(){
     <article id="psov-st-${n}" class="psov-card psov-online" data-station="${n}" data-platform="${type}">
       <div class="mde-psov-id"><span class="psov-station-label">${l('Station','Stesen')}</span><strong class="psov-station-number">${n}</strong></div>
       <div class="mde-psov-art-bg">${icon(type,'mde-psov-art')}</div>
-      <div class="psov-status"><span class="psov-dot" aria-hidden="true"></span><span class="psov-status-text">${l('Free','Kosong')}</span></div>
+      <div class="psov-status"><span class="psov-dot" aria-hidden="true"></span><span class="psov-status-text">${l('Available','Kosong')}</span></div>
       <div class="psov-countdown"><svg viewBox="0 0 24 24" class="mde-psov-svg" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="psov-time-text">00:00:00</span></div>
     </article>`;
   const kpi=(key,id,label,icon,value)=>`<div class="mde-psov-kpi mde-psov-${key}"><div class="mde-psov-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="mde-psov-svg">${icon}</svg></div><div><span>${label}</span><strong${id?' id="'+id+'"':''}>${value}</strong></div></div>`;
@@ -10799,7 +10799,7 @@ function renderPsOverlay(){
     <div class="psov-page mde-psov">
       <div class="mde-psov-head"><span>${l('Live station monitor · PS Booking','Pemantauan stesen langsung · PS Booking')}</span><div class="mde-psov-head-tools"><span class="mde-psov-live"><i aria-hidden="true"></i>${l('Live','Langsung')}</span>${psOverlayVoiceAvailable()? `<button type="button" class="mde-psov-voice" aria-pressed="${psOverlayVoiceOn&&(psVoiceWarnings[10]||psVoiceWarnings[5])}"${psVoiceWarnings[10]||psVoiceWarnings[5]?'':' disabled'} onclick="psToggleOverlayVoice(this)"><svg viewBox="0 0 24 24" class="mde-psov-svg" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg><span>${psOverlayVoiceLabel()}</span></button>` : ''}</div></div>
       <section class="mde-psov-summary" aria-label="${l('Station status summary','Ringkasan status stesen')}">
-        ${kpi('free','psov-free-count',l('Free','Kosong'),'<path d="m5 12 4 4L19 6"/>',0)}
+        ${kpi('free','psov-free-count',l('Available','Kosong'),'<path d="m5 12 4 4L19 6"/>',0)}
         ${kpi('busy','psov-active-count',l('In Use','Sedang Diguna'),'<circle cx="12" cy="12" r="8"/><path d="M12 9v6"/>',0)}
         ${kpi('warning','psov-warn-count','≤ 10 min','<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',0)}
         ${kpi('total','',l('Total Stations','Jumlah Stesen'),'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8m-4-4v4"/>',total)}
