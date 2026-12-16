@@ -3851,6 +3851,39 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-ops .mde-op-insights .mde-op-ins{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
 }
 @media(max-width:359px){#root .mde-ops .mde-op-insights .mde-op-ins{grid-template-columns:1fr}}
+
+/* PS Overlay dashboard theme, scoped away from Booking and OBS. */
+#root .mde-psov{min-height:0;background:transparent!important;padding:0 clamp(12px,1.6vw,24px) 12px!important;color:#272830;font-variant-numeric:tabular-nums}
+#root .mde-psov-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;color:#525761;font-size:12px}
+#root .mde-psov-live{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:#e4efe8;color:#17653c;font-weight:800}
+#root .mde-psov-live i{width:7px;height:7px;border-radius:50%;background:currentColor}
+#root .mde-psov-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+#root .mde-psov-kpi{display:flex;align-items:center;gap:9px;min-width:0;border-radius:15px;background:#e4e5e8;padding:9px 11px;box-shadow:inset 0 0 0 1px #fff8;--st:#34363d;--chip:#f7f7f9}
+#root .mde-psov-kpi span{display:block;color:#444852;font-size:11px;font-weight:750;line-height:1.2}
+#root .mde-psov-kpi strong{display:block;margin-top:3px;color:var(--st);font-size:clamp(20px,2.5vw,30px);line-height:1;letter-spacing:-.04em}
+#root .mde-psov-icon{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:9px;background:var(--chip);color:var(--st)}
+#root .mde-psov-svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#root .mde-psov-free,#root .mde-psov .psov-online{--st:#17653c;--chip:#e4efe8}
+#root .mde-psov-busy,#root .mde-psov .psov-offline{--st:#a32736;--chip:#f7e4e8}
+#root .mde-psov-warning,#root .mde-psov .psov-standby{--st:#8a4d0b;--chip:#f7ebd5}
+#root .mde-psov .mde-psov-total{background:#f4e3ef;--st:#93216a;--chip:#fcf4fa}
+#root .mde-psov .mde-psov-platform{margin:0 0 8px!important;padding:9px 11px!important;background:#e4e5e8;border:0;border-radius:16px!important;box-shadow:inset 0 0 0 1px #fff8!important}
+#root .mde-psov-platform-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;color:#525761;font-size:11px;font-weight:650}
+#root .mde-psov-platform-head h2{margin:0;color:#272830;font-size:14px;font-weight:850}
+#root .mde-psov .psov-grid{gap:7px!important}
+#root .mde-psov .psov-racing{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#root .mde-psov .psov-card{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;justify-items:start;align-content:center;padding:7px 9px!important;border:1px solid #dadce2;background:#f8f8fa;border-radius:11px!important}
+#root .mde-psov-id{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px}
+#root .mde-psov .psov-station-label{color:#535761!important;font-size:10px!important;letter-spacing:0!important;margin:0!important;text-transform:none}
+#root .mde-psov .psov-station-number{margin:0!important;color:#272830;font-size:clamp(19px,2.2vw,28px)!important;line-height:1}
+#root .mde-psov .psov-status{min-width:0;padding:3px 6px;border-radius:99px;background:var(--chip);color:var(--st);font-size:11px!important;line-height:1.1;gap:4px!important}
+#root .mde-psov .psov-status .psov-dot{background:currentColor;width:6px!important;height:6px!important;flex:none}
+#root .mde-psov .psov-countdown{color:var(--st);font-size:13px!important;white-space:nowrap}
+#root .mde-psov .psov-online .psov-countdown{color:#545861}
+#root .mde-psov-empty{padding:16px;border-radius:15px;background:#e4e5e8;color:#525761;font-size:13px}
+@media(min-width:600px){#root .mde-psov-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1120px){#root .mde-psov .psov-card{grid-template-columns:1fr auto;gap:6px 4px}#root .mde-psov .psov-countdown{grid-column:1/-1}}
+@media(max-width:359px){#root .mde-psov .psov-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <script>
 // ================================================================
@@ -10098,7 +10131,10 @@ function psOverlayTick(){
     const status=card.querySelector('.psov-status-text');
     const time=card.querySelector('.psov-time-text');
 
-    if(status)status.textContent=s.label;
+    if(status){
+      const en=mdeFinanceLang==='en';
+      status.textContent=s.status==='online'?(en?'Free':'Kosong'):s.status==='standby'?'≤ 10 min':(en?'In Use':'Diguna');
+    }
     if(time)time.textContent=s.time;
 
     if(s.status==='online'){
@@ -10110,7 +10146,7 @@ function psOverlayTick(){
 
     card.title=s.booking
       ? `Booking #${s.booking.no||s.booking.id} · ${s.booking.players||1}P · RM ${(Number(s.booking.amt)||0).toFixed(2)}`
-      : `Station ${st.id} bebas`;
+      : mdeFinanceLang==='en'?`Station ${st.id} free`:`Stesen ${st.id} kosong`;
   });
 
   const f=document.getElementById('psov-free-count');
@@ -10144,114 +10180,36 @@ function psStartOverlaySync(){
 }
 
 function renderPsOverlay(){
-  const groups=[
-    {type:'PS5',range:'Station 1 – 5',nums:[1,2,3,4,5]},
-    {type:'PS4',range:'Station 6 – 10',nums:[6,7,8,9,10]},
-    {type:'eRacing',range:'Station 11 – 12',nums:[11,12]}
-  ];
-
+  const en=mdeFinanceLang==='en', l=(a,b)=>en?a:b;
+  const stations=psActiveStations();
+  const groups=['PS5','PS4','eRacing'].map(type=>({type,rows:stations.filter(st=>st.type===type)}));
   const stationCard=(n,type)=>`
     <article id="psov-st-${n}" class="psov-card psov-online" data-station="${n}" data-platform="${type}">
-      <div class="psov-platform-label">${type.toUpperCase()}</div>
-      <div class="psov-station-label">STATION</div>
-      <div class="psov-station-number">${n}</div>
-      <div class="psov-status">
-        <span class="psov-dot"></span>
-        <span class="psov-status-text">Free</span>
-      </div>
-      <div class="psov-rule"></div>
-      <div class="psov-countdown">
-        <span class="psov-clock">◷</span>
-        <span class="psov-time-text">00:00:00</span>
-      </div>
+      <div class="mde-psov-id"><span class="psov-station-label">${l('Station','Stesen')}</span><strong class="psov-station-number">${n}</strong></div>
+      <div class="psov-status"><span class="psov-dot" aria-hidden="true"></span><span class="psov-status-text">${l('Free','Kosong')}</span></div>
+      <div class="psov-countdown"><svg viewBox="0 0 24 24" class="mde-psov-svg" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="psov-time-text">00:00:00</span></div>
     </article>`;
-
+  const kpi=(key,id,label,icon,value)=>`<div class="mde-psov-kpi mde-psov-${key}"><div class="mde-psov-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="mde-psov-svg">${icon}</svg></div><div><span>${label}</span><strong${id?' id="'+id+'"':''}>${value}</strong></div></div>`;
+  const total=stations.length;
   root.innerHTML=`
-    <div class="psov-page">
-      <header class="psov-header">
-        <div class="psov-brand">
-          <div class="psov-monitor" aria-hidden="true">▣</div>
-          <div>
-            <h1 data-mde-legacy-page-title>PS Overlay</h1>
-            <p>PS Booking ↔ PS Overlay · Data station masa nyata</p>
+    <div class="psov-page mde-psov">
+      <div class="mde-psov-head"><span>${l('Live station monitor · PS Booking','Pemantauan stesen langsung · PS Booking')}</span><span class="mde-psov-live"><i aria-hidden="true"></i>${l('Live','Langsung')}</span></div>
+      <section class="mde-psov-summary" aria-label="${l('Station status summary','Ringkasan status stesen')}">
+        ${kpi('free','psov-free-count',l('Free','Kosong'),'<path d="m5 12 4 4L19 6"/>',0)}
+        ${kpi('busy','psov-active-count',l('In Use','Sedang Diguna'),'<circle cx="12" cy="12" r="8"/><path d="M12 9v6"/>',0)}
+        ${kpi('warning','psov-warn-count','≤ 10 min','<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',0)}
+        ${kpi('total','',l('Total Stations','Jumlah Stesen'),'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8m-4-4v4"/>',total)}
+      </section>
+      ${groups.filter(g=>g.rows.length).map(g=>`
+        <section class="psov-section mde-psov-platform">
+          <div class="mde-psov-platform-head"><h2>${g.type}</h2><span>${g.rows.length} ${l(g.rows.length===1?'station':'stations','stesen')}</span></div>
+          <div class="psov-grid${g.type==='eRacing'?' psov-racing':''}">
+            ${g.rows.map(st=>stationCard(Number(st.id),g.type)).join('')}
           </div>
-        </div>
-
-
-      </header>
-
-      <div class="psov-summary" aria-label="Ringkasan status station"
-  style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;width:100%;height:52px;min-height:52px;margin:0 0 7px;padding:0;box-sizing:border-box;flex:0 0 auto;">
-
-  <div class="psov-summary-card kpi-free"
-    style="height:52px;min-height:52px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:6px 12px;box-sizing:border-box;background:#fff;border:1px solid #cfead8;border-radius:12px;box-shadow:0 2px 7px rgba(16,24,40,.035);">
-    <div class="kpi-icon"
-      style="width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#eaf8ef;color:#087f3d;font-size:16px;font-weight:800;line-height:1;">✓</div>
-    <div class="kpi-copy" style="min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;">
-      <strong id="psov-free-count" style="display:block;margin:0;color:#08a94f;font-size:20px;line-height:.95;font-weight:850;letter-spacing:-.4px;">0</strong>
-      <span style="display:block;margin-top:3px;color:#667085;font-size:8px;line-height:1;font-weight:800;letter-spacing:.35px;white-space:nowrap;">FREE</span>
-    </div>
-  </div>
-
-  <div class="psov-summary-card kpi-online"
-    style="height:52px;min-height:52px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:6px 12px;box-sizing:border-box;background:#fff;border:1px solid #ffd0d3;border-radius:12px;box-shadow:0 2px 7px rgba(16,24,40,.035);">
-    <div class="kpi-icon"
-      style="width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#fff0f1;color:#df1d25;font-size:11px;font-weight:900;line-height:1;">●</div>
-    <div class="kpi-copy" style="min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;">
-      <strong id="psov-active-count" style="display:block;margin:0;color:#df1d25;font-size:20px;line-height:.95;font-weight:850;letter-spacing:-.4px;">0</strong>
-      <span style="display:block;margin-top:3px;color:#667085;font-size:8px;line-height:1;font-weight:800;letter-spacing:.35px;white-space:nowrap;">ONLINE</span>
-    </div>
-  </div>
-
-  <div class="psov-summary-card kpi-warning"
-    style="height:52px;min-height:52px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:6px 12px;box-sizing:border-box;background:#fff;border:1px solid #ffd9b0;border-radius:12px;box-shadow:0 2px 7px rgba(16,24,40,.035);">
-    <div class="kpi-icon"
-      style="width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#fff5e7;color:#ef8100;font-size:16px;font-weight:700;line-height:1;">◷</div>
-    <div class="kpi-copy" style="min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;">
-      <strong id="psov-warn-count" style="display:block;margin:0;color:#ef8100;font-size:20px;line-height:.95;font-weight:850;letter-spacing:-.4px;">0</strong>
-      <span style="display:block;margin-top:3px;color:#667085;font-size:8px;line-height:1;font-weight:800;letter-spacing:.35px;white-space:nowrap;">10 MIN</span>
-    </div>
-  </div>
-
-  <div class="psov-summary-card kpi-total"
-    style="height:52px;min-height:52px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:6px 12px;box-sizing:border-box;background:#fff;border:1px solid #dfe3e9;border-radius:12px;box-shadow:0 2px 7px rgba(16,24,40,.035);">
-    <div class="kpi-icon"
-      style="width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#f1f3f6;color:#172033;font-size:12px;font-weight:800;line-height:1;">12</div>
-    <div class="kpi-copy" style="min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;">
-      <strong style="display:block;margin:0;color:#172033;font-size:20px;line-height:.95;font-weight:850;letter-spacing:-.4px;">${psActiveStations().length}</strong>
-      <span style="display:block;margin-top:3px;color:#667085;font-size:8px;line-height:1;font-weight:800;letter-spacing:.25px;white-space:nowrap;">JUMLAH STATION</span>
-    </div>
-  </div>
-
-  <div class="psov-summary-card kpi-live"
-    style="height:52px;min-height:52px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:6px 12px;box-sizing:border-box;background:linear-gradient(135deg,#fbfaff,#fff);border:1px solid #dcd7ff;border-radius:12px;box-shadow:0 2px 7px rgba(81,70,229,.055);">
-    <div class="kpi-icon"
-      style="width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#eeebff;color:#5146e5;font-size:15px;font-weight:900;line-height:1;">↔</div>
-    <div class="kpi-copy" style="min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;">
-      <strong style="display:block;margin:0;color:#5146e5;font-size:15px;line-height:.95;font-weight:850;letter-spacing:-.2px;">LIVE</strong>
-      <span style="display:block;margin-top:3px;color:#667085;font-size:8px;line-height:1;font-weight:800;letter-spacing:.3px;white-space:nowrap;">PS BOOKING</span>
-    </div>
-  </div>
-</div>
-
-      ${groups.map(g=>`
-        <section class="psov-section">
-
-          <div class="psov-grid ${g.type==='eRacing'?'psov-racing':''}">
-            ${g.nums.map(n=>stationCard(n,g.type)).join('')}
-          </div>
-        </section>
-      `).join('')}
-
-      <div class="psov-legend">
-        <span><i class="psov-dot psov-dot-online"></i> Hijau · Free</span>
-        <span><i class="psov-dot psov-dot-standby"></i> Oren · Baki 10 minit</span>
-        <span><i class="psov-dot psov-dot-offline"></i> Merah · Online</span>
-      </div>
+        </section>`).join('')||`<div class="mde-psov-empty">${l('No stations configured for monitoring.','Tiada stesen ditetapkan untuk pemantauan.')}</div>`}
     </div>`;
   psStartOverlaySync();
 }
-
 
 // ── Switch Station (PS4 → PS5 only) ────────────────────────────
 let _swBkId=null, _swTargetSid=null;
@@ -13427,7 +13385,7 @@ function setMdeFinanceLang(lang,trigger){
  detailed=document.querySelector('.mde-fin-scope .mde-show-legacy[aria-expanded=true]');
  mdeFinanceLang=lang;
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
- if(old!==lang&&['sst_report','calendar','ops'].includes(activeTab))render();
+ if(old!==lang&&['sst_report','calendar','ops','ps_overlay'].includes(activeTab))render();
  if(old!==lang&&activeTab==='record'){
    const ids=['fFrom','fTo','fType','fCat','fMonth','fYear'];
    const draft=ids.map(id=>document.getElementById(id)?.value);
