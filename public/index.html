@@ -3931,6 +3931,11 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 @media(max-width:599px){
   #root .mde-psov .psov-countdown{font-size:clamp(15px,4.1vw,21px)!important;gap:4px!important}
 }
+
+#root .mde-psov-head-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#root .mde-psov-voice{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #dadbe0;border-radius:99px;background:#f8f8fa;color:#393b43;font:inherit;font-weight:750;cursor:pointer}
+#root .mde-psov-voice[aria-pressed="true"]{background:#f4e3ef;border-color:#e9c8de;color:#882060}
+#root .mde-psov-voice:focus-visible{outline:2px solid #93216a;outline-offset:2px}
 </style>
 <script>
 // ================================================================
@@ -9932,10 +9937,10 @@ function psStartTimer(){
       } else if(rem<=600000 && !sess.warn10 && MAIDA_TV_CFG.w10.on){
         sess.warn10=true;tvCommand(b.sid,'WARNING 10 MIN',{bookingId:b.id,silent:true});
         if(!ps_aled10) ps_aled10=new Set();
-        if(!ps_aled10.has(b.id)){ps_aled10.add(b.id);psSpeak(`STATION ${st?.id} MASA BERBAKI 10 MINIT`);psToast(`⚠️ ${st?.name} — BERBAKI 10 MINIT!`,'a');}
+        if(!ps_aled10.has(b.id)){ps_aled10.add(b.id);if(activeTab!=='ps_overlay')psSpeak(`STATION ${st?.id} MASA BERBAKI 10 MINIT`);psToast(`⚠️ ${st?.name} — BERBAKI 10 MINIT!`,'a');}
       } else if(rem<=300000 && !sess.warn5 && MAIDA_TV_CFG.w5.on){
         sess.warn5=true;tvCommand(b.sid,'WARNING 5 MIN',{bookingId:b.id,silent:true});
-        if(!ps_aled5.has(b.id)){ps_aled5.add(b.id);psSpeak(`STATION ${st?.id} MASA BERBAKI 5 MINIT`);psToast(`⚠️ ${st?.name} — BERBAKI 5 MINIT!`,'a');}
+        if(!ps_aled5.has(b.id)){ps_aled5.add(b.id);if(activeTab!=='ps_overlay')psSpeak(`STATION ${st?.id} MASA BERBAKI 5 MINIT`);psToast(`⚠️ ${st?.name} — BERBAKI 5 MINIT!`,'a');}
       }
       sess.lastRem=rem;
     });
@@ -10163,14 +10168,59 @@ function psOverlayStateForStation(sid){
   };
 }
 
+let psOverlayVoiceOn=false;
+const psOverlayVoiceSeen=new Map();
+function psOverlayVoiceAvailable(){
+  return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance==='function';
+}
+function psOverlaySpeak(message){
+  if(!psOverlayVoiceAvailable())return;
+  try{
+    const u=new SpeechSynthesisUtterance(message);
+    u.lang=mdeFinanceLang==='en'?'en-MY':'ms-MY';
+    u.rate=.95;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function psToggleOverlayVoice(button){
+  if(!psOverlayVoiceAvailable())return;
+  psOverlayVoiceOn=!psOverlayVoiceOn;
+  button.setAttribute('aria-pressed',String(psOverlayVoiceOn));
+  button.querySelector('span').textContent=psOverlayVoiceLabel();
+  if(psOverlayVoiceOn){
+    if(window.speechSynthesis.paused)window.speechSynthesis.resume();
+    psOverlaySpeak(mdeFinanceLang==='en'?'Station announcements are on.':'Pengumuman stesen diaktifkan.');
+    psOverlayTick();
+  }else{
+    window.speechSynthesis.cancel();
+  }
+}
+function psOverlayVoiceLabel(){
+  if(mdeFinanceLang==='en')return psOverlayVoiceOn?'Voice On':'Enable Voice';
+  return psOverlayVoiceOn?'Suara Aktif':'Hidupkan Suara';
+}
+function psOverlayWarningFor(booking,remaining){
+  if(!booking||remaining<=0||remaining>600000)return 0;
+  const key=String(booking.id);
+  const prev=psOverlayVoiceSeen.get(key)||0;
+  const stage=remaining<=300000?2:1;
+  if(stage<=prev)return 0;
+  psOverlayVoiceSeen.set(key,stage);
+  return stage===2?5:10;
+}
 function psOverlayTick(){
   let free=0,active=0,warn=0;
+  const announce={5:[],10:[]};
 
   psActiveStations().forEach(st=>{
     const card=document.getElementById(`psov-st-${st.id}`);
     if(!card)return;
 
     const s=psOverlayStateForStation(st.id);
+    if(psOverlayVoiceOn){
+      const mins=psOverlayWarningFor(s.booking,s.rem);
+      if(mins)announce[mins].push(st.id);
+    }
 
     card.classList.remove('psov-online','psov-standby','psov-offline');
     card.classList.add(`psov-${s.status}`);
@@ -10196,6 +10246,16 @@ function psOverlayTick(){
       : mdeFinanceLang==='en'?`Station ${st.id} free`:`Stesen ${st.id} kosong`;
   });
 
+  if(psOverlayVoiceOn){
+    for(const mins of [5,10]){
+      const ids=announce[mins];
+      if(!ids.length)continue;
+      const en=mdeFinanceLang==='en', said=new Intl.ListFormat(en?'en':'ms',{type:'conjunction'}).format(ids.map(String));
+      psOverlaySpeak(en
+        ? `${ids.length>1?'Stations':'Station'} ${said}. ${mins} minutes remaining.`
+        : `Stesen ${said}. Baki penggunaan ${mins} minit.`);
+    }
+  }
   const f=document.getElementById('psov-free-count');
   const a=document.getElementById('psov-active-count');
   const w=document.getElementById('psov-warn-count');
@@ -10220,7 +10280,7 @@ function psStartOverlaySync(){
     if(activeTab!=='ps_overlay')return;
 
     // Pastikan timer PS Booking juga berjalan.
-    if(!window.ps_tmRef && typeof psStartTimer==='function')psStartTimer();
+    if(!ps_tmRef && typeof psStartTimer==='function')psStartTimer();
 
     psOverlayTick();
   },1000);
@@ -10247,7 +10307,7 @@ function renderPsOverlay(){
   const total=stations.length;
   root.innerHTML=`
     <div class="psov-page mde-psov">
-      <div class="mde-psov-head"><span>${l('Live station monitor · PS Booking','Pemantauan stesen langsung · PS Booking')}</span><span class="mde-psov-live"><i aria-hidden="true"></i>${l('Live','Langsung')}</span></div>
+      <div class="mde-psov-head"><span>${l('Live station monitor · PS Booking','Pemantauan stesen langsung · PS Booking')}</span><div class="mde-psov-head-tools"><span class="mde-psov-live"><i aria-hidden="true"></i>${l('Live','Langsung')}</span>${psOverlayVoiceAvailable()? `<button type="button" class="mde-psov-voice" aria-pressed="${psOverlayVoiceOn}" onclick="psToggleOverlayVoice(this)"><svg viewBox="0 0 24 24" class="mde-psov-svg" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg><span>${psOverlayVoiceLabel()}</span></button>` : ''}</div></div>
       <section class="mde-psov-summary" aria-label="${l('Station status summary','Ringkasan status stesen')}">
         ${kpi('free','psov-free-count',l('Free','Kosong'),'<path d="m5 12 4 4L19 6"/>',0)}
         ${kpi('busy','psov-active-count',l('In Use','Sedang Diguna'),'<circle cx="12" cy="12" r="8"/><path d="M12 9v6"/>',0)}
