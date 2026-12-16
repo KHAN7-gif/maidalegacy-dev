@@ -5290,6 +5290,103 @@ th{background:#f5f5f5;font-weight:700}
 @media(max-width:1023px){.bottom-nav{background:#24252a!important;border-color:#35363c!important}.bottom-nav .tab:not(.on){color:#e4e5e9!important}.bottom-nav .tab:not(.on) .tab-ic svg{stroke:#e4e5e9!important}.bottom-nav .tab.on{color:#fff!important;background:#44454e!important}.bottom-nav .tab.on .tab-ic svg{stroke:#fff!important}}
 }
 </style>
+
+<style id="mde-plus-desktop-reference">
+.mde-desktop-cash,.mde-kpi-months,.mde-fin-title-desktop{display:none!important}
+@media screen and (min-width:1024px){
+  body:has(.fin-wrap){background:#cfd0d3}
+  body:has(.fin-wrap) .bottom-nav,body:has(.fin-wrap) .bottom-nav .glass-overlay{background:#242424!important;border-color:#343434}
+  body:has(.fin-wrap) .bottom-nav .glass-content::before{color:#fafafa;border-color:#444}
+  body:not(.sidebar-collapsed):has(.fin-wrap) .bottom-nav .glass-content::before{content:"MDE+";font-size:22px;letter-spacing:-.04em}
+  body:has(.fin-wrap) .bottom-nav .tab:not(.on){color:#dedee1}
+  body:has(.fin-wrap) .bottom-nav .tab:not(.on) .tab-ic svg{stroke:#dedee1}
+  body:has(.fin-wrap) .bottom-nav .tab:hover:not(.on){background:#3d3d40}
+  body:has(.fin-wrap) .bottom-nav .tab.on{background:#fafafa!important;color:#191919!important}
+  body:has(.fin-wrap) .bottom-nav .tab.on .tab-ic,body:has(.fin-wrap) .bottom-nav .tab:not(.on) .tab-ic{background:transparent!important;box-shadow:none!important}
+  body:has(.fin-wrap) .bottom-nav .tab.on .tab-ic svg{stroke:#202020!important}
+  .fin-wrap{background:#cfd0d3}.fin-card,.fin-kpi{background:#e4e5e8;border-color:transparent;border-radius:22px}
+  .fin-title{color:#171719}.fin-title .mde-fin-title-mobile{display:none}.fin-title .mde-fin-title-desktop{display:inline!important;font-size:clamp(27px,3.6vw,52px);letter-spacing:-.06em;line-height:1.02;color:#45464d;font-weight:600}.mde-fin-title-desktop strong{color:#151517;font-weight:900}.fin-pb.on{background:#212124!important;color:#fff;box-shadow:none}
+  .fin-kpis .fin-kpi:nth-child(1){background:radial-gradient(ellipse at 83% 16%,#471213 0%,transparent 65%),radial-gradient(ellipse at 22% 100%,#ce622c 0%,transparent 75%),#bd391c}
+  .fin-kpis .fin-kpi:nth-child(2){background:radial-gradient(ellipse at 77% 12%,#2f9780 0%,transparent 70%),radial-gradient(ellipse at 0% 46%,#62902a 0%,transparent 67%),#12483e}
+  .fin-kpis .fin-kpi:nth-child(-n+2) :is(.fin-kpi-t,.fin-kpi-v,.fin-kpi-d,.fin-up,.fin-dn){color:#fff!important;text-shadow:0 1px 5px #0009}
+  .fin-kpis .fin-kpi:nth-child(-n+2) .fin-kpi-ic{background:#ffffff35!important}
+  .fin-kpis .fin-kpi:nth-child(-n+2){position:relative;padding-bottom:27px}
+  .fin-kpis .fin-kpi:nth-child(1){padding-bottom:46px}
+  .fin-kpis .fin-kpi:nth-child(2)::after{content:"";position:absolute;bottom:15px;inset-inline:18px;height:4px;border-radius:4px;background:linear-gradient(90deg,#fff 88%,#ffffff50 88%)}
+  .mde-kpi-months{display:block!important;position:absolute;bottom:15px;inset-inline:18px;color:#fff;font-size:10px;font-weight:750;text-shadow:0 1px 4px #0009}
+  .mde-kpi-month-marks{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:5px}
+  .mde-kpi-month-marks i{display:block;height:4px;border-radius:5px;background:#fff}
+  .mde-kpi-month-marks i:not(.mde-kpi-month-active){opacity:.4}
+  .mde-desktop-cash{display:block!important;padding:20px 22px 18px;color:#1b1b1d}
+  .mde-cf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .mde-cf-head strong{font-size:18px;letter-spacing:-.035em}
+  .mde-cf-pills{display:flex;gap:2px;border-radius:999px;padding:3px;background:#f3f3f4}
+  .mde-cf-pills label{border-radius:999px;padding:5px 9px;cursor:pointer;font-size:10px;font-weight:750}
+  .mde-cf-input{position:absolute;width:1px;height:1px;opacity:0}
+  .mde-desktop-cash:has(input[value="inc"]:checked) label[data-cf="inc"],.mde-desktop-cash:has(input[value="exp"]:checked) label[data-cf="exp"]{background:#222225;color:white}
+  .mde-desktop-cash:has(input[value="inc"]:focus-visible) label[data-cf="inc"],.mde-desktop-cash:has(input[value="exp"]:focus-visible) label[data-cf="exp"]{outline:2px solid #8b3b18;outline-offset:2px}
+  .mde-cf-view{display:none}
+  .mde-desktop-cash:has(input[value="inc"]:checked) .mde-cf-inc,.mde-desktop-cash:has(input[value="exp"]:checked) .mde-cf-exp{display:block}
+  .mde-cf-sub{font-size:12px;color:#505055;margin:3px 0 14px}
+  .mde-cf-amount{font-size:clamp(23px,2.5vw,39px);font-weight:850;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+  .mde-cf-meta{display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin:23px 0 11px;font-size:11px;color:#4a4a50}
+  .mde-cf-plot{display:grid;grid-template-columns:repeat(var(--mde-cf-count),minmax(0,1fr));gap:4px}
+  .mde-cf-month{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;font-size:9px;color:#44444a}
+  .mde-cf-track{height:126px;width:min(100%,29px);position:relative;border-radius:999px;background:#f0f0f2}
+  .mde-cf-fill{position:absolute;inset:auto 0 0;height:var(--mde-cf-height);border-radius:inherit;background:#fff}
+  .mde-cf-peak{background:#222225}.mde-cf-last{background:#e45f26}
+  .mde-cf-foot{margin-top:14px;padding-top:10px;border-top:1px solid #cacace;font-size:11px;color:#4a4a50}
+}
+
+.mde-metricbar{display:none}
+@media screen and (min-width:1024px){
+ .fin-head>.fin-periods,.fin-head .fin-desc{display:none}
+ .fin-title .mde-fin-title-desktop{font-family:Arial,sans-serif;font-size:clamp(38px,4.8vw,72px);color:#50535b;font-weight:500}
+ .mde-fin-title-desktop strong{color:#151517;font-weight:650}
+ .mde-metricbar{display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;margin:0 0 16px;color:#202124}
+ .mde-metric{flex:0 1 auto;min-inline-size:9.4rem;max-inline-size:100%;box-sizing:border-box;background:#e0e1e4;border-radius:30px;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:8px}
+ .mde-metric:nth-child(2){min-inline-size:12.5rem;padding-right:20px}
+ .mde-metric-icon{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:50%;background:#f2f3f5;font-size:14px}
+ .mde-metric-text{min-inline-size:max-content}
+ .mde-metric-text small{display:block;font-size:9px;letter-spacing:.025em;text-transform:uppercase;color:#4b4f57}
+ .mde-metric-text b{display:block;line-height:1.12;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .mde-metric-period{display:flex;flex:1 0 auto;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;padding:5px 5px 5px 15px;background:#e1e2e5;border-radius:30px}
+ .mde-metric-date{font-size:12px;font-weight:700;color:#28292c}
+ .mde-metric-date small{display:block;font-size:10px;font-weight:400;color:#51545d}
+ .mde-metric-options{display:flex;flex-wrap:nowrap;gap:2px;background:#f1f2f4;border-radius:24px;padding:3px}
+ .mde-metric-options button{appearance:none;border:0;border-radius:20px;color:#363841;background:none;padding:9px 12px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+ .mde-metric-options button[aria-pressed=true]{background:#212226;color:#fff}
+ .mde-metric-options details{position:relative}
+ .mde-metric-options summary{cursor:pointer;padding:8px;font-size:12px}
+ .mde-metric-options details div{position:absolute;right:0;top:100%;z-index:3;background:#f1f2f4;border-radius:14px;padding:4px;box-shadow:0 6px 20px #0002}
+ .mde-metric-options details button{display:block;width:100%;text-align:left}
+}
+@media screen and (min-width:1024px) and (max-width:1270px){
+ .mde-metricbar{gap:4px}
+ .mde-metric,.mde-metric:nth-child(2){min-inline-size:0;gap:4px;padding:6px 7px 6px 5px}
+ .mde-metric-icon{flex-basis:20px;height:20px;font-size:11px}
+ .mde-metric-text small{font-size:8px;letter-spacing:0;white-space:nowrap}
+ .mde-metric-text b{font-size:16px}
+ .mde-metric-period{padding-left:8px;gap:5px}
+ .mde-metric-date{white-space:nowrap;font-size:10px}
+ .mde-metric-date small{font-size:9px}
+ .mde-metric-options button{padding:7px 5px;font-size:11px}
+ .mde-metric-options summary{padding:5px;font-size:11px}
+}
+
+.mde-label-en{display:none}
+@media screen and (min-width:1024px){
+ .fin-wrap .mde-label-ms{display:none}.fin-wrap .mde-label-en{display:inline}
+ .mde-cf-plot{gap:3px}
+ .mde-cf-month>span:last-child{font-size:9px}
+ .mde-cf-bd{margin-top:14px;padding-top:10px;border-top:1px solid #d5d8dc;color:#24252b;font-size:12px}
+ .mde-cf-bd-bar{display:flex;gap:4px;margin:8px 0}
+ .mde-cf-bd-bar i{height:8px;border-radius:5px}
+ .mde-cf-bd-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #d5d8dc}
+ .mde-cf-bd-row span{overflow-wrap:anywhere}.mde-cf-bd-row i{height:8px;border-radius:50%}
+ .mde-bd-0{background:#24252b}.mde-bd-1{background:#fff;box-shadow:inset 0 0 0 1px #d9dade}.mde-bd-2{background:#dc561f}
+}
+</style>
 </head>
 <body>
 <h2>Rekod Transaksi MDE Finance</h2>
@@ -12101,6 +12198,7 @@ function repairBadIds(){
 // ═══════════════════════════════════════════════════════════
 let homePeriod = localStorage.getItem('_home_period') || '6bulan';
 
+const HOME_MONTH_PERIOD={k:'bulanini',l:'Bulan Ini',bulan:1};
 const HOME_PERIODS = [
   {k:'hariini', l:'Hari Ini',  hari:1},
   {k:'7hari',   l:'7 Hari',    hari:7},
@@ -12124,7 +12222,7 @@ function _ymd(d){
 // Julat tarikh bagi tempoh terpilih
 function periodRange(k){
   k = k || homePeriod;
-  const p = HOME_PERIODS.find(x=>x.k===k) || HOME_PERIODS[4];
+  const p = k==='bulanini'?HOME_MONTH_PERIOD:(HOME_PERIODS.find(x=>x.k===k) || HOME_PERIODS[4]);
   const now = new Date();
   if(p.semua) return {dari:'0000-00-00', hingga:'9999-99-99', label:'Semua masa', p};
   if(p.hari){
@@ -12138,7 +12236,7 @@ function periodRange(k){
 // Tempoh sebelumnya — untuk kiraan peratus perubahan
 function periodPrevRange(k){
   k = k || homePeriod;
-  const p = HOME_PERIODS.find(x=>x.k===k) || HOME_PERIODS[4];
+  const p = k==='bulanini'?HOME_MONTH_PERIOD:(HOME_PERIODS.find(x=>x.k===k) || HOME_PERIODS[4]);
   if(p.semua) return null;
   const now = new Date();
   if(p.hari){
@@ -12200,7 +12298,7 @@ function expenseBreakdown(k){
 
 // Siri bulanan untuk graf & jadual
 function monthlySeries(k){
-  const p = (HOME_PERIODS.find(x=>x.k===(k||homePeriod)) || HOME_PERIODS[4]);
+  const p = ((k||homePeriod)==='bulanini'?HOME_MONTH_PERIOD:(HOME_PERIODS.find(x=>x.k===(k||homePeriod)) || HOME_PERIODS[4]));
   let n = p.bulan || (p.hari ? 1 : 12);
   if(p.semua) n = 12;
   const MN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
@@ -12269,6 +12367,11 @@ function buildPeriodBar(){
 // Empat kad KPI
 function buildKpiCards(){
   const s = periodStats();
+  const mdeToday=new Date();
+  const mdeMonth=Number(new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',month:'numeric'}).format(mdeToday));
+  const mdeMonthName=new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',month:'long'}).format(mdeToday);
+  const mdeMonthMarks=Array.from({length:12},(_,i)=>'<i'+(i<mdeMonth?' class="mde-kpi-month-active"':'')+'></i>').join('');
+
   const arrow = v => v>=0
     ? `<span class="fin-up">↑ ${Math.abs(v).toFixed(1)}%</span>`
     : `<span class="fin-dn">↓ ${Math.abs(v).toFixed(1)}%</span>`;
@@ -12286,11 +12389,12 @@ function buildKpiCards(){
   const kad = (tajuk,nilai,delta,ic,warna,bg,songsang) => `
     <div class="fin-kpi">
       <div class="fin-kpi-l">
-        <div class="fin-kpi-t">${tajuk}</div>
+        <div class="fin-kpi-t"><span class="mde-label-ms">${tajuk}</span><span class="mde-label-en">${({Pendapatan:"Total Inflow",Perbelanjaan:"Total Outflow","Untung Bersih":"Net Profit","Margin Untung":"Profit Margin"})[tajuk]||tajuk}</span></div>
         <div class="fin-kpi-v" style="color:${warna}">${nilai}</div>
-        <div class="fin-kpi-d">${songsang?arrow(-delta):arrow(delta)} <span>${sub}</span></div>
+        <div class="fin-kpi-d">${songsang?arrow(-delta):arrow(delta)} <span><span class="mde-label-ms">${sub}</span><span class="mde-label-en">vs. previous period</span></span></div>
       </div>
       <div class="fin-kpi-ic" style="background:${bg}">${ic}</div>
+      ${tajuk==='Pendapatan'?'<span class="mde-kpi-months">'+mdeMonthName+' · month '+mdeMonth+'/12<span class="mde-kpi-month-marks" aria-hidden="true">'+mdeMonthMarks+'</span></span>':''}
     </div>`;
 
   return `<div class="fin-kpis">
@@ -12440,20 +12544,89 @@ function buildTrendChart(){
   </div>`;
 }
 
+
+// Desktop visual companion: reuse the existing period and monthly totals.
+function buildDesktopCashBreakdown(totals,incoming){
+  const grouped=new Map(), direction=incoming?'income':'expense';
+  for(const tx of totals.list){
+    if(tx.type!==direction)continue;
+    const val=Number(tx.amount)||0;
+    if(val<=0)continue;
+    let label=String(tx.category||'Uncategorized').replace(/^[^\p{L}\p{N}]+/u,'');
+    label=({'Sewaan Station':'Station Rental','Utiliti':'Utilities','Gaji':'Payroll'}[label]||label);
+    grouped.set(label,(grouped.get(label)||0)+val);
+  }
+  const sorted=[...grouped].sort((a,b)=>b[1]-a[1]);
+  const items=sorted.length>3?[...sorted.slice(0,2),['Other',sorted.slice(2).reduce((n,x)=>n+x[1],0)]]:sorted;
+  const sum=items.reduce((n,x)=>n+x[1],0);
+  const title=incoming?'Income by Category':'Spending by Category';
+  if(!sum)return '<div class="mde-cf-bd"><strong>'+title+'</strong><p>No transactions for this period</p></div>';
+  const escape=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shares=items.map(([,v])=>v*100/sum);
+  const rounded=shares.map(Math.floor);
+  const remainder=100-rounded.reduce((a,b)=>a+b,0);
+  shares.map((v,i)=>({i,f:v-rounded[i]})).sort((a,b)=>b.f-a.f).slice(0,remainder).forEach(({i})=>rounded[i]++);
+  return '<div class="mde-cf-bd"><strong>'+title+'</strong><div class="mde-cf-bd-bar" aria-hidden="true">'+items.map(([,v],i)=>'<i class="mde-bd-'+i+'" style="flex:'+v+'"></i>').join('')+'</div>'+items.map(([label],i)=>'<div class="mde-cf-bd-row"><i aria-hidden="true" class="mde-bd-'+i+'"></i><span>'+escape(label)+'</span><b>'+rounded[i]+'%</b></div>').join('')+'</div>';
+}
+function buildDesktopCashFlow(){
+  const totals=periodStats(), today=new Date();
+  const year=today.getFullYear(), currentMonth=today.getMonth();
+  const rows=Array.from({length:12},(_,m)=>({
+    label:new Date(year,m,1).toLocaleDateString('en-MY',{month:'short'}),
+    inc:0,exp:0
+  }));
+  for(const t of txInRange(year+'-01-01',_ymd(today))){
+    const row=rows[Number(t.date.slice(5,7))-1];
+    if(!row)continue;
+    if(t.type==='income')row.inc+=(Number(t.amount)||0);
+    if(t.type==='expense')row.exp+=(Number(t.amount)||0);
+  }
+  if(!rows.length)return '';
+  const monthCount=rows.length;
+  const views=['inc','exp'].map(key=>{
+    const incoming=key==='inc';
+    const series=rows.map(r=>Math.max(0,Number(r[key])||0));
+    const high=Math.max(0,...series);
+    const peak=series.lastIndexOf(high);
+    const columns=rows.map((r,i)=>{
+      const point=series[i], kind=i===currentMonth?' mde-cf-last':i===peak?' mde-cf-peak':'';
+      const label=r.label.split(' ')[0];
+      const tip=r.label+': '+_rmFmt(r[key]);
+      const bar=point>0?'<i class="mde-cf-fill'+kind+'" style="--mde-cf-height:'+((point/high)*100).toFixed(1)+'%"></i>':'';
+      return '<div class="mde-cf-month" title="'+tip+'"><span aria-hidden="true" class="mde-cf-track">'+bar+'</span><span aria-label="'+tip+'">'+label+'</span></div>';
+    }).join('');
+    return '<div class="mde-cf-view mde-cf-'+key+'"><p class="mde-cf-sub">'+(incoming?'Total inflow':'Total outflow')+' · '+({hariini:'Today','7hari':'Last 7 days',bulanini:'This month','30hari':'Last 30 days','3bulan':'Last 3 months','6bulan':'Last 6 months','12bulan':'Last 12 months',semua:'All time'}[homePeriod]||'Selected period')+'</p><div class="mde-cf-amount">'+_rmFmt(incoming?totals.inc:totals.exp)+'</div><div class="mde-cf-meta"><span>'+ ('Monthly Trend · Jan–Dec')+'</span><strong>'+ (high>0?_rmFmt(high):'No records')+'</strong></div><div class="mde-cf-plot" style="--mde-cf-count:'+monthCount+'">'+columns+'</div>'+buildDesktopCashBreakdown(totals,incoming)+'</div>';
+  }).join('');
+  return '<section class="fin-card mde-desktop-cash" aria-label="Cash Flow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-inc" type="radio" value="inc" checked aria-label="Inflow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-exp" type="radio" value="exp" aria-label="Outflow"><div class="mde-cf-head"><strong>Cash Flow</strong><div class="mde-cf-pills"><label data-cf="inc" for="mde-cf-inc">Inflow</label><label data-cf="exp" for="mde-cf-exp">Outflow</label></div></div>'+views+'<div class="mde-cf-foot">Baki bersih · <strong>'+_rmFmt(totals.untung)+'</strong></div></section>';
+}
 // Blok penuh Analitik Kewangan
+function buildDesktopMetricBar(s=periodStats()){
+  const n=s.list.length;
+  const count=n.toLocaleString('en-MY');
+  const average=n?_rmFmt((s.inc+s.exp)/n):'—';
+  const margin=s.inc>0?new Intl.NumberFormat('en-MY',{maximumFractionDigits:1}).format(s.margin)+'%':'—';
+  const options=[['hariini','Today'],['7hari','7 Days'],['bulanini','This Month']];
+  const button=(k,l)=>`<button type="button" aria-pressed="${k===homePeriod}" onclick="setHomePeriod('${k}')">${l}</button>`;
+  const date=new Intl.DateTimeFormat('en-MY',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
+  return `<div class="mde-metricbar" aria-label="Financial metrics">
+    ${[['↔','Transactions',count],['≋','Avg. Transaction',average],['%','Profit Margin',margin]].map(([icon,label,value])=>`<div class="mde-metric"><span class="mde-metric-icon" aria-hidden="true">${icon}</span><div class="mde-metric-text"><small>${label}</small><b>${value}</b></div></div>`).join('')}
+    <div class="mde-metric-period"><div class="mde-metric-date">${date}<small>Report</small></div><div class="mde-metric-options" aria-label="Reporting period">${options.map(([k,l])=>button(k,l)).join('')}<details><summary aria-label="More periods">⋯</summary><div>${HOME_PERIODS.slice(2).map(({k},i)=>button(k,['30 Days','3 Months','6 Months','12 Months','All Time'][i])).join('')}</div></details></div></div>
+  </div>`;
+}
 function buildFinanceAnalytics(){
   return `<div class="fin-wrap">
     <div class="fin-head">
       <div>
-        <div class="fin-title">📊 Analitik Kewangan</div>
+        <div class="fin-title"><span class="mde-fin-title-mobile">📊 Analitik Kewangan</span><span class="mde-fin-title-desktop"><strong>Financial</strong> Overview</span></div>
         <div class="fin-desc">Gambaran keseluruhan prestasi perniagaan anda · Data sebenar, tanpa data rawak demo</div>
       </div>
       ${buildPeriodBar()}
     </div>
+    ${buildDesktopMetricBar()}
     ${buildKpiCards()}
     <div class="fin-2col">
       <div>${buildTrendChart()}${buildMonthlyTable()}</div>
-      <div>${buildExpenseDonut()}${buildInsightPanel()}</div>
+      <div>${buildDesktopCashFlow()}${buildExpenseDonut()}${buildInsightPanel()}</div>
     </div>
   </div>`;
 }
