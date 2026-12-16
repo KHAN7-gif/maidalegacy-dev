@@ -3936,6 +3936,20 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-psov-voice{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #dadbe0;border-radius:99px;background:#f8f8fa;color:#393b43;font:inherit;font-weight:750;cursor:pointer}
 #root .mde-psov-voice[aria-pressed="true"]{background:#f4e3ef;border-color:#e9c8de;color:#882060}
 #root .mde-psov-voice:focus-visible{outline:2px solid #93216a;outline-offset:2px}
+
+#root .mde-psov-voice:disabled{opacity:.72;cursor:default}
+#root .mde-ps-voice-settings{padding:14px;margin-bottom:12px;border:0;border-radius:16px;background:#e4e5e8;color:#272830}
+#root .mde-ps-voice-heading{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+#root .mde-ps-voice-heading svg{width:31px;height:31px;padding:6px;box-sizing:border-box;flex:none;border-radius:9px;background:#f4e3ef;stroke:#93216a;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#root .mde-ps-voice-heading h2{font-size:16px;margin:0}
+#root .mde-ps-voice-heading p{font-size:12px;margin:3px 0 0;color:#525761}
+#root .mde-ps-voice-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px}
+#root .mde-ps-voice-options label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;background:#f8f8fa;color:#272830;font-size:13px;font-weight:750;cursor:pointer}
+#root .mde-ps-voice-options input{appearance:none;-webkit-appearance:none;margin:0;width:40px;height:23px;border-radius:99px;background:#747782;flex:none;cursor:pointer;position:relative;border:0}
+#root .mde-ps-voice-options input:checked{background:#93216a}
+#root .mde-ps-voice-options input::after{content:'';position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff}
+#root .mde-ps-voice-options input:checked::after{left:20px}
+#root .mde-ps-voice-options input:focus-visible{outline:2px solid #93216a;outline-offset:3px}
 </style>
 <script>
 // ================================================================
@@ -9848,11 +9862,11 @@ function psRPrice(){
 function psSavePrices(){ps_priceEditMode=false;psSaveR();psRPrice();psToast('Harga berjaya disimpan ✅','g');}
 
 // Booking Nav
-const PS_TABS_ALL=[{k:'panel',l:'📺 Panel'},{k:'booking',l:'➕ Booking'},{k:'senarai',l:'📋 Senarai'},{k:'analisis',l:'📈 Analisis'},{k:'price',l:'💲 Harga'},{k:'station',l:'🎛 Station'}];
+const PS_TABS_ALL=[{k:'panel',l:'📺 Panel'},{k:'booking',l:'➕ Booking'},{k:'senarai',l:'📋 Senarai'},{k:'analisis',l:'📈 Analisis'},{k:'price',l:'💲 Harga'},{k:'station',l:'PS Settings'}];
 function getPsTabs(){const isAdmin=currentUser?.role==='Admin';return PS_TABS_ALL.filter(t=>(t.k!=='price'&&t.k!=='station')||isAdmin);}
 const PS_TABS=PS_TABS_ALL;
 const PS_VIDS={panel:'ps-vPanel',booking:'ps-vBook',senarai:'ps-vList',analisis:'ps-vAnal',price:'ps-vPrice',station:'ps-vStation'};
-function psRNav(){document.getElementById('ps-hnav').innerHTML=getPsTabs().map(t=>`<button class="ps-ht${ps_av===t.k?' on':''}" onclick="psSv('${t.k}')">${t.l}</button>`).join('');}
+function psRNav(){document.getElementById('ps-hnav').innerHTML=getPsTabs().map(t=>`<button class="ps-ht${ps_av===t.k?' on':''}" onclick="psSv('${t.k}')">${t.k==='station'&&mdeFinanceLang==='ms'?'Tetapan PS':t.l}</button>`).join('');}
 function psSv(v){
   // Guard: staff cannot access price tab
   if((v==='price'||v==='station'||v==='tvsettings')&&currentUser?.role!=='Admin'){v='panel';}
@@ -9937,10 +9951,10 @@ function psStartTimer(){
       } else if(rem<=600000 && !sess.warn10 && MAIDA_TV_CFG.w10.on){
         sess.warn10=true;tvCommand(b.sid,'WARNING 10 MIN',{bookingId:b.id,silent:true});
         if(!ps_aled10) ps_aled10=new Set();
-        if(!ps_aled10.has(b.id)){ps_aled10.add(b.id);if(activeTab!=='ps_overlay')psSpeak(`STATION ${st?.id} MASA BERBAKI 10 MINIT`);psToast(`⚠️ ${st?.name} — BERBAKI 10 MINIT!`,'a');}
+        if(!ps_aled10.has(b.id)){ps_aled10.add(b.id);if(activeTab!=='ps_overlay'&&psVoiceWarnings[10])psSpeak(`STATION ${st?.id} MASA BERBAKI 10 MINIT`);psToast(`⚠️ ${st?.name} — BERBAKI 10 MINIT!`,'a');}
       } else if(rem<=300000 && !sess.warn5 && MAIDA_TV_CFG.w5.on){
         sess.warn5=true;tvCommand(b.sid,'WARNING 5 MIN',{bookingId:b.id,silent:true});
-        if(!ps_aled5.has(b.id)){ps_aled5.add(b.id);if(activeTab!=='ps_overlay')psSpeak(`STATION ${st?.id} MASA BERBAKI 5 MINIT`);psToast(`⚠️ ${st?.name} — BERBAKI 5 MINIT!`,'a');}
+        if(!ps_aled5.has(b.id)){ps_aled5.add(b.id);if(activeTab!=='ps_overlay'&&psVoiceWarnings[5])psSpeak(`STATION ${st?.id} MASA BERBAKI 5 MINIT`);psToast(`⚠️ ${st?.name} — BERBAKI 5 MINIT!`,'a');}
       }
       sess.lastRem=rem;
     });
@@ -10080,7 +10094,7 @@ function renderPsBooking(){
           <button class="ps-mnt" data-psv="senarai" onclick="psSv('senarai')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><line x1="9" y1="3" x2="15" y2="3"/><line x1="8.5" y1="10" x2="15.5" y2="10"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg><span class="ps-mnt-lbl">Senarai</span></button>
           <button class="ps-mnt" data-psv="analisis" onclick="psSv('analisis')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="5"/><line x1="18" y1="20" x2="18" y2="10"/></svg><span class="ps-mnt-lbl">Analisis</span></button>
           <button class="ps-mnt" data-psv="price" onclick="psSv('price')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><path d="M16.5 6.5H10a3 3 0 000 6h4a3 3 0 010 6H7"/></svg><span class="ps-mnt-lbl">Harga</span></button>
-          <button class="ps-mnt" data-psv="station" onclick="psSv('station')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.5"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.5"/></svg><span class="ps-mnt-lbl">Station</span></button>
+          <button class="ps-mnt" data-psv="station" onclick="psSv('station')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.5"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.5"/></svg><span class="ps-mnt-lbl mde-ps-settings-label">${mdeFinanceLang==='ms'?'Tetapan PS':'PS Settings'}</span></button>
         </div>
       </div>
     </div>
@@ -10168,6 +10182,29 @@ function psOverlayStateForStation(sid){
   };
 }
 
+const PS_VOICE_PREF_KEY='_mde_ps_voice_warnings_v1';
+const psVoiceWarnings={10:true,5:true};
+try{
+  const saved=JSON.parse(localStorage.getItem(PS_VOICE_PREF_KEY)||'null');
+  for(const n of [10,5])if(typeof saved?.[n]==='boolean')psVoiceWarnings[n]=saved[n];
+}catch(e){}
+function psSetVoiceWarning(n,on){
+  if(currentUser?.role!=='Admin'||(n!==5&&n!==10))return;
+  psVoiceWarnings[n]=on===true;
+  try{localStorage.setItem(PS_VOICE_PREF_KEY,JSON.stringify(psVoiceWarnings));}catch(e){}
+}
+function psVoiceSettingsCard(){
+  const en=mdeFinanceLang==='en';
+  return `<section class="ps-card mde-ps-voice-settings" aria-labelledby="psVoiceSettingsTitle">
+    <div class="mde-ps-voice-heading">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>
+      <div><h2 id="psVoiceSettingsTitle">${en?'Voice Warnings':'Peringatan Suara'}</h2><p>${en?'Choose either warning, both, or neither. Applies to this browser.':'Pilih satu, kedua-dua, atau matikan semuanya. Tetapan untuk pelayar ini.'}</p></div>
+    </div>
+    <div class="mde-ps-voice-options">
+      ${[10,5].map(n=>`<label><span>${en?`${n} minutes remaining`:`Baki ${n} minit`}</span><input type="checkbox" role="switch" onchange="psSetVoiceWarning(${n},this.checked)"${psVoiceWarnings[n]?' checked':''}></label>`).join('')}
+    </div>
+  </section>`;
+}
 let psOverlayVoiceOn=false;
 const psOverlayVoiceSeen=new Map();
 function psOverlayVoiceAvailable(){
@@ -10183,7 +10220,7 @@ function psOverlaySpeak(message){
   }catch(e){}
 }
 function psToggleOverlayVoice(button){
-  if(!psOverlayVoiceAvailable())return;
+  if(!psOverlayVoiceAvailable()||(!psVoiceWarnings[10]&&!psVoiceWarnings[5]))return;
   psOverlayVoiceOn=!psOverlayVoiceOn;
   button.setAttribute('aria-pressed',String(psOverlayVoiceOn));
   button.querySelector('span').textContent=psOverlayVoiceLabel();
@@ -10196,6 +10233,7 @@ function psToggleOverlayVoice(button){
   }
 }
 function psOverlayVoiceLabel(){
+  if(!psVoiceWarnings[10]&&!psVoiceWarnings[5])return mdeFinanceLang==='en'?'Warnings Off':'Amaran Dimatikan';
   if(mdeFinanceLang==='en')return psOverlayVoiceOn?'Voice On':'Enable Voice';
   return psOverlayVoiceOn?'Suara Aktif':'Hidupkan Suara';
 }
@@ -10204,9 +10242,10 @@ function psOverlayWarningFor(booking,remaining){
   const key=String(booking.id);
   const prev=psOverlayVoiceSeen.get(key)||0;
   const stage=remaining<=300000?2:1;
-  if(stage<=prev)return 0;
+  const mins=stage===2?5:10;
+  if(stage<=prev||!psVoiceWarnings[mins])return 0;
   psOverlayVoiceSeen.set(key,stage);
-  return stage===2?5:10;
+  return mins;
 }
 function psOverlayTick(){
   let free=0,active=0,warn=0;
@@ -10307,7 +10346,7 @@ function renderPsOverlay(){
   const total=stations.length;
   root.innerHTML=`
     <div class="psov-page mde-psov">
-      <div class="mde-psov-head"><span>${l('Live station monitor · PS Booking','Pemantauan stesen langsung · PS Booking')}</span><div class="mde-psov-head-tools"><span class="mde-psov-live"><i aria-hidden="true"></i>${l('Live','Langsung')}</span>${psOverlayVoiceAvailable()? `<button type="button" class="mde-psov-voice" aria-pressed="${psOverlayVoiceOn}" onclick="psToggleOverlayVoice(this)"><svg viewBox="0 0 24 24" class="mde-psov-svg" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg><span>${psOverlayVoiceLabel()}</span></button>` : ''}</div></div>
+      <div class="mde-psov-head"><span>${l('Live station monitor · PS Booking','Pemantauan stesen langsung · PS Booking')}</span><div class="mde-psov-head-tools"><span class="mde-psov-live"><i aria-hidden="true"></i>${l('Live','Langsung')}</span>${psOverlayVoiceAvailable()? `<button type="button" class="mde-psov-voice" aria-pressed="${psOverlayVoiceOn&&(psVoiceWarnings[10]||psVoiceWarnings[5])}"${psVoiceWarnings[10]||psVoiceWarnings[5]?'':' disabled'} onclick="psToggleOverlayVoice(this)"><svg viewBox="0 0 24 24" class="mde-psov-svg" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg><span>${psOverlayVoiceLabel()}</span></button>` : ''}</div></div>
       <section class="mde-psov-summary" aria-label="${l('Station status summary','Ringkasan status stesen')}">
         ${kpi('free','psov-free-count',l('Free','Kosong'),'<path d="m5 12 4 4L19 6"/>',0)}
         ${kpi('busy','psov-active-count',l('In Use','Sedang Diguna'),'<circle cx="12" cy="12" r="8"/><path d="M12 9v6"/>',0)}
@@ -12147,6 +12186,7 @@ function psRStation(){
   }).join('');
 
   el.innerHTML=`
+  ${psVoiceSettingsCard()}
   <div class="ps-card">
     <div class="ps-ch">
       <div class="ps-ct">🎛 Urus Station</div>
@@ -13500,6 +13540,13 @@ function setMdeFinanceLang(lang,trigger){
  mdeFinanceLang=lang;
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
  if(old!==lang&&['sst_report','calendar','ops','ps_overlay'].includes(activeTab))render();
+ if(old!==lang&&activeTab==='ps_booking'){
+   if(document.getElementById('ps-hnav'))psRNav();
+   const navLabel=document.querySelector('.mde-ps-settings-label');
+   if(navLabel)navLabel.textContent=lang==='ms'?'Tetapan PS':'PS Settings';
+   const voiceCard=document.querySelector('#ps-vStation .mde-ps-voice-settings');
+   if(voiceCard)voiceCard.outerHTML=psVoiceSettingsCard();
+ }
  if(old!==lang&&activeTab==='record'){
    const ids=['fFrom','fTo','fType','fCat','fMonth','fYear'];
    const draft=ids.map(id=>document.getElementById(id)?.value);
