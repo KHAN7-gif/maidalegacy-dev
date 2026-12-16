@@ -3823,6 +3823,34 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-op-ins>div{display:flex;align-items:baseline;gap:4px 8px;justify-content:space-between;flex-wrap:wrap;font-size:11px;background:#f7f7f9;border-radius:8px;padding:5px 7px}
 #root .mde-op-ins dd{margin:0;font-weight:800;overflow-wrap:anywhere}
 @media(min-width:900px){#root .mde-op-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#root .mde-op-layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}#root .mde-op-usage:has(.mde-op-caption){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Operations: balanced two-column workspace with a full-width insights strip. */
+#root .mde-ops{padding-bottom:10px}
+#root .mde-ops :is(.mde-op-kpi,.mde-op-card){box-shadow:inset 0 0 0 1px #fff9}
+#root .mde-ops .mde-op-card{padding:clamp(10px,1.2vw,16px)}
+#root .mde-ops .mde-op-card-head{min-height:24px}
+#root .mde-ops .mde-op-stations tbody tr:nth-child(even)>td{background:#f0f1f4}
+#root .mde-ops .mde-op-stations thead th{background:#e9ebef}
+#root .mde-ops .mde-op-insights .mde-op-ins{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#root .mde-ops .mde-op-insights .mde-op-ins>div{display:grid;align-content:start;padding:8px 10px;gap:3px}
+#root .mde-ops .mde-op-insights dt{color:#525761;font-weight:650}
+#root .mde-ops .mde-op-insights dd{color:#292a32;font-size:14px;line-height:1.25}
+@media(min-width:900px){
+  #root .mde-ops .mde-op-layout{align-items:stretch;gap:12px}
+  #root .mde-ops .mde-op-column{align-content:stretch;gap:12px}
+  #root .mde-ops .mde-op-main{grid-template-rows:auto minmax(min-content,1fr)}
+  #root .mde-ops .mde-op-side{grid-template-rows:minmax(min-content,1fr) auto}
+  #root .mde-ops .mde-op-stations{display:flex;flex-direction:column}
+  #root .mde-ops .mde-op-stations .mde-op-table{flex:1 0 auto}
+  #root .mde-ops .mde-op-stations table{height:100%;width:100%}
+  #root .mde-ops .mde-op-peak-panel{display:flex;flex-direction:column}
+  #root .mde-ops .mde-op-peak-panel .mde-op-hist{height:auto;min-height:115px;flex:1 0 115px}
+  #root .mde-ops .mde-op-hist>div{grid-template-rows:minmax(0,1fr) 14px}
+  #root .mde-ops .mde-op-pay .mde-op-usage{gap:6px}
+  #root .mde-ops .mde-op-insights{grid-column:1/-1}
+  #root .mde-ops .mde-op-insights .mde-op-ins{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+}
+@media(max-width:359px){#root .mde-ops .mde-op-insights .mde-op-ins{grid-template-columns:1fr}}
 </style>
 <script>
 // ================================================================
@@ -13549,7 +13577,7 @@ function renderOpsDashboard(){
       ${kpi('peak',l('Peak Hour','Waktu Puncak'),peak,jamSibuk<0?l('No bookings this month','Tiada tempahan bulan ini'):`${jamMaks} ${l('bookings','tempahan')} · ${bulanLbl}`)}
     </section>
     <div class="mde-op-layout">
-      <div class="mde-op-column">
+      <div class="mde-op-column mde-op-main">
         <section class="mde-op-card">
           ${head(l('Usage by Type','Penggunaan Mengikut Jenis'),l('Today','Hari ini'))}
           <div class="mde-op-usage">${perJenis.map(j=>{const cc=col(j.t);return `<div class="mde-op-usage-row">
@@ -13558,7 +13586,7 @@ function renderOpsDashboard(){
             <div class="mde-op-caption"><span>${j.aktif}/${j.jumStation} ${l('active','aktif')}</span><span>${j.booking} ${l('bookings','tempahan')} · ${j.guna.toFixed(0)}%</span></div>
           </div>`;}).join('')}</div>
         </section>
-        <section class="mde-op-card">
+        <section class="mde-op-card mde-op-stations">
           <div class="mde-op-card-head"><h2>${l('Station Performance','Prestasi Stesen')}</h2>
             <select class="ops-msel" onchange="setOpsBulan(this.value)" aria-label="${l('Report month','Bulan laporan')}">${monthOptions}</select>
           </div>
@@ -13571,19 +13599,20 @@ function renderOpsDashboard(){
           </div>
         </section>
       </div>
-      <div class="mde-op-column">
-        <section class="mde-op-card">
+      <div class="mde-op-column mde-op-side">
+        <section class="mde-op-card mde-op-peak-panel">
           ${head(l('Peak Hours','Corak Waktu Puncak'),bulanLbl)}
           ${jamSibuk<0?`<div class="mde-op-empty">${l('No bookings for the selected month.','Tiada tempahan untuk bulan dipilih.')}</div>`:`
             <div class="mde-op-hist" role="img" aria-label="${l('Peak at','Puncak pada')} ${peak}">
               ${jamKira.map((n,h)=>`<div title="${String(h).padStart(2,'0')}:00 · ${n} ${l('bookings','tempahan')}"><i class="${n===jamMaks?'peak':''}" style="--fill:${(n/jamMaks*100).toFixed(1)}%"></i><span>${h%6===0?String(h).padStart(2,'0'):'&nbsp;'}</span></div>`).join('')}
             </div><div class="mde-op-caption"><span>${l('Peak at','Puncak pada')} <b>${peak}</b></span><span>${jamMaks} ${l('bookings','tempahan')}</span></div>`}
         </section>
-        <section class="mde-op-card">
+        <section class="mde-op-card mde-op-pay">
           ${head(l('Payment Methods','Kaedah Bayaran'),l('Today','Hari ini'))}
           ${bayarJum>0?`<div class="mde-op-usage">${Object.entries(bayar).map(([key,v])=>`<div class="mde-op-usage-row"><div class="mde-op-amount"><strong>${payNames[key]}</strong><b>${rm(v)}</b></div>${track(v/bayarJum*100,payColors[key])}</div>`).join('')}</div>`:`<div class="mde-op-empty">${l('No payments today.','Tiada bayaran hari ini.')}</div>`}
         </section>
-        <section class="mde-op-card">
+      </div>
+        <section class="mde-op-card mde-op-insights">
           ${head(l('Quick Insights','Ringkasan Pantas'))}
           <dl class="mde-op-ins">
             <div><dt>${l('Stations available','Jumlah stesen aktif')}</dt><dd>${sts.length}</dd></div>
@@ -13593,7 +13622,6 @@ function renderOpsDashboard(){
             ${perStation[0]?.bil?`<div><dt>${l('Top station this month','Stesen terbaik bulan pilihan')}</dt><dd>${esc(perStation[0].s.name||l('Station ','Stesen ')+perStation[0].s.id)} · ${rm(perStation[0].hasil)}</dd></div>`:''}
           </dl>
         </section>
-      </div>
     </div>
   </div>`;
 }
