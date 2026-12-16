@@ -3673,6 +3673,23 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-calendar-top .nav-arr{background:#292a2e;color:#fff}
 #root .mde-calendar-top .nav-arr:hover{background:#3e4046;color:#fff}
 @media(min-width:900px){#root:has(>.mde-calendar-top) .mde-page-title{color:#45464d;font-weight:600}#root:has(>.mde-calendar-top) .mde-page-title strong{color:#151517;font-weight:900}}
+
+@media(min-width:900px){
+  #root:has(>.mde-calendar-top){display:flex;flex-direction:column;min-width:0}
+  #root .mde-calendar-top,#root .mde-cal-bottom{flex:0 0 auto}
+  #root .mde-cal-layout{flex:1 0 auto}
+  #root .mde-cal-kpis,#root .mde-cal-layout,#root .mde-cal-bottom{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  #root .mde-cal-month-grid,#root .mde-cal-bottom>.mde-cal-panel:first-child{grid-column:1/span 2}
+  #root .mde-cal-weekly,#root .mde-cal-bottom>.mde-cal-panel:last-child{grid-column:3}
+  #root .mde-cal-month-grid,#root .mde-cal-weekly,#root .mde-cal-layout .cal-card{display:flex;flex-direction:column}
+  #root .mde-cal-layout .cal-card,#root .mde-cal-layout .cal-grid{flex:1 0 auto}
+  #root .mde-cal-layout .cal-grid{grid-auto-rows:minmax(auto,1fr)}
+  #root .mde-cal-weekly .week-card{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+  #root .mde-cal-bottom{margin-bottom:8px}
+}
+@media(min-width:1024px){
+  #root:has(>.mde-calendar-top){padding-bottom:12px!important}
+}
 </style>
 <script>
 // ================================================================
