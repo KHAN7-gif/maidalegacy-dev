@@ -3342,7 +3342,8 @@ body.amenu-open .ps-mob-nav{ display:none !important }
  .mde-overview-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(304px,1fr);gap:16px;align-items:stretch;margin-top:14px}
  .mde-show-legacy{display:block;margin:14px 0 8px auto;background:none;border:0;color:#373942;font-weight:650;cursor:pointer}
  .mde-show-legacy[aria-expanded=false]+.mde-fin-previous{display:none}
- .mde-fin-scope .mde-legacy-kpis{display:none}
+ .mde-fin-scope :is(.mde-legacy-kpis,.mde-legacy-trend){display:none}
+ .mde-featured-trend{min-width:0}.mde-featured-trend .fin-card{height:100%;margin:0;background:#e9eaec}
  .mde-fin-scope .mde-fin-lang{display:inline-flex;align-self:flex-start;gap:2px;background:#e6e7ea;padding:3px;border-radius:999px}
  .mde-fin-lang button{border:0;border-radius:999px;background:transparent;padding:6px 9px;color:#444650;font:700 11px/1.15 system-ui;cursor:pointer}
  .mde-fin-lang button[aria-pressed=true]{background:#222226;color:#fff}
@@ -12540,7 +12541,8 @@ function buildInsightPanel(){
 }
 
 // Graf trend (SVG tulen)
-function buildTrendChart(){
+function buildTrendChart(featured=false){
+  const en=featured&&mdeFinanceLang==='en';
   const rows = monthlySeries();
   if(!rows.length) return '';
   const W=680, H=260, PL=46, PR=16, PT=24, PB=34;
@@ -12574,15 +12576,15 @@ function buildTrendChart(){
       font-size="10.5" fill="#64748b">${r.label}</text>`).join('');
 
   return `<div class="fin-card">
-    <div class="fin-card-h">Trend Pendapatan, Perbelanjaan &amp; Untung Bersih
-      <span class="fin-sub">(${periodRange().label})</span></div>
+    <div class="fin-card-h">${featured?(en?'Income Trend':'Trend Pendapatan'):'Trend Pendapatan, Perbelanjaan &amp; Untung Bersih'}
+      <span class="fin-sub">(${en?({hariini:'Today','7hari':'7 Days',bulanini:'This Month','30hari':'30 Days','3bulan':'3 Months','6bulan':'6 Months','12bulan':'12 Months',semua:'All Time'}[homePeriod]||'Selected Period'):periodRange().label})</span></div>
     <div class="fin-legend">
-      <span><i style="background:#e11d74"></i> Pendapatan</span>
-      <span><i style="background:#111827"></i> Perbelanjaan</span>
-      <span><i style="background:#16a34a"></i> Untung Bersih</span>
+      <span><i style="background:#e11d74"></i> ${en?'Income':'Pendapatan'}</span>
+      <span><i style="background:#111827"></i> ${en?'Expenses':'Perbelanjaan'}</span>
+      <span><i style="background:#16a34a"></i> ${en?'Net Profit':'Untung Bersih'}</span>
     </div>
     <div style="overflow-x:auto">
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:520px;height:auto;display:block">
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${featured?'405':'520'}px;height:auto;display:block">
         ${gridY}${labelX}
         ${garis('exp','#111827',2)}
         ${garis('inc','#e11d74',2.5)}
@@ -12667,25 +12669,14 @@ function buildDesktopOverview(s=periodStats()){
   const month=Number(new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',month:'numeric'}).format(now));
   const monthName=new Intl.DateTimeFormat('en-MY',{timeZone:'Asia/Kuala_Lumpur',month:'long'}).format(now);
   const marks=Array.from({length:12},(_,i)=>'<i'+(i<month?' class="mde-kpi-month-active"':'')+'></i>').join('');
-  const h=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const txRows=s.list.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,4);
-  const rows=txRows.map(t=>{
-    const income=t.type==='income', cat=String(t.category||'Uncategorized').replace(/^[^\p{L}\p{N}]+/u,'');
-    const category=({'Sewaan Station':'Station Rental','Utiliti':'Utilities','Gaji':'Payroll'}[cat]||cat);
-    const date=new Date(t.date+'T12:00:00');
-    const when=Number.isNaN(+date)?String(t.date||''):new Intl.DateTimeFormat('en-MY',{day:'numeric',month:'short',year:'numeric'}).format(date);
-    return '<div class="mde-recent-row"><i aria-hidden="true">'+(income?'↙':'↗')+'</i><span><b>'+h(t.note||t.description||category)+'</b><small>'+h(when)+' · '+h(category)+'</small></span><strong class="'+(income?'in':'out')+'">'+(income?'+':'−')+_rmFmt(Math.abs(Number(t.amount)||0))+'</strong></div>';
-  }).join('');
   const net=Number(s.untung)||0;
   return '<div class="mde-overview-grid"><div class="mde-overview-left">'+
     '<section class="mde-profit-banner" aria-label="'+(mdeFinanceLang==='ms'?'Untung Bersih':'Net Profit')+'"><b>Net Profit</b><strong>'+(net<0?'−':'')+_rmFmt(Math.abs(net))+'</strong></section>'+
     '<div class="mde-overview-kpis">'+
     '<section class="mde-overview-kpi in"><header>Total Inflow <i aria-hidden="true">↙</i></header><strong>'+_rmFmt(s.inc)+'</strong><span class="mde-kpi-months">'+monthName+' · month '+month+'/12<span class="mde-kpi-month-marks" aria-hidden="true">'+marks+'</span></span></section>'+
     '<section class="mde-overview-kpi out"><header>Total Outflow <i aria-hidden="true">↗</i></header><strong>'+_rmFmt(s.exp)+'</strong><span class="mde-kpi-months">Spending in selected period<i class="mde-out-line" aria-hidden="true"></i></span></section></div>'+
-    '<section class="mde-overview-recent"><div class="mde-recent-head"><div><h2>Recent Transactions</h2><p>Latest activity in this period</p></div><button type="button" onclick="switchTab(\'calendar\')">View all</button></div>'+
-    (rows||'<p class="mde-recent-empty">No transactions for this period.</p>')+'</section></div>'+buildDesktopCashFlow()+'</div>';
+    '<div class="mde-featured-trend">'+(buildTrendChart(true)||'<div class="fin-card">'+(mdeFinanceLang==='en'?'No income records for this period.':'Tiada rekod pendapatan untuk tempoh ini.')+'</div>')+'</div></div>'+buildDesktopCashFlow()+'</div>';
 }
-
 
 let mdeFinanceLang='en';
 try{if(localStorage.getItem('_mde_finance_lang')==='ms')mdeFinanceLang='ms';}catch(e){}
@@ -12750,7 +12741,7 @@ function buildFinanceAnalytics(enhanced=false){
     <div class="mde-fin-previous">
     <div class="mde-legacy-kpis">${buildKpiCards()}</div>
     <div class="fin-2col">
-      <div>${buildTrendChart()}${buildMonthlyTable()}</div>
+      <div><div class="mde-legacy-trend">${buildTrendChart()}</div>${buildMonthlyTable()}</div>
       <div>${buildExpenseDonut()}${buildInsightPanel()}</div>
     </div>
     </div>
