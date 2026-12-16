@@ -7130,7 +7130,7 @@ function render() {
   else if(activeTab==='finance_analytics') { root.innerHTML=buildFinanceAnalytics(true); applyMdeFinanceLanguage(root); }
   else if(activeTab==='calendar')  { root.innerHTML=renderCalendar(); attachCalEvents(); }
   else if(activeTab==='record')    { root.innerHTML=renderRecord();   attachRecEvents(); }
-  else if(activeTab==='analytic')  { root.innerHTML=renderAnalytic()+buildMdeMovedReports(); attachAnlEvents(); }
+  else if(activeTab==='analytic')  { root.innerHTML=buildMdeMonthlyReportSection()+renderAnalytic()+buildMdeMovedReports(); attachAnlEvents(); }
   else if(activeTab==='dokumen')     root.innerHTML=renderDocuments();
   else if(activeTab==='settings')    root.innerHTML=renderSettings();
   else if(activeTab==='achievement') root.innerHTML=renderAchievement();
@@ -12780,8 +12780,8 @@ function buildMdeMonthlyReport(){
   const months=new Intl.DateTimeFormat(bm?'ms-MY':'en-MY',{month:'long',timeZone:'UTC'});
   const name=m=>months.format(new Date(Date.UTC(2000,m-1,1)));
   const opt=(v,label,selected)=>'<option value="'+v+'"'+(String(v)===String(selected)?' selected':'')+'>'+label+'</option>';
-  const yearOpts=opt('all',l('All Years','Semua Tahun'),d.selectedYear)+d.available.map(y=>opt(y,y,d.selectedYear)).join('');
-  const monthOpts=opt('all',l('All Months','Semua Bulan'),d.selectedMonth)+Array.from({length:d.monthCap},(_,i)=>opt(i+1,name(i+1),d.selectedMonth)).join('');
+  const yearOpts=opt('all',l('All','Semua'),d.selectedYear)+d.available.map(y=>opt(y,y,d.selectedYear)).join('');
+  const monthOpts=opt('all',l('All','Semua'),d.selectedMonth)+Array.from({length:d.monthCap},(_,i)=>opt(i+1,name(i+1),d.selectedMonth)).join('');
   const heads=[l('Month','Bulan'),l('Income','Pendapatan'),l('Expenses','Perbelanjaan'),l('Net Profit','Untung Bersih'),l('Margin','Margin')];
   const money=n=>(n<0?'−':'')+_rmFmt(Math.abs(n));
   const formatPercent=(p,i)=>i>0?(100*p/i).toFixed(1)+'%':'—';
@@ -12794,8 +12794,11 @@ function buildMdeMonthlyReport(){
     '<div style="overflow-x:auto"><table class="fin-tbl"><caption>'+caption+' · '+(d.selectedMonth==='all'?l('All months','Semua bulan'):name(d.selectedMonth))+'</caption><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th scope="row">'+l('Total','Jumlah')+'</th><td>'+money(totals.inc)+'</td><td>'+money(totals.exp)+'</td><td>'+money(totals.inc-totals.exp)+'</td><td>'+formatPercent(totals.inc-totals.exp,totals.inc)+'</td></tr></tfoot></table></div>'+
     '<p class="mde-monthly-note">'+l('— No records for that month','— Tiada rekod bagi bulan itu')+'</p></div>';
 }
+function buildMdeMonthlyReportSection(){
+  return '<section class="fin-wrap mde-moved-reports" id="mde-report-monthly" aria-label="Ringkasan Bulanan">'+buildMdeMonthlyReport()+'</section>';
+}
 function buildMdeMovedReports(){
-  return '<section class="fin-wrap mde-moved-reports"><section id="mde-report-monthly" aria-label="Ringkasan Bulanan">'+buildMdeMonthlyReport()+'</section><section id="mde-report-expenses" aria-label="Pecahan Perbelanjaan"><p>Tempoh: '+periodRange().label+'</p>'+buildExpenseDonut()+'</section></section>';
+  return '<section class="fin-wrap mde-moved-reports"><section id="mde-report-expenses" aria-label="Pecahan Perbelanjaan"><p>Tempoh: '+periodRange().label+'</p>'+buildExpenseDonut()+'</section></section>';
 }
 function buildDesktopCashFlow(){
   const totals=periodStats(), today=new Date();
