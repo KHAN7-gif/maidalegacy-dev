@@ -3397,12 +3397,6 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 }
 
 @media screen and (min-width:1024px){
- .mde-performance-pills{float:right;margin:0 0 8px 8px}
- .mde-featured-trend:has(#mde-performance-chart:checked) label[for="mde-performance-chart"],.mde-featured-trend:has(#mde-performance-table:checked) label[for="mde-performance-table"]{background:#222225;color:#fff}
- .mde-featured-trend:has(#mde-performance-chart:focus-visible) label[for="mde-performance-chart"],.mde-featured-trend:has(#mde-performance-table:focus-visible) label[for="mde-performance-table"]{outline:2px solid #9c401f}
- .mde-featured-trend:has(#mde-performance-table:checked) :is(.fin-legend,.mde-trend-chart){display:none}
- .mde-trend-table{display:none;overflow:auto;max-height:290px;margin:10px 0}
- .mde-featured-trend:has(#mde-performance-table:checked) .mde-trend-table{display:block}
 }
 </style>
 <script>
@@ -12585,10 +12579,6 @@ function buildMdeFeaturedSeries(s=periodStats()){
   }
   return [...map.values()];
 }
-function buildMdeTrendTable(rows,en){
- const columns=en?['Period','Income','Expenses','Net Profit']:['Tempoh','Pendapatan','Perbelanjaan','Untung Bersih'];
- return '<div class="mde-trend-table"><table class="fin-tbl"><thead><tr>'+columns.map(l=>'<th scope="col">'+l+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r.label+'</th><td>'+_rmFmt(r.inc)+'</td><td>'+_rmFmt(r.exp)+'</td><td>'+(r.untung<0?'−':'')+_rmFmt(Math.abs(r.untung))+'</td></tr>').join('')+'</tbody></table></div>';
-}
 function buildTrendChart(featured=false){
   const en=featured&&mdeFinanceLang==='en';
   const palette=featured?{inc:'#bf4819',exp:'#257249',untung:'#ac1c6e'}:{inc:'#e11d74',exp:'#111827',untung:'#16a34a'};
@@ -12625,7 +12615,6 @@ function buildTrendChart(featured=false){
       font-size="10.5" fill="#64748b">${r.label}</text>`).join('');
 
   return `<div class="fin-card">
-    ${featured?`<input type="radio" name="mde-performance-view" value="chart" id="mde-performance-chart" class="mde-cf-input" checked><input type="radio" name="mde-performance-view" value="table" id="mde-performance-table" class="mde-cf-input"><div class="mde-performance-pills mde-cf-pills" role="group" aria-label="${en?'Display':'Paparan'}"><label for="mde-performance-chart">${en?'Chart':'Graf'}</label><label for="mde-performance-table">${en?'Table':'Jadual'}</label></div>`:''}
     <div class="fin-card-h">${featured?(en?'Financial Performance':'Prestasi Kewangan'):'Trend Pendapatan, Perbelanjaan &amp; Untung Bersih'}
       <span class="fin-sub">(${en?({hariini:'Today','7hari':'7 Days',bulanini:'This Month','30hari':'30 Days','3bulan':'3 Months','6bulan':'6 Months','12bulan':'12 Months',semua:'Last 12 Months'}[homePeriod]||'Selected Period'):featured&&homePeriod==='semua'?'12 Bulan Terkini':periodRange().label})</span></div>
     <div class="fin-legend">
@@ -12641,7 +12630,6 @@ function buildTrendChart(featured=false){
         ${garis('untung',palette.untung,2)}
       </svg>
     </div>
-    ${featured?buildMdeTrendTable(rows,en):''}
     ${featured?`<button type="button" class="mde-fin-report-link" onclick="openMdeReport('monthly')">${en?'Monthly Summary':'Ringkasan Bulanan'}</button>`:''}
   </div>`;
 }
@@ -12820,13 +12808,11 @@ function applyMdeFinanceLanguage(root){
 function setMdeFinanceLang(lang){
  if(lang!=='en'&&lang!=='ms')return;
  const outflow=Boolean(document.querySelector('.mde-fin-scope #mde-cf-exp:checked'));
- const tableView=Boolean(document.querySelector('.mde-fin-scope #mde-performance-table:checked'));
  const detailed=Boolean(document.querySelector('.mde-fin-scope .mde-show-legacy[aria-expanded=true]'));
  mdeFinanceLang=lang;
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
  render();
  if(outflow){const input=document.querySelector('.mde-fin-scope #mde-cf-exp');if(input)input.checked=true;}
- if(tableView){const input=document.querySelector('.mde-fin-scope #mde-performance-table');if(input)input.checked=true;}
  if(detailed)document.querySelector('.mde-fin-scope .mde-show-legacy')?.setAttribute('aria-expanded','true');
  document.querySelector('.mde-fin-scope .mde-fin-lang button[aria-pressed=true]')?.focus({preventScroll:true});
 }
