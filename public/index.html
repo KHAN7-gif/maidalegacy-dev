@@ -3546,6 +3546,28 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 .mde-sst-toolbar select,.mde-sst-backup button:not(:first-of-type){background:#f5f5f6!important;color:#292b32!important;border:1px solid #d6d9de!important}
 @media(max-width:500px){#sst-main-card .mde-sst-hero{padding:11px 12px;gap:5px}#sst-main-card .mde-sst-hero strong{font-size:clamp(17px,5.2vw,24px)}}
 </style>
+
+<style id="mde-calendar-overview-v1">
+#root .mde-calendar-top{padding:8px 12px 10px;background:#eff0f2!important;backdrop-filter:none;border-bottom:0;box-shadow:0 4px 12px #2024300a}
+#root .mde-cal-controls{display:flex;justify-content:space-between;align-items:center;gap:7px 12px;flex-wrap:wrap}
+.mde-cal-period{display:grid;gap:3px;color:#202126;min-width:0}
+.mde-cal-period strong{font-size:clamp(15px,2vw,21px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.mde-cal-period span{color:#535964;font-size:11px;line-height:1.3}
+.mde-calendar-top .mde-cal-month-nav{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}
+#root .mde-calendar-top .nav-pill{background:#e2e4e7;gap:3px;padding:3px 6px}
+.mde-calendar-top .nav-pill select{min-height:31px;min-width:0;border:0;border-radius:99px;padding:0 3px;background:transparent;color:#22242a;font:750 12px system-ui;cursor:pointer}
+#root .mde-calendar-top .nav-arr{width:34px;height:34px;border-radius:50%;background:#fafafa;color:#23252a;font-size:20px;font-weight:700}
+#root .mde-calendar-top .nav-arr:hover{background:#dbe8e4}
+#root .mde-cal-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px;border:0;padding:0}
+#root .mde-cal-kpis .tb-stat{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;min-height:65px;border:0;border-radius:14px;padding:9px 10px;box-shadow:none;text-align:left}
+#root .mde-cal-kpis .mde-cal-income{background:radial-gradient(ellipse at 93% 82%,#072d27 0%,transparent 68%),radial-gradient(ellipse at 77% 5%,#287d61 0%,transparent 74%),#42712b!important}
+#root .mde-cal-kpis .mde-cal-expense{background:radial-gradient(ellipse at 89% 14%,#450d1e 0%,transparent 57%),radial-gradient(ellipse at 21% 100%,#b63246 0%,transparent 74%),#902338!important}
+#root .mde-cal-kpis .mde-cal-balance{background:radial-gradient(ellipse at 5% 85%,#9b1f66 0%,transparent 72%),linear-gradient(110deg,#a41b69,#500b40)!important}
+#root .mde-cal-kpis .tb-stat-lbl,#root .mde-cal-kpis .tb-stat-val{color:#fff!important}
+#root .mde-cal-kpis .tb-stat-lbl{font-size:clamp(10px,1vw,13px);font-weight:750;line-height:1.17}
+#root .mde-cal-kpis .tb-stat-val{font-size:clamp(11px,2.4vw,29px);font-weight:850;line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:450px){#root .mde-calendar-top{padding:6px 9px 8px}#root .mde-cal-kpis{gap:5px}#root .mde-cal-kpis .tb-stat{min-height:56px;padding:7px 6px}.mde-cal-period span{font-size:10px}#root .mde-calendar-top .nav-arr{width:32px;height:32px}}
+</style>
 <script>
 // ================================================================
 //  BACKEND API CONFIG & CLOUD SYNC (self-hosted on Hostinger)
@@ -4704,8 +4726,9 @@ let curM = new Date().getMonth(); // 0=Jan ... 5=Jun ... 11=Dis
 //  RENDER CALENDAR
 // ================================================================
 function renderCalendar() {
-  const MN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
-  const MS = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+  const en=mdeFinanceLang==='en', label=(a,b)=>en?a:b;
+  const MN=label(['January','February','March','April','May','June','July','August','September','October','November','December'],['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember']);
+  const MS=label(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']);
   const dim = new Date(curY,curM+1,0).getDate();
   let start = new Date(curY,curM,1).getDay();
   start = start===0?6:start-1;
@@ -4861,32 +4884,35 @@ function renderCalendar() {
   const sug = sugLines.join('<br><br>');
 
   return `
-    <div class="top-bar">
-      <div class="tb-row1">
-        <div class="top-month-nav" style="display:flex;align-items:center;gap:6px">
-          <button class="nav-arr" id="prevM">‹</button>
-          <div class="nav-pill" style="cursor:default">
-            <select id="mSel" style="background:transparent;border:none;color:var(--p);font-weight:800;font-size:13px;font-family:inherit;outline:none;cursor:pointer">${monthSel}</select>
-            <select id="ySel" style="background:transparent;border:none;color:var(--p);font-weight:800;font-size:13px;font-family:inherit;outline:none;cursor:pointer">${yearSel}</select>
-          </div>
-          <button class="nav-arr" id="nextM">›</button>
+    <div class="top-bar mde-calendar-top">
+      <div class="tb-row1 mde-cal-controls">
+        <div class="mde-cal-period">
+          <strong>${MN[curM]} ${curY}</strong>
+          <span>${label('Select a day to view or add a transaction','Pilih tarikh untuk semak atau tambah transaksi')}</span>
         </div>
-        <div style="font-size:12px;font-weight:700;color:var(--t2)">${MN[curM]} ${curY}</div>
+        <div class="top-month-nav mde-cal-month-nav">
+          <button type="button" class="nav-arr" id="prevM" aria-label="${label('Previous month','Bulan lepas')}">‹</button>
+          <div class="nav-pill">
+            <select id="mSel" aria-label="${label('Month','Bulan')}">${monthSel}</select>
+            <select id="ySel" aria-label="${label('Year','Tahun')}">${yearSel}</select>
+          </div>
+          <button type="button" class="nav-arr" id="nextM" aria-label="${label('Next month','Bulan depan')}">›</button>
+        </div>
       </div>
-      <div class="tb-row2">
-        <div class="tb-stat"><div class="tb-stat-lbl">Pendapatan</div><div class="tb-stat-val tv-in">${fmtFull(totInc)}</div></div>
-        <div class="tb-stat"><div class="tb-stat-lbl">Perbelanjaan</div><div class="tb-stat-val tv-ex">${fmtFull(totExp)}</div></div>
-        <div class="tb-stat"><div class="tb-stat-lbl">Baki</div><div class="tb-stat-val ${bal<0?'tv-neg':'tv-bal'}">${fmtFull(bal)}</div></div>
+      <div class="tb-row2 mde-cal-kpis">
+        <div class="tb-stat mde-cal-income"><div class="tb-stat-lbl">${label('Income','Pendapatan')}</div><div class="tb-stat-val tv-in">${fmtFull(totInc)}</div></div>
+        <div class="tb-stat mde-cal-expense"><div class="tb-stat-lbl">${label('Expenses','Perbelanjaan')}</div><div class="tb-stat-val tv-ex">${fmtFull(totExp)}</div></div>
+        <div class="tb-stat mde-cal-balance"><div class="tb-stat-lbl">${label('Balance','Baki')}</div><div class="tb-stat-val ${bal<0?'tv-neg':'tv-bal'}">${fmtFull(bal)}</div></div>
       </div>
     </div>
     <div style="padding:8px 12px 4px;display:flex;align-items:center;gap:4px;font-size:10px;color:var(--t2);font-weight:600">
-      <span>Tiada</span>
+      <span>${label('None','Tiada')}</span>
       ${[0,1,2,3,4,5,6,7].map(i=>`<div style="width:14px;height:14px;border-radius:3px;background:${{0:'#fff',1:'#f0fdf4',2:'#dcfce7',3:'#bbf7d0',4:'#86efac',5:'#4ade80',6:'#22c55e',7:'#16a34a'}[i]};border:1px solid #e5e7eb"></div>`).join('')}
-      <span>Tinggi</span>
+      <span>${label('High','Tinggi')}</span>
     </div>
     <div class="cal-card" style="margin-top:4px">
       <div class="cal-dn">
-        ${['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'].map(d=>`<div class="cal-dn-cell">${d}</div>`).join('')}
+        ${label(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],['Isn','Sel','Rab','Kha','Jum','Sab','Ahd']).map(d=>`<div class="cal-dn-cell">${d}</div>`).join('')}
       </div>
       <div class="cal-grid">${daysHtml}</div>
     </div>
@@ -13150,7 +13176,7 @@ function setMdeFinanceLang(lang,trigger){
  detailed=document.querySelector('.mde-fin-scope .mde-show-legacy[aria-expanded=true]');
  mdeFinanceLang=lang;
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
- if(old!==lang&&activeTab==='sst_report')render();
+ if(old!==lang&&['sst_report','calendar'].includes(activeTab))render();
  if(old!==lang&&activeTab==='finance_analytics'){
    render();
    if(cash){const input=document.querySelector('.mde-fin-scope #mde-cf-exp');if(input)input.checked=true;}
