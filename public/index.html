@@ -9862,11 +9862,11 @@ function psRPrice(){
 function psSavePrices(){ps_priceEditMode=false;psSaveR();psRPrice();psToast('Harga berjaya disimpan ✅','g');}
 
 // Booking Nav
-const PS_TABS_ALL=[{k:'panel',l:'📺 Panel'},{k:'booking',l:'➕ Booking'},{k:'senarai',l:'📋 Senarai'},{k:'analisis',l:'📈 Analisis'},{k:'price',l:'💲 Harga'},{k:'station',l:'PS Settings'}];
+const PS_TABS_ALL=[{k:'panel',l:'📺 Panel'},{k:'booking',l:'➕ Booking'},{k:'senarai',l:'📋 Senarai'},{k:'analisis',l:'📈 Analisis'},{k:'price',l:'💲 Harga'},{k:'station',l:'🎛 Station'}];
 function getPsTabs(){const isAdmin=currentUser?.role==='Admin';return PS_TABS_ALL.filter(t=>(t.k!=='price'&&t.k!=='station')||isAdmin);}
 const PS_TABS=PS_TABS_ALL;
 const PS_VIDS={panel:'ps-vPanel',booking:'ps-vBook',senarai:'ps-vList',analisis:'ps-vAnal',price:'ps-vPrice',station:'ps-vStation'};
-function psRNav(){document.getElementById('ps-hnav').innerHTML=getPsTabs().map(t=>`<button class="ps-ht${ps_av===t.k?' on':''}" onclick="psSv('${t.k}')">${t.k==='station'&&mdeFinanceLang==='ms'?'Tetapan PS':t.l}</button>`).join('');}
+function psRNav(){document.getElementById('ps-hnav').innerHTML=getPsTabs().map(t=>`<button class="ps-ht${ps_av===t.k?' on':''}" onclick="psSv('${t.k}')">${t.l}</button>`).join('');}
 function psSv(v){
   // Guard: staff cannot access price tab
   if((v==='price'||v==='station'||v==='tvsettings')&&currentUser?.role!=='Admin'){v='panel';}
@@ -10094,7 +10094,7 @@ function renderPsBooking(){
           <button class="ps-mnt" data-psv="senarai" onclick="psSv('senarai')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><line x1="9" y1="3" x2="15" y2="3"/><line x1="8.5" y1="10" x2="15.5" y2="10"/><line x1="8.5" y1="14" x2="13" y2="14"/></svg><span class="ps-mnt-lbl">Senarai</span></button>
           <button class="ps-mnt" data-psv="analisis" onclick="psSv('analisis')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="5"/><line x1="18" y1="20" x2="18" y2="10"/></svg><span class="ps-mnt-lbl">Analisis</span></button>
           <button class="ps-mnt" data-psv="price" onclick="psSv('price')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><path d="M16.5 6.5H10a3 3 0 000 6h4a3 3 0 010 6H7"/></svg><span class="ps-mnt-lbl">Harga</span></button>
-          <button class="ps-mnt" data-psv="station" onclick="psSv('station')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.5"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.5"/></svg><span class="ps-mnt-lbl mde-ps-settings-label">${mdeFinanceLang==='ms'?'Tetapan PS':'PS Settings'}</span></button>
+          <button class="ps-mnt" data-psv="station" onclick="psSv('station')"><svg class="ps-mnt-svg" viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="9" cy="8" r="2.5"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="15" cy="16" r="2.5"/></svg><span class="ps-mnt-lbl">Station</span></button>
         </div>
       </div>
     </div>
@@ -13541,9 +13541,6 @@ function setMdeFinanceLang(lang,trigger){
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
  if(old!==lang&&['sst_report','calendar','ops','ps_overlay'].includes(activeTab))render();
  if(old!==lang&&activeTab==='ps_booking'){
-   if(document.getElementById('ps-hnav'))psRNav();
-   const navLabel=document.querySelector('.mde-ps-settings-label');
-   if(navLabel)navLabel.textContent=lang==='ms'?'Tetapan PS':'PS Settings';
    const voiceCard=document.querySelector('#ps-vStation .mde-ps-voice-settings');
    if(voiceCard)voiceCard.outerHTML=psVoiceSettingsCard();
  }
