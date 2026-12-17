@@ -4578,6 +4578,97 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-rpt-mobile-label{display:inline}
 }
 </style>
+<style id="mde-admin-workspaces">
+#root .mde-ad{--ad-ink:#26272e;--ad-muted:#555963;--ad-surface:#e4e5e8;--ad-field:#f7f7f9;--ad-line:#d7d9e0;--ad-accent:#93216a;display:grid;gap:10px;min-width:0;color:var(--ad-ink);font-variant-numeric:tabular-nums}
+#root .mde-ad :is(.mde-ad-hero,.mde-ad-panel,.mde-ad-kpi){background:var(--ad-surface);border-radius:17px;padding:clamp(11px,1.45vw,18px);min-width:0}
+#root .mde-ad-hero,#root .mde-ad-panel-head{display:flex;justify-content:space-between;align-items:center;gap:7px 12px;flex-wrap:wrap}
+#root .mde-ad-hero strong,#root .mde-ad-panel-head h2{font-size:clamp(15px,1.45vw,19px);margin:0;line-height:1.2;letter-spacing:-.025em}
+#root .mde-ad-hero small,#root .mde-ad-panel-head>span{display:block;font-size:11px;color:var(--ad-muted)}
+#root .mde-ad-hero small{margin-top:3px}
+#root .mde-ad-panel-head{margin-bottom:9px}
+#root .mde-ad svg{width:16px;height:16px;flex:none}
+#root .mde-ad :is(button,select,input){font-family:inherit}
+#root .mde-ad :is(button,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--ad-accent);outline-offset:2px}
+#root .mde-ad :is(.mde-ad-primary,.mde-ad-actions button,.mde-ad-search button,.mde-ad-icon-btn){display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border:1px solid var(--ad-line);border-radius:9px;background:var(--ad-field);color:var(--ad-ink);padding:6px 10px;font-size:12px;font-weight:750;cursor:pointer}
+#root .mde-ad button.mde-ad-primary{background:#8d205e;color:#fff;border-color:transparent;min-height:42px;white-space:nowrap}
+#root .mde-ad-type-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#root .mde-ad-choice{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:41px;padding:6px 9px;border:1px solid transparent;border-radius:10px;background:var(--ad-field);color:var(--ad-ink);font-size:12px;font-weight:750;cursor:pointer;text-align:left}
+#root .mde-ad-choice>span{flex:1;overflow-wrap:anywhere}
+#root .mde-ad-choice[aria-pressed=true]{background:#f8e9f3;border-color:#d4a8c6;color:#772456}
+#root .mde-ad :is(.mde-ad-choice,.mde-ad-chip)>b{padding:1px 5px;border-radius:99px;background:#dedfe4;color:#42434a;font-size:10px}
+#root .mde-ad-search{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+#root .mde-ad :is(input,select){min-width:0;max-width:100%;width:100%;min-height:40px;border:1px solid var(--ad-line);border-radius:9px;background:var(--ad-field);color:var(--ad-ink);padding:6px 8px;font-size:14px;box-sizing:border-box}
+#root .mde-ad-chips,#root .mde-ad-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#root .mde-ad-chips{margin-bottom:9px}
+#root .mde-ad-chip{display:flex;align-items:center;gap:5px;border:0;border-radius:50px;min-height:32px;padding:4px 8px;background:var(--ad-field);font-size:11px;font-weight:750;color:var(--ad-ink);cursor:pointer}
+#root .mde-ad-chip[aria-pressed=true]{background:#292a30;color:#fff}
+#root .mde-ad-list{display:grid;gap:6px}
+#root .mde-ad-doc{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 11px;padding:7px 8px;border-radius:9px;background:var(--ad-field)}
+#root .mde-ad-doc-open{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:8px;min-width:0;text-align:left;border:0;background:none;color:var(--ad-ink);font-size:13px;cursor:pointer;padding:0}
+#root .mde-ad-doc-open strong,#root .mde-ad-doc-open small{display:block;overflow-wrap:anywhere}
+#root .mde-ad-doc-open small,#root .mde-ad-pay-entry small{color:var(--ad-muted);font-size:10px}
+#root .mde-ad-list-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#ebe2eb;color:#85225d}
+#root .mde-ad-doc-value{display:grid;justify-items:end;gap:4px;font-size:12px}
+#root .mde-ad .mde-ad-status{display:inline-block;width:max-content;max-width:100%;padding:3px 7px;border:0;border-radius:99px;background:#e3e4e8;color:#444650;font:750 10px/1.15 system-ui}
+#root .mde-ad button.mde-ad-status{cursor:pointer;min-height:25px}
+#root .mde-ad-status:is([data-tone=sent],[data-tone=dihantar],[data-tone=staff]){background:#e4edf9;color:#244e83}
+#root .mde-ad-status[data-tone=selesai]{background:#dceee2;color:#17653c}
+#root .mde-ad-status[data-tone=tertunggak]{background:#f9ebd2;color:#7e4d0b}
+#root .mde-ad-status[data-tone=dibatalkan]{background:#f8e1e6;color:#9b2034}
+#root .mde-ad-status[data-tone=parttime]{background:#ebe2f6;color:#5d3889}
+#root .mde-ad .mde-ad-icon-btn{min-width:34px;padding:5px}
+#root .mde-ad .mde-ad-icon-btn.danger{color:#a32736}
+#root .mde-ad-empty{margin:0;padding:12px;border-radius:9px;background:var(--ad-field);font-size:12px;color:var(--ad-muted)}
+#root .mde-ad-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#root .mde-ad-kpi.pay-total{background:#f4e3ef;color:var(--ad-accent)}
+#root .mde-ad-kpi span{display:block;font-size:11px;font-weight:750;margin-bottom:4px}
+#root .mde-ad-kpi b{display:block;font-size:clamp(15px,2.4vw,24px);letter-spacing:-.02em;overflow-wrap:anywhere}
+#root .mde-ad-pay-filters{display:grid;grid-template-columns:minmax(130px,1.25fr) repeat(4,minmax(95px,1fr)) auto;align-items:end;gap:6px 8px}
+#root .mde-ad-pay-filters label{display:grid;min-width:0;gap:4px;color:var(--ad-muted);font-size:11px;font-weight:750}
+#root .mde-ad-filter-status{grid-column:1/-1;color:#a32736;font-size:11px}
+#root .mde-ad-filter-status:empty{display:none}
+#root .mde-ad-pay-table{overflow:auto;overscroll-behavior-inline:contain;background:var(--ad-field);border-radius:9px;max-height:510px}
+#root .mde-ad-pay-table table{margin:0;min-width:780px}
+#root .mde-ad-pay-table th,#root .mde-ad-pay-table td{font-size:12px;padding:7px}
+#root .mde-ad-pay-table thead th{position:sticky;top:0;background:#eef0f2}
+#root .mde-ad-pay-table :is(th,td):nth-child(n+4):nth-child(-n+7){text-align:right;white-space:nowrap}
+#root .mde-ad-pay-table .mde-ad-actions{flex-wrap:nowrap}
+#root .mde-ad-pay-mobile{display:none}
+#root[data-mde-route="dokumen"] .dok-card{background:#e4e5e8;border-color:transparent;box-shadow:none}
+#root[data-mde-route="dokumen"] .dok-input{background:#f7f7f9;border-color:#d7d9e0}
+@media(max-width:900px){
+  #root .mde-ad-pay-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  #root .mde-ad-pay-table{display:none}
+  #root .mde-ad-pay-mobile{display:grid;gap:6px}
+  #root .mde-ad-pay-entry{border-radius:9px;background:var(--ad-field);padding:7px 8px}
+  #root .mde-ad-pay-entry summary{display:grid;grid-template-columns:minmax(0,1fr) auto 15px;align-items:center;gap:5px 8px;cursor:pointer;list-style:none}
+  #root .mde-ad-pay-entry summary::-webkit-details-marker{display:none}
+  #root .mde-ad-pay-entry summary>span:first-child{overflow-wrap:anywhere}
+  #root .mde-ad-pay-entry summary>span:nth-child(2){display:grid;justify-items:end;gap:3px;text-align:right}
+  #root .mde-ad-pay-entry summary strong,#root .mde-ad-pay-entry summary small{display:block}
+  #root .mde-ad-pay-entry summary strong{font-size:13px}
+  #root .mde-ad-pay-entry summary b{font-size:12px}
+  #root .mde-ad-pay-entry[open] summary svg{transform:rotate(90deg)}
+  #root .mde-ad-pay-expand{border-top:1px solid var(--ad-line);margin-top:7px;padding-top:6px}
+  #root .mde-ad-pay-expand dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 6px;font-size:11px}
+  #root .mde-ad-pay-expand dl>div{overflow-wrap:anywhere}
+  #root .mde-ad-pay-expand dt{color:var(--ad-muted)}
+  #root .mde-ad-pay-expand dd{margin:2px 0 0;font-weight:750}
+}
+@media(max-width:540px){
+  #gajiModal .modal-box{max-height:calc(100dvh - 24px)!important;padding:16px!important}
+  #gajiModal :is(input,select,textarea){font-size:16px!important;max-width:100%;min-width:0}
+  #root .mde-ad-type-grid,#root .mde-ad-kpis,#root .mde-ad-pay-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #root .mde-ad-pay-filters>label:first-child,#root .mde-ad-pay-filters>.mde-ad-actions{grid-column:1/-1}
+  #root .mde-ad :is(select,input){font-size:16px;min-height:44px}
+  #root .mde-ad-doc{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+  #root .mde-ad-doc-open{grid-template-columns:minmax(0,1fr)}
+  #root .mde-ad-doc-open .mde-ad-list-icon{display:none}
+  #root .mde-ad-doc-value{font-size:11px}
+}
+</style>
 <script>
 // ================================================================
 //  BACKEND API CONFIG & CLOUD SYNC (self-hosted on Hostinger)
@@ -6998,68 +7089,66 @@ window.confirmDocType = function(type) {
 // ================================================================
 //  RENDER DOCUMENTS
 // ================================================================
+const mdeAdL=(en,bm)=>mdeFinanceLang==='en'?en:bm;
+const mdeAdEsc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mdeAdMoney=x=>new Intl.NumberFormat('en-MY',{style:'currency',currency:'MYR',currencyDisplay:'narrowSymbol'}).format(Number(x)||0).replace(/^MYR\s*/,'RM');
+const mdeAdIcons={
+  doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6m-6 4h6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="m4 16 11-11 4 4L8 20H4zm9-9 4 4"/>',
+  remove:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/>',
+  print:'<path d="M7 8V4h10v4M7 16H4V9h16v7h-3M7 13h10v7H7z"/>',
+  arrow:'<path d="m9 6 6 6-6 6"/>',
+  download:'<path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/>'
+};
+const mdeAdSvg=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">${mdeAdIcons[k]||mdeAdIcons.doc}</svg>`;
+let mdeDocQuery='';
+function mdeAdminDocChange(k,v){
+  if(k==='type'&&Object.hasOwn(DOK_TYPES,v)){dokActiveType=v;dokStatusFilter='all';}
+  else if(k==='status'&&(v==='all'||Object.hasOwn(DOC_STATUSES,v)))dokStatusFilter=v;
+  else if(k==='search')mdeDocQuery=String(v||'').trim();
+  else return;
+  render();
+}
+function mdeAdminRecordAction(kind,key){
+  const row=(kind.startsWith('doc')?docs:gajiList).find(r=>String(r.id)===String(key));
+  if(!row)return;
+  const actions={docEdit:editDoc,docStatus:cycleDocStatus,docRemove:deleteDoc,payEdit:gajiEdit,payPrint:printSlipGaji,payRemove:gajiDel};
+  actions[kind]?.(row.id);
+}
 function renderDocuments() {
-  if (dokEditId !== null) return renderDocForm();
-  const typeKeys = Object.keys(DOK_TYPES);
-
-  // Tabs by type
-  const typeTabs = typeKeys.map(k => {
-    const cnt = docs.filter(d=>d.type===k).length;
-    return `<button class="dok-tab${dokActiveType===k?' on':''}" onclick="setDokType('${k}')">
-      ${DOK_TYPES[k].icon} ${DOK_TYPES[k].lbl}
-      ${cnt?`<span style="background:${dokActiveType===k?'var(--p)':'var(--border)'};color:${dokActiveType===k?'#fff':'var(--t2)'};font-size:9px;font-weight:900;padding:1px 6px;border-radius:var(--r-full);margin-left:3px">${cnt}</span>`:''}
-    </button>`;
+  if(dokEditId!==null)return renderDocForm();
+  const l=mdeAdL,h=mdeAdEsc;
+  const types={sebutharga:l('Quotation','Sebut Harga'),invois:l('Invoice','Invois'),bilTunai:l('Cash Bill','Bil Tunai'),resit:l('Receipt','Resit')};
+  const labels={draf:l('Draft','Draf'),dihantar:l('Sent','Dihantar'),selesai:l('Completed','Selesai'),tertunggak:l('Overdue','Tertunggak'),dibatalkan:l('Cancelled','Dibatalkan')};
+  const typeDocs=docs.filter(d=>d.type===dokActiveType);
+  const statusOf=d=>Object.hasOwn(DOC_STATUSES,d.status)?d.status:'draf';
+  const filterText=mdeDocQuery.toLocaleLowerCase();
+  const filtered=typeDocs.filter(d=>(dokStatusFilter==='all'||statusOf(d)===dokStatusFilter)&&(!filterText||[d.num,d.recipient,d.subject].some(v=>String(v||'').toLocaleLowerCase().includes(filterText)))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const chip=(key,v,count)=>`<button type="button" class="mde-ad-chip" data-state="${key}" aria-pressed="${dokStatusFilter===key}" onclick="mdeAdminDocChange('status',this.dataset.state)">${v}<b>${count}</b></button>`;
+  const statusChips=chip('all',l('All','Semua'),typeDocs.length)+Object.entries(labels).map(([k,v])=>chip(k,v,typeDocs.filter(d=>statusOf(d)===k).length)).join('');
+  const forms=Object.entries(types).map(([k,v])=>`<button type="button" class="mde-ad-choice" data-type="${k}" aria-pressed="${dokActiveType===k}" onclick="mdeAdminDocChange('type',this.dataset.type)">${mdeAdSvg('doc')} <span>${v}</span><b>${docs.filter(d=>d.type===k).length}</b></button>`).join('');
+  const rows=filtered.map(d=>{
+    const status=statusOf(d),record=h(d.id);
+    return `<article class="mde-ad-doc">
+      <button type="button" class="mde-ad-doc-open" data-key="${record}" onclick="mdeAdminRecordAction('docEdit',this.dataset.key)">
+        <span class="mde-ad-list-icon">${mdeAdSvg('doc')}</span>
+        <span><small>${h(d.num)}${d.date?' · '+h(d.date):''}</small><strong>${h(d.recipient||l('No recipient','Tiada penerima'))}</strong>${d.subject?`<small>${h(d.subject)}</small>`:''}</span>
+      </button>
+      <div class="mde-ad-doc-value"><b>${mdeAdMoney(calcItems(d.items||[],Number(d.taxPct)||0).total)}</b><button type="button" class="mde-ad-status" data-tone="${status}" data-key="${record}" onclick="mdeAdminRecordAction('docStatus',this.dataset.key)" title="${l('Change status','Tukar status')}">${labels[status]}</button></div>
+      <button type="button" class="mde-ad-icon-btn danger" aria-label="${l('Delete document','Padam dokumen')}" data-key="${record}" onclick="mdeAdminRecordAction('docRemove',this.dataset.key)">${mdeAdSvg('remove')}</button>
+    </article>`;
   }).join('');
-
-  // All docs of this type
-  const typeDocs = docs.filter(d => d.type === dokActiveType);
-
-  // Status summary
-  const statusSummary = Object.entries(DOC_STATUSES).map(([k,s])=>{
-    const cnt = typeDocs.filter(d=>(d.status||'draf')===k).length;
-    return `<div class="doc-sum-pill"><div class="dsp-val" style="color:${{'selesai':'var(--green)','tertunggak':'var(--amber)','dibatalkan':'var(--red)','dihantar':'#2563eb'}[k]||'var(--t2)'}">${cnt}</div><div class="dsp-lbl">${s.icon} ${s.lbl}</div></div>`;
-  }).join('');
-
-  // Status filter buttons
-  const statusFilters = `<button class="sf-btn${dokStatusFilter==='all'?' on':''}" onclick="setDokStatusFilter('all')">Semua <span class="sf-count" style="${dokStatusFilter==='all'?'':'background:var(--border);color:var(--t2)'}">${typeDocs.length}</span></button>`
-    + Object.entries(DOC_STATUSES).map(([k,s])=>{
-      const cnt=typeDocs.filter(d=>(d.status||'draf')===k).length;
-      if(!cnt) return '';
-      return `<button class="sf-btn${dokStatusFilter===k?' on':''}" onclick="setDokStatusFilter('${k}')">${s.icon} ${s.lbl} <span class="sf-count" style="${dokStatusFilter===k?'':'background:var(--border);color:var(--t2)'}">${cnt}</span></button>`;
-    }).join('');
-
-  // Filter by status
-  const filtered = typeDocs
-    .filter(d => dokStatusFilter==='all' || (d.status||'draf')===dokStatusFilter)
-    .sort((a,b) => new Date(b.date) - new Date(a.date));
-
-  const listHtml = filtered.length ? filtered.map(d => {
-    const t = DOK_TYPES[d.type];
-    const calc = calcItems(d.items||[], d.taxPct||0);
-    const st = DOC_STATUSES[d.status||'draf'] || DOC_STATUSES.draf;
-    return `<div class="dok-list-item-v2" onclick="editDoc('${d.id}')">
-      <div class="dli-status-bar" style="background:${st.bar}"></div>
-      <div class="dli-body">
-        <div class="dli-row1">
-          <span style="font-size:13px">${t.icon}</span>
-          <span style="font-size:12px;font-weight:800;color:var(--p)">${d.num}</span>
-          <button class="doc-status ${st.cls}" onclick="event.stopPropagation();cycleDocStatus('${d.id}')" title="Klik untuk tukar status">${st.icon} ${st.lbl}</button>
-        </div>
-        <div style="font-size:15px;font-weight:900;color:var(--t1);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${d.recipient||'(Tiada nama)'}</div>
-        <div style="font-size:11px;color:var(--t3);font-weight:600">${d.date}${d.subject?' · '+d.subject.slice(0,32):''}</div>
-      </div>
-      <div class="dli-actions">
-        <div style="font-size:15px;font-weight:900;color:var(--t1);white-space:nowrap">${fmtFull(calc.total)}</div>
-        <button class="act-ico-btn aib-del" style="width:30px;height:30px;font-size:12px" onclick="event.stopPropagation();deleteDoc('${d.id}')">🗑️</button>
-      </div>
-    </div>`;
-  }).join('') : `<div class="dok-empty"><div class="dok-empty-ico">${dokStatusFilter!=='all'?DOC_STATUSES[dokStatusFilter]?.icon:DOK_TYPES[dokActiveType].icon}</div><div style="font-size:14px;font-weight:700">Tiada dokumen ${dokStatusFilter!=='all'?DOC_STATUSES[dokStatusFilter]?.lbl:DOK_TYPES[dokActiveType].lbl}</div><div style="font-size:12px;margin-top:6px;color:var(--t3)">${dokStatusFilter!=='all'?'Cuba tukar filter status':'Klik + untuk buat baru'}</div></div>`;
-
-  return `<div class="top-bar" style="position:sticky;top:0;z-index:40"><div class="tb-row1"><div style="font-size:15px;font-weight:900" data-mde-legacy-page-title>📄 Dokumen</div><button class="btn btn-p sm" onclick="newDoc()">+ Baru</button></div></div>
-    <div class="dok-tabs">${typeTabs}</div>
-    <div class="doc-summary-row" style="padding-top:4px">${statusSummary}</div>
-    <div class="status-filter-row">${statusFilters}</div>
-    <div style="padding:0 12px 100px">${listHtml}</div>`;
+  return `<section class="fin-wrap mde-ad">
+    <div class="mde-ad-hero"><div><strong>${l('Document workspace','Pengurusan dokumen')}</strong><small>${l('Quotations, invoices, cash bills and receipts','Sebut harga, invois, bil tunai dan resit')}</small></div><button type="button" class="mde-ad-primary" onclick="newDoc()">${mdeAdSvg('plus')}${l('New document','Dokumen baharu')}</button></div>
+    <section class="mde-ad-panel"><div class="mde-ad-type-grid" role="group" aria-label="${l('Document type','Jenis dokumen')}">${forms}</div></section>
+    <section class="mde-ad-panel" aria-label="${l('Document records','Rekod dokumen')}">
+      <div class="mde-ad-panel-head"><h2>${types[dokActiveType]||l('Documents','Dokumen')}</h2><span>${filtered.length} ${l('records','rekod')}</span></div>
+      <form class="mde-ad-search" onsubmit="event.preventDefault();mdeAdminDocChange('search',this.elements.query.value)"><input name="query" type="search" value="${h(mdeDocQuery)}" aria-label="${l('Search documents','Cari dokumen')}" placeholder="${l('Document number, recipient or subject','No. dokumen, penerima atau subjek')}"><button type="submit">${l('Search','Cari')}</button>${mdeDocQuery?`<button type="button" onclick="mdeAdminDocChange('search','')">${l('Clear','Kosongkan')}</button>`:''}</form>
+      <div class="mde-ad-chips" role="group" aria-label="${l('Document status','Status dokumen')}">${statusChips}</div>
+      <div class="mde-ad-list">${rows||`<p class="mde-ad-empty">${l('No documents match these filters.','Tiada dokumen sepadan dengan penapis ini.')}</p>`}</div>
+    </section>
+  </section>`;
 }
 
 window.setDokStatusFilter = f => { dokStatusFilter=f; render(); };
@@ -8563,107 +8652,50 @@ document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if
 // ================================================================
 function fmtRM(n){ return 'RM '+parseFloat(n||0).toFixed(2); }
 
+function mdePayrollFilterForm(form){
+  const d=new FormData(form),from=String(d.get('from')||''),to=String(d.get('to')||'');
+  const note=form.querySelector('[role=status]');
+  if(from&&to&&from>to){note.textContent=mdeAdL('The start date must be on or before the end date.','Tarikh mula mesti pada atau sebelum tarikh akhir.');return;}
+  gajiFilter={type:String(d.get('type')||'all'),month:String(d.get('month')||''),from,to,search:String(d.get('search')||'').trim()};
+  render();
+}
 function renderGaji(){
-  var monthLabels={'01':'Jan','02':'Feb','03':'Mac','04':'Apr','05':'Mei','06':'Jun','07':'Jul','08':'Ogo','09':'Sep','10':'Okt','11':'Nov','12':'Dis'};
-  var allMonths=[...new Set(gajiList.map(function(g){return g.date.slice(0,7);}) )].sort().reverse();
-
-  var filtered=gajiList.filter(function(g){
-    if(gajiFilter.type!=='all'&&g.type!==gajiFilter.type)return false;
-    if(gajiFilter.month&&!g.date.startsWith(gajiFilter.month))return false;
-    if(gajiFilter.search){var s=gajiFilter.search.toLowerCase();if(!g.name.toLowerCase().includes(s)&&!(g.notes||'').toLowerCase().includes(s))return false;}
-    if(gajiFilter.from&&g.date<gajiFilter.from)return false;
-    if(gajiFilter.to&&g.date>gajiFilter.to)return false;
-    return true;
-  }).sort(function(a,b){return b.date.localeCompare(a.date);});
-
-  var totAll   = filtered.reduce(function(s,g){return s+g.total;},0);
-  var totStaff = filtered.filter(function(g){return g.type==='staff';}).reduce(function(s,g){return s+g.total;},0);
-  var totPT    = filtered.filter(function(g){return g.type==='parttime';}).reduce(function(s,g){return s+g.total;},0);
-
-  var monthPillsHtml = allMonths.slice(0,12).map(function(m){
-    var parts=m.split('-'), lbl=(monthLabels[parts[1]]||parts[1])+' '+parts[0];
-    var isOn = gajiFilter.month===m;
-    return '<button class="gm-pill'+(isOn?' on':'')+'" onclick="toggleGajiMonth(\''+m+'\')">'+lbl+'</button>';
-  }).join('');
-
-  var rows = filtered.length ? filtered.map(function(g){
-    var badge = g.type==='staff'
-      ? '<span class="badge-staff">Staff</span>'
-      : '<span class="badge-pt">Part Time</span>';
-    return '<tr>'
-      +'<td style="font-size:12px;color:var(--t2);white-space:nowrap">'+g.date+'</td>'
-      +'<td style="font-weight:700">'+g.name+'</td>'
-      +'<td>'+badge+'</td>'
-      +'<td class="num">RM '+(g.basic||0).toFixed(2)+'</td>'
-      +'<td class="num">RM '+(g.incentive||0).toFixed(2)+'</td>'
-      +'<td class="num">RM '+(g.parking||0).toFixed(2)+'</td>'
-      +'<td class="num" style="color:var(--blue);font-weight:900">RM '+g.total.toFixed(2)+'</td>'
-      +'<td style="font-size:11px;color:var(--t2);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(g.notes||'—')+'</td>'
-      +'<td style="font-size:11px">'+(g.createdBy||'—')+'</td>'
-      +'<td><div style="display:flex;gap:5px;justify-content:flex-end">'
-      +'<button class="gaji-btn gaji-btn-slip" onclick="printSlipGaji(\''+g.id+'\')" title="Print Slip Gaji">🖨️</button>'
-      +'<button class="gaji-btn gaji-btn-edit" onclick="gajiEdit(\''+g.id+'\')" title="Edit">✏️</button>'
-      +'<button class="gaji-btn gaji-btn-del" onclick="gajiDel(\''+g.id+'\')" title="Padam">🗑️</button>'
-      +'</div></td>'
-      +'</tr>';
-  }).join('') : '<tr><td colspan="10"><div class="gaji-empty"><div class="gaji-empty-ico">📭</div><div class="gaji-empty-txt">Tiada rekod gaji</div></div></td></tr>';
-
-  var totalRow = filtered.length
-    ? '<tr style="background:#f9fafb;font-weight:900"><td colspan="3" style="font-size:12px;color:var(--t2);padding:10px 12px">JUMLAH ('+filtered.length+' rekod)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num" style="color:var(--blue);font-size:14px">RM '+totAll.toFixed(2)+'</td><td colspan="3"></td></tr>'
-    : '';
-
-  var activeType = gajiFilter.type;
-  var html = ''
-   +'<div class="top-bar" style="position:sticky;top:0;z-index:40"><div class="tb-row1"><div style="font-size:15px;font-weight:900" data-mde-legacy-page-title>💼 Rekod Gaji</div><button class="btn btn-p sm" onclick="gajiNew()">＋ Rekod Gaji</button></div></div>'
-   +'<div style="padding-bottom:80px">'
-   // Summary
-   +'<div class="gaji-summary">'
-   +'<div class="gss"><div class="gss-v" style="color:var(--blue)">RM '+totAll.toFixed(2)+'</div><div class="gss-l">Jumlah</div></div>'
-   +'<div class="gss"><div class="gss-v" style="color:#1d4ed8">RM '+totStaff.toFixed(2)+'</div><div class="gss-l">Staff</div></div>'
-   +'<div class="gss"><div class="gss-v" style="color:#7c3aed">RM '+totPT.toFixed(2)+'</div><div class="gss-l">Part Time</div></div>'
-   +'<div class="gss"><div class="gss-v">'+filtered.length+'</div><div class="gss-l">Rekod</div></div>'
-   +'</div>'
-   // Type filter
-   +'<div class="gaji-type-tabs" style="padding-top:10px">'
-   +'<button class="gtt'+(activeType==='all'?' on':'')+'" onclick="setGajiFilter(\'type\',\'all\')">Semua</button>'
-   +'<button class="gtt'+(activeType==='staff'?' on-green':'')+'" onclick="setGajiFilter(\'type\',\'staff\')">👔 Staff</button>'
-   +'<button class="gtt'+(activeType==='parttime'?' on-pu':'')+'" onclick="setGajiFilter(\'type\',\'parttime\')">⏰ Part Time</button>'
-   +'</div>'
-   // Month pills
-   +(monthPillsHtml ? '<div class="gaji-month-row">'+monthPillsHtml+'</div>' : '')
-   // Filter bar
-   +'<div style="padding:0 14px 12px">'
-   +'<div style="background:var(--card);border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh-sm);border:1px solid var(--border)">'
-   +'<div class="mde-gaji-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end">'
-   +'<div><div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:4px">Carian</div>'
-   +'<input class="inp" id="gajiSearch" placeholder="nama / catatan..." value="'+(gajiFilter.search||'')+'" oninput="gajiFilter.search=this.value" onkeypress="if(event.key===\'Enter\')render()" style="width:100%"></div>'
-   +'<div><div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:4px">Dari</div>'
-   +'<input type="date" class="inp" id="gajiFrom" value="'+(gajiFilter.from||'')+'" onchange="setGajiFilter(\'from\',this.value)" style="width:100%"></div>'
-   +'<div><div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:4px">Hingga</div>'
-   +'<input type="date" class="inp" id="gajiTo" value="'+(gajiFilter.to||'')+'" onchange="setGajiFilter(\'to\',this.value)" style="width:100%"></div>'
-   +'<div style="display:flex;gap:6px">'
-   +'<button class="btn btn-p sm" onclick="render()">🔍</button>'
-   +'<button class="btn sm" onclick="resetGajiFilter()" title="Reset">✕</button>'
-   +'</div></div></div></div>'
-   // Table
-   +'<div class="gaji-tbl-wrap">'
-   +'<div style="background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)">'
-   +'<table class="gaji-tbl"><thead><tr>'
-   +'<th>Tarikh</th><th>Nama</th><th>Jenis</th>'
-   +'<th style="text-align:right">Gaji Asas</th><th style="text-align:right">Insentif</th><th style="text-align:right">Elaun Parking</th>'
-   +'<th style="text-align:right">Jumlah</th><th>Catatan</th><th>Dibuat Oleh</th><th>Tindakan</th>'
-   +'</tr></thead><tbody>'+rows+totalRow+'</tbody></table>'
-   +'</div></div>'
-   // Footer
-   +'<div class="gaji-footer">'
-   +'<div style="font-size:12px;color:var(--t2)">'+filtered.length+' rekod'+(gajiFilter.month?' &middot; '+gajiFilter.month:'')+'</div>'
-   +'<div style="display:flex;gap:8px">'
-   +'<button class="btn sm" onclick="gajiExportCSV()">⬇ CSV</button>'
-   +'<button class="btn sm" onclick="gajiExportPrint()">🖨 Print</button>'
-   +'</div></div>'
-   +'</div>';
-
-  return html;
+  const l=mdeAdL,h=mdeAdEsc,m=mdeAdMoney;
+  const months=[...new Set(gajiList.map(g=>String(g.date||'').slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
+  const monthName=y=>new Intl.DateTimeFormat(mdeFinanceLang==='en'?'en-MY':'ms-MY',{year:'numeric',month:'short',timeZone:'UTC'}).format(new Date(y+'-01T00:00:00Z'));
+  const search=String(gajiFilter.search||'').toLowerCase();
+  const filtered=gajiList.filter(g=>{
+    const date=String(g.date||'');
+    return (gajiFilter.type==='all'||gajiFilter.type===g.type)&&(!gajiFilter.month||date.startsWith(gajiFilter.month))&&(!gajiFilter.from||date>=gajiFilter.from)&&(!gajiFilter.to||date<=gajiFilter.to)&&(!search||[g.name,g.notes].some(v=>String(v||'').toLowerCase().includes(search)));
+  }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const sum=list=>list.reduce((t,g)=>t+(Number(g.total)||0),0);
+  const categories={all:l('All types','Semua jenis'),staff:l('Staff','Staf'),parttime:l('Part-time','Sambilan')};
+  const option=(v,text,selected)=>`<option value="${v}"${v===selected?' selected':''}>${text}</option>`;
+  const summary=(label,value,cls='')=>`<div class="mde-ad-kpi ${cls}"><span>${label}</span><b>${value}</b></div>`;
+  const fields=[l('Date','Tarikh'),l('Name','Nama'),l('Type','Jenis'),l('Basic pay','Gaji asas'),l('Incentive','Insentif'),l('Parking','Parkir'),l('Total','Jumlah'),l('Notes','Catatan'),l('Recorded by','Direkod oleh'),l('Actions','Tindakan')];
+  const actions=g=>`<div class="mde-ad-actions">${[['payPrint','print',l('Print payslip','Cetak slip gaji')],['payEdit','edit',l('Edit payroll record','Sunting rekod gaji')],['payRemove','remove',l('Delete payroll record','Padam rekod gaji')]].map(([act,ico,label])=>`<button type="button" class="mde-ad-icon-btn${act==='payRemove'?' danger':''}" aria-label="${label}" title="${label}" data-key="${h(g.id)}" data-action="${act}" onclick="mdeAdminRecordAction(this.dataset.action,this.dataset.key)">${mdeAdSvg(ico)}</button>`).join('')}</div>`;
+  const typeBadge=g=>`<span class="mde-ad-status" data-tone="${g.type==='staff'?'staff':'parttime'}">${categories[g.type]||h(g.type||'—')}</span>`;
+  const rows=filtered.map(g=>`<tr><td>${h(g.date||'—')}</td><th scope="row">${h(g.name||'—')}</th><td>${typeBadge(g)}</td><td>${m(g.basic)}</td><td>${m(g.incentive)}</td><td>${m(g.parking)}</td><td><b>${m(g.total)}</b></td><td>${h(g.notes||'—')}</td><td>${h(g.createdBy||'—')}</td><td>${actions(g)}</td></tr>`).join('');
+  const mobile=filtered.map(g=>`<details class="mde-ad-pay-entry"><summary><span><small>${h(g.date||'—')}</small><strong>${h(g.name||'—')}</strong></span><span>${typeBadge(g)}<b>${m(g.total)}</b></span>${mdeAdSvg('arrow')}</summary><div class="mde-ad-pay-expand"><dl>${[[fields[3],m(g.basic)],[fields[4],m(g.incentive)],[fields[5],m(g.parking)],[fields[7],h(g.notes||'—')],[fields[8],h(g.createdBy||'—')]].map(([lab,v])=>`<div><dt>${lab}</dt><dd>${v}</dd></div>`).join('')}</dl>${actions(g)}</div></details>`).join('');
+  return `<section class="fin-wrap mde-ad mde-pay">
+    <div class="mde-ad-hero"><div><strong>${l('Staff and part-time payroll','Gaji staf dan sambilan')}</strong><small>${l('Payroll history and payslips','Sejarah gaji dan slip gaji')}</small></div><button type="button" class="mde-ad-primary" onclick="gajiNew()">${mdeAdSvg('plus')}${l('New payroll record','Rekod gaji baharu')}</button></div>
+    <div class="mde-ad-kpis">${summary(l('Total payroll','Jumlah gaji'),m(sum(filtered)),'pay-total')}${summary(categories.staff,m(sum(filtered.filter(g=>g.type==='staff'))))}${summary(categories.parttime,m(sum(filtered.filter(g=>g.type==='parttime'))))}${summary(l('Records','Rekod'),filtered.length.toLocaleString())}</div>
+    <section class="mde-ad-panel"><div class="mde-ad-panel-head"><h2>${l('Filter payroll','Tapis rekod gaji')}</h2></div>
+      <form class="mde-ad-pay-filters" onsubmit="event.preventDefault();mdePayrollFilterForm(this)">
+        <label>${l('Search','Carian')}<input type="search" name="search" value="${h(gajiFilter.search)}" placeholder="${l('Name or notes','Nama atau catatan')}"></label>
+        <label>${l('Type','Jenis')}<select name="type">${Object.entries(categories).map(([k,v])=>option(k,v,gajiFilter.type)).join('')}</select></label>
+        <label>${l('Month','Bulan')}<select name="month">${option('',l('All months','Semua bulan'),gajiFilter.month)}${months.map(k=>option(k,monthName(k),gajiFilter.month)).join('')}</select></label>
+        <label>${l('From','Dari')}<input type="date" name="from" value="${h(gajiFilter.from)}"></label>
+        <label>${l('To','Hingga')}<input type="date" name="to" value="${h(gajiFilter.to)}"></label>
+        <div class="mde-ad-actions"><button type="submit">${l('Apply','Tapis')}</button><button type="button" onclick="resetGajiFilter()">${l('Reset','Set semula')}</button></div>
+        <span role="status" class="mde-ad-filter-status"></span>
+      </form>
+    </section>
+    <section class="mde-ad-panel">
+      <div class="mde-ad-panel-head"><h2>${l('Payroll list','Senarai rekod gaji')}</h2><div class="mde-ad-actions"><button type="button" onclick="gajiExportCSV()" title="${l('Export all payroll records','Eksport semua rekod gaji')}">${mdeAdSvg('download')} ${l('CSV (all)','CSV (semua)')}</button><button type="button" onclick="gajiExportPrint()" title="${l('Print all payroll records','Cetak semua rekod gaji')}">${mdeAdSvg('print')} ${l('Print all','Cetak semua')}</button></div></div>
+      ${filtered.length?`<div class="mde-ad-pay-table" tabindex="0" role="region" aria-label="${l('Payroll table','Jadual gaji')}"><table class="fin-tbl"><thead><tr>${fields.map(k=>`<th scope="col">${k}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><div class="mde-ad-pay-mobile">${mobile}</div>`:`<p class="mde-ad-empty">${l('No payroll records match these filters.','Tiada rekod gaji sepadan dengan penapis ini.')}</p>`}
+    </section>
+  </section>`;
 }
 
 window.setGajiFilter   = function(k,v){ gajiFilter[k]=v; render(); };
@@ -14626,6 +14658,7 @@ function setMdeFinanceLang(lang,trigger){
  mdeFinanceLang=lang;
  try{localStorage.setItem('_mde_finance_lang',lang);}catch(e){}
  if(old!==lang&&['sst_report','calendar','ops','ps_overlay','analytic'].includes(activeTab))render();
+ if(old!==lang&&(activeTab==='gaji'||(activeTab==='dokumen'&&dokEditId===null)))render();
  if(old!==lang&&activeTab==='ps_booking'){
    if(ps_av==='panel')psRPanel();
    if(ps_av==='booking')psRBook();
