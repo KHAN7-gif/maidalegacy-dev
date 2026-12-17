@@ -6054,15 +6054,40 @@ function exportAllJSON() {
   );
 }
 
+async function importBackupV41(backup) {
+  const call = async token => {
+    const reply=await fetch(_apiUrl('_backup_merge_v41'),{
+      method:'POST',headers:_apiHeaders({'Content-Type':'application/json'}),
+      body:JSON.stringify({backup,token})
+    });
+    const result=await reply.json().catch(()=>({}));
+    if(!reply.ok || !result.stats) throw new Error(result.error||'Tidak dapat menghubungi MDE+ DEV.');
+    return result;
+  };
+  if(_dirtyTx.size || _deadTx.size || _metaDirty) throw new Error('Tunggu sehingga transaksi sedia ada selesai diselaraskan, kemudian cuba lagi.');
+  const preview=await call();
+  const a=preview.stats;
+  const changed=a.added+a.updated+a.settingsAdded;
+  const details=`Rekod baharu: ${a.added}\nRekod dikemas kini: ${a.updated}\nRekod sama: ${a.unchanged}\nRekod asal dikekalkan: ${a.protected}\nTetapan baharu: ${a.settingsAdded}`;
+  if(!changed){alert('Tiada perubahan diperlukan.\n\n'+details);return;}
+  if(!confirm('Pratonton import sandaran v4.1\n\n'+details+'\n\nTiada rekod akan dipadam. Teruskan import ke DEV?')) return;
+  if(_dirtyTx.size || _deadTx.size || _metaDirty) throw new Error('Ada perubahan yang belum diselaraskan. Cuba semula selepas simpanan selesai.');
+  await call(preview.token);
+  ['docs','modules','gaji','staff'].forEach(k=>localStorage.removeItem('_fb_fetch_ts_'+k));
+  try{await pullFromCloud();}catch(e){}
+  alert('Import disimpan ke MDE+ DEV.\n\n'+details);
+}
+
 function importJSON() {
   const inp = document.createElement('input');
   inp.type = 'file'; inp.accept = '.json';
   inp.onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader();
-    r.onload = ev => {
+    r.onload = async ev => {
       try {
-        const d = JSON.parse(ev.target.result);
+        const d = JSON.parse(String(ev.target.result).replace(/^\uFEFF/,''));
+        if(d?.version==='4.1'){await importBackupV41(d);return;}
 
         // ── Detect full v4.0 backup ─────────────────────────────
         if (d.version && (d.version==='4.0'||d.version==='3.0') && d.transactions && d.categories) {
@@ -6172,7 +6197,7 @@ function importJSON() {
           alert(`✅ Import JSON berjaya!\n${added} transaksi ditambah.`);
 
         } else {
-          alert('❌ Format JSON tidak dikenali.\nGuna fail backup MDE Finance Pro (v4.0 atau v3.0).');
+          alert('❌ Format JSON tidak dikenali.\nGuna fail backup MDE Finance Pro (v4.1, v4.0 atau v3.0).');
         }
       } catch(err) {
         alert('❌ Gagal import: ' + err.message);
@@ -7704,7 +7729,7 @@ function renderDataSettings(){
       <div class="menu-row" onclick="exportAllJSON()" style="background:linear-gradient(135deg,#fef3c7,#fff)"><div class="m-icon ci-or">🗄️</div><div style="flex:1"><div class="m-label">Export Backup Penuh</div><div style="font-size:11px;color:var(--t2)">Semua data + dokumen sistem</div></div><div class="m-arr">›</div></div>
       <div class="menu-row" onclick="backupIDB()"><div class="m-icon ci-te">💾</div><div class="m-label">Backup IndexedDB</div><div class="m-arr">›</div></div>
       <div class="menu-row" onclick="restoreIDB()"><div class="m-icon ci-in">🔄</div><div class="m-label">Pulihkan Sandaran</div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="importJSON()"><div class="m-icon ci-or">📂</div><div style="flex:1"><div class="m-label">Import / Restore JSON</div><div style="font-size:11px;color:var(--t2)">Backup v3.0 & v4.0</div></div><div class="m-arr">›</div></div>
+      <div class="menu-row" onclick="importJSON()"><div class="m-icon ci-or">📂</div><div style="flex:1"><div class="m-label">Import / Restore JSON</div><div style="font-size:11px;color:var(--t2)">Backup v3.0, v4.0 & v4.1</div></div><div class="m-arr">›</div></div>
     </div>
     <div class="sec-hdr"><span class="sec-title">📥 Import / Export</span></div>
     <div class="menu-card">

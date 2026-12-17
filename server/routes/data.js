@@ -9,6 +9,26 @@ const router = express.Router();
 
 router.get('/_ping', (req, res) => res.json({ ok: true, time: Date.now() }));
 
+// DEV only: dry-run, then merge against the locked authoritative records.
+router.post('/_backup_merge_v41', async (req,res) => {
+  let conn;
+  try {
+    const {backup,token}=req.body||{};
+    if(token!=null && (typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))) return res.status(400).json({error:'Pratonton tidak sah.'});
+    conn=await pool.getConnection();
+    await conn.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+    await conn.beginTransaction();
+    const result=await require('../backup-merge').prepare(conn,backup,token!=null,token);
+    await conn.commit();
+    res.json(result);
+  } catch(e) {
+    if(conn) await conn.rollback().catch(()=>{});
+    if(!e.status) console.error('[backup-merge]',e.code||e.name);
+    res.status(e.status||500).json({error:e.status?e.message:'Import tidak dapat disimpan. Cuba semula.'});
+  } finally { if(conn) conn.release(); }
+});
+
+
 router.all('*', async (req, res) => {
   const fullPath = req.path.replace(/^\/+/, '');
   const match = resolveNode(fullPath);
