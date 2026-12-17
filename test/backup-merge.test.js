@@ -73,3 +73,30 @@ test('file picker sends preview first, then confirmation token only on approval'
   approved=true;await choose();assert.equal(calls.length,3);assert.equal(calls[2].token,'abc');
   assert.match(notices.at(-1),/Import disimpan/);
 });
+
+test('re-keyed import avoids same content and holds ambiguous transactions for review',()=>{
+  const existing={...tx('legacy-a',25),desc:' Pendapatan  Harian ',notes:''};
+  const file=backup({transactions:[
+    {...tx('source-a',25),desc:'pendapatan harian'},
+    {...tx('source-b',25),desc:'other'},
+    {...tx('source-c',26),desc:'genuinely new'}
+  ],gajiList:[{id:'salary-a',txId:'source-a'},{id:'salary-b',txId:'source-b'}]});
+  const result=plan(file,{...empty,tx:[existing]});
+  assert.deepEqual(result.changes.tx.map(r=>r.id),['source-c']);
+  assert.deepEqual(result.changes.blobs.gaji.list,[{id:'salary-a',txId:'legacy-a'}]);
+  assert.deepEqual(result.overlap,{skipped:1,review:2,existingGroups:0});
+});
+test('already overlapping records are counted, never deleted or guessed',()=>{
+  const same=id=>({...tx(id,25),desc:'same'});
+  const file=backup({transactions:[same('file')]});
+  const result=plan(file,{...empty,tx:[same('dev1'),same('dev2')]});
+  assert.deepEqual(result.changes.tx,[]);
+  assert.deepEqual(result.overlap,{skipped:0,review:1,existingGroups:1});
+});
+
+test('does not overwrite a matching module record merely because its ID changed',()=>{
+  const file=backup({clients:[{id:'incoming',name:'A',tier:'B'}]});
+  const result=plan(file,{...empty,blobs:{modules:{clients:[{tier:'B',name:'A',id:'existing'}]}}});
+  assert.equal(result.overlap.skipped,1);
+  assert.deepEqual(result.changes.blobs,{});
+});

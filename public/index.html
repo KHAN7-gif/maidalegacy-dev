@@ -6068,7 +6068,9 @@ async function importBackupV41(backup) {
   const preview=await call();
   const a=preview.stats;
   const changed=a.added+a.updated+a.settingsAdded;
-  const details=`Rekod baharu: ${a.added}\nRekod dikemas kini: ${a.updated}\nRekod sama: ${a.unchanged}\nRekod asal dikekalkan: ${a.protected}\nTetapan baharu: ${a.settingsAdded}`;
+  const o=preview.overlap||{};
+  const overlapDetails=`\nPadanan ID lain dilangkau: ${o.skipped||0}\nPerlu semakan (tidak diimport): ${o.review||0}\nKumpulan serupa sedia ada: ${o.existingGroups||0}`;
+  const details=`Rekod baharu: ${a.added}\nRekod dikemas kini: ${a.updated}\nRekod sama: ${a.unchanged}\nRekod asal dikekalkan: ${a.protected}\nTetapan baharu: ${a.settingsAdded}`+overlapDetails;
   if(!changed){alert('Tiada perubahan diperlukan.\n\n'+details);return;}
   if(!confirm('Pratonton import sandaran v4.1\n\n'+details+'\n\nTiada rekod akan dipadam. Teruskan import ke DEV?')) return;
   if(_dirtyTx.size || _deadTx.size || _metaDirty) throw new Error('Ada perubahan yang belum diselaraskan. Cuba semula selepas simpanan selesai.');

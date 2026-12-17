@@ -40,16 +40,62 @@ function validate(d) {
   }
 }
 
+const normalized = v => String(v??'').normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase();
+const coreTxKey = r => JSON.stringify([String(r.date||''),normalized(r.type),Math.round(Number(r.amount)*100)]);
+const strictTxKey = r => JSON.stringify([coreTxKey(r),normalized(r.category),normalized(r.desc),normalized(r.notes)]);
+function rowKey(row){
+  if(Array.isArray(row))return JSON.stringify(row.map(rowKey));
+  if(object(row))return JSON.stringify(Object.keys(row).sort().map(k=>[k,rowKey(row[k])]));
+  return JSON.stringify(row);
+}
+function moduleKey(row){
+  const {id,_updatedAt,...details}=row;
+  return rowKey(details);
+}
+function grouped(rows,keyOf) {
+  const map=new Map();
+  for(const row of rows){
+    const k=keyOf(row);
+    if(!map.has(k))map.set(k,[]);
+    map.get(k).push(row);
+  }
+  return map;
+}
 function plan(d,state) {
   const stats = {added:0,updated:0,unchanged:0,protected:0,settingsAdded:0};
   const changes = {tx:[],syer:[],blobs:{}};
-  function merge(base, incoming, deleted=new Set(), staff=false) {
+  const overlap={skipped:0,review:0,existingGroups:0};
+  const txAliases=new Map(), txReview=new Set();
+  function merge(base, incoming, deleted=new Set(), staff=false, txMode=false) {
+    const byContent=grouped(base,txMode?strictTxKey:moduleKey);
+    const byCore=txMode?grouped(base,coreTxKey):null;
+    const seenExisting=new Set();
+    if(txMode){
+      for(const row of incoming||[]){
+        const key=strictTxKey(row);
+        if((byContent.get(key)||[]).length>1)seenExisting.add(key);
+      }
+      overlap.existingGroups=seenExisting.size;
+    }
     const next = [...base], deltas=[];
     const byId = new Map(next.map((r,i)=>[id(r).toLowerCase(),i]));
     for (const r of incoming||[]) {
       const key=id(r).toLowerCase(), idx=byId.get(key);
-      if (deleted.has(key)) {stats.protected++; continue;}
+      if (deleted.has(key)) {
+        if(txMode)txReview.add(key);
+        stats.protected++; continue;
+      }
       if (idx===undefined) {
+        const matches=byContent.get((txMode?strictTxKey:moduleKey)(r))||[];
+        if(matches.length===1){
+          if(txMode)txAliases.set(key,id(matches[0]));
+          overlap.skipped++; continue;
+        }
+        // Do not guess whether a second transaction really took place.
+        if(matches.length>1 || (txMode&&(byCore.get(coreTxKey(r))||[]).length)){
+          if(txMode)txReview.add(key);
+          overlap.review++; continue;
+        }
         const newRecord={...r,id:id(r)};
         byId.set(key,next.length); next.push(newRecord); deltas.push(newRecord); stats.added++; continue;
       }
@@ -65,11 +111,18 @@ function plan(d,state) {
     return {next,deltas};
   }
   const b=state.blobs, gaji=b.gaji||{}, meta=b.meta||{}, modules=b.modules||{};
-  changes.tx=merge(state.tx,d.transactions,state.deletedTx).deltas;
+  changes.tx=merge(state.tx,d.transactions,state.deletedTx,false,true).deltas;
+  function remapLinks(records){
+    return (records||[]).flatMap(r=>{
+      const key=String(r.txId??'').toLowerCase();
+      if(txReview.has(key)){overlap.review++;return [];}
+      return [txAliases.has(key)?{...r,txId:txAliases.get(key)}:r];
+    });
+  }
   const legacyHist=Array.isArray(gaji.syerHist)?gaji.syerHist:[];
   const realIds=new Set(state.syer.map(r=>id(r).toLowerCase()));
   const history = [...state.syer,...legacyHist.filter(r=>!realIds.has(id(r).toLowerCase()))];
-  changes.syer=merge(history,d.syerHistory,state.deletedSyer).deltas;
+  changes.syer=merge(history,remapLinks(d.syerHistory),state.deletedSyer).deltas;
   function patch(key,fields) {
     const old=b[key]||{};
     const next={...old,...fields};
@@ -86,7 +139,7 @@ function plan(d,state) {
     return result;
   }
   field('docs','docs',d.documents);
-  field('gaji','list',d.gajiList);
+  field('gaji','list',remapLinks(d.gajiList));
   field('staff','list',d.staff,true);
   field('modules','clients',d.clients);
   field('modules','stock',d.stock);
@@ -105,7 +158,7 @@ function plan(d,state) {
     const { _ts, ...cfg }=d.syerCfg;
     patch('syer_cfg',cfg);stats.settingsAdded++;
   }
-  return {stats,changes};
+  return {stats,changes,overlap};
 }
 
 async function prepare(conn,d,apply,token) {
@@ -127,7 +180,7 @@ async function prepare(conn,d,apply,token) {
     deletedSyer:new Set(syer.filter(r=>r.deleted_at).map(r=>r.id.toLowerCase()))
   });
   const digest=createHash('sha256').update(JSON.stringify([d,result])).digest('hex');
-  if(!apply) return {stats:result.stats,token:digest};
+  if(!apply) return {stats:result.stats,overlap:result.overlap,token:digest};
   if(token!==digest) throw Object.assign(new Error('Rekod telah berubah. Buka pratonton semula sebelum mengimport.'),{status:409});
   const now=Date.now();
   async function saveRows(cfg, rows){
@@ -148,6 +201,6 @@ async function prepare(conn,d,apply,token) {
     await conn.query('INSERT INTO kv_blobs (path,data,updated_at) VALUES (?,?,?) ON DUPLICATE KEY UPDATE data=VALUES(data),updated_at=VALUES(updated_at)',
       [key,JSON.stringify({...value,_ts:now}),now]);
   }
-  return {stats:result.stats,ok:true};
+  return {stats:result.stats,overlap:result.overlap,ok:true};
 }
 module.exports={validate,plan,prepare};
