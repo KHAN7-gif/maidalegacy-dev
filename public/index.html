@@ -4291,6 +4291,56 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
  #root[data-mde-route]>.mde-fin-scope .fin-title :is(.mde-fin-title-mobile,.mde-fin-title-desktop){color:#34373d}
 }
 </style>
+<style id="mde-ops-responsive">
+/* Scoped to Operations Dashboard and its import dialog. */
+#root .mde-op-station-head {gap:8px 12px}
+#root .mde-op-station-tools {display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:6px 8px;min-width:0}
+#root .mde-op-month-label {display:flex;align-items:center;gap:5px;min-width:0}
+#root .mde-op-control-caption {font-size:11px;font-weight:700;color:#525761;white-space:nowrap}
+#root .mde-op-station-tools .ops-msel {width:auto;min-width:0;min-height:34px}
+#root .mde-op-import {border:1px solid #d9b3ce;border-radius:10px;background:#fbf2f8;color:#7d235d;font:750 12px system-ui;min-height:34px;padding:6px 11px;white-space:nowrap}
+#root .mde-op-import:focus-visible,#root .mde-op-station-tools .ops-msel:focus-visible {outline:2px solid #93216a;outline-offset:2px}
+#root :is(.mde-op-type-inline,.mde-op-sync-inline) {display:none}
+#root .mde-op-unknown-note {color:#525761;font-size:11px;line-height:1.4;margin:0 0 7px}
+.mde-ps-csv-dialog {box-sizing:border-box;width:min(460px,calc(100% - 28px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - max(32px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 20px));margin:auto;padding:clamp(14px,4vw,20px);border:1px solid #dedce5;border-radius:16px;color:#27272a;background:#fff;overflow:auto;overscroll-behavior:contain}
+.mde-ps-csv-dialog::backdrop {background:#17151f75}
+.mde-ps-csv-dialog h2 {font-size:19px;margin:0 0 7px;letter-spacing:-.025em}
+.mde-ps-csv-dialog p {font-size:13px;line-height:1.45;margin:0 0 10px}
+.mde-ps-csv-dialog form {display:grid;gap:12px}
+.mde-ps-csv-dialog label {display:grid;gap:5px;font-size:13px;font-weight:700}
+.mde-ps-csv-dialog input {box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px;color:inherit}
+.mde-ps-csv-dialog input[type=password] {padding:8px 10px;border:1px solid #d3d4da;border-radius:9px}
+.mde-ps-csv-dialog input::file-selector-button {min-height:40px;border:1px solid #d9b3ce;border-radius:8px;background:#fbf2f8;color:#7d235d;padding:4px 9px;margin-right:8px;font-weight:700}
+.mde-ps-csv-dialog .ps-csv-status {white-space:pre-line;font-size:13px;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.mde-ps-csv-dialog .ps-csv-status:not(:empty) {background:#f4f3f6;border-radius:9px;padding:9px 10px}
+.mde-ps-csv-dialog .ps-csv-actions {display:flex;justify-content:flex-end;gap:8px}
+.mde-ps-csv-dialog .ps-csv-actions button {min-height:44px}
+@media(max-width:599px){
+  #root .mde-ops {padding-inline:clamp(8px,3vw,16px)}
+  #root .mde-op-stations {grid-row:1}
+  #root .mde-ops .mde-op-station-head {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:9px}
+  #root .mde-op-station-tools {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+  #root .mde-op-month-label {display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+  #root .mde-op-station-tools .ops-msel {width:100%;min-height:44px;font-size:16px;padding-inline:8px;text-overflow:ellipsis}
+  #root .mde-op-station-tools .mde-op-import {min-height:44px;font-size:13px;padding-inline:12px}
+  #root .mde-op-table table {width:100%;min-width:0;table-layout:fixed}
+  #root .mde-op-table :is(th,td) {padding:7px 4px;font-size:clamp(11px,3vw,13px);vertical-align:middle}
+  #root .mde-op-table :is(th,td):first-child {width:32%;padding-left:7px;overflow-wrap:anywhere}
+  #root .mde-op-table :is(th,td):nth-child(3) {width:19%;text-align:right}
+  #root .mde-op-table :is(th,td):nth-child(4) {width:17%;text-align:right}
+  #root .mde-op-table :is(th,td):last-child {width:32%;text-align:right;padding-right:7px;white-space:normal;overflow-wrap:anywhere}
+  #root .mde-op-table .mde-op-type-column {display:none}
+  #root .mde-op-table .mde-op-type-inline {display:table;margin-top:2px;padding:1px 4px;font-size:9px;line-height:1.25}
+  body:has(#root .mde-ops) #fb-sync-dot:not([hidden]) {display:none!important}
+  #root .mde-op-sync-inline {display:inline-flex;align-items:center;min-height:32px;gap:5px;padding:4px 8px;border:1px solid #d1d5db;border-radius:99px;background:#f7f7f9;font:700 11px system-ui;color:#444956}
+  #root .mde-op-head-actions {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .mde-ps-csv-dialog .ps-csv-actions button {flex:1}
+}
+@media(max-width:359px){
+  #root .mde-op-table :is(th,td) {padding-inline:3px}
+  #root .mde-op-table thead th {font-size:9px;letter-spacing:0}
+}
+</style>
 <script>
 // ================================================================
 //  BACKEND API CONFIG & CLOUD SYNC (self-hosted on Hostinger)
@@ -12995,6 +13045,8 @@ function showSyncStatus(state, msg){
       el.title='Data selamat di peranti. Tekan untuk cuba semula.';
     }
   }
+  const inlineOps=document.querySelector('#root .mde-op-sync-inline');
+  if(inlineOps){inlineOps.textContent=el.textContent.trim();inlineOps.style.background=el.style.background;inlineOps.style.color=el.style.color;}
 }
 
 function showFbDiagnosis(){
@@ -14258,14 +14310,14 @@ function mdeOpenPSCSV(){
   if(currentUser?.role!=='Admin')return;
   const dlg=document.createElement('dialog');
   dlg.setAttribute('aria-labelledby','ps-csv-heading');
-  dlg.style.cssText='width:calc(100% - 26px);max-width:460px;border:1px solid #dedce5;border-radius:15px;padding:20px;color:#27272a;background:#fff';
+  dlg.className='mde-ps-csv-dialog';
   dlg.innerHTML=`<h2 id="ps-csv-heading" style="font-size:18px;margin:0 0 8px">Import CSV Tempahan</h2>
-    <p style="font-size:13px;line-height:1.5">Import tempahan selesai ke PS Booking DEV. Station Performance dikemas kini, tanpa menambah transaksi kewangan atau menimpa rekod sedia ada.</p>
+    <p>Import tempahan selesai ke PS Booking DEV. Station Performance dikemas kini, tanpa menambah transaksi kewangan atau menimpa rekod sedia ada.</p>
     <form>
-      <label style="display:block;margin:10px 0">Fail eksport PS Booking <input type="file" name="csv" accept=".csv,text/csv" required style="display:block;width:100%"></label>
-      <label style="display:block;margin:10px 0">Kata laluan MDE+ Admin <input type="password" name="password" required autocomplete="current-password" style="display:block;width:100%"></label>
-      <p class="ps-csv-status" role="status" style="white-space:pre-line;font-size:13px;line-height:1.5;margin:12px 0"></p>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:15px">
+      <label>Fail eksport PS Booking <input type="file" name="csv" accept=".csv,text/csv" required></label>
+      <label>Kata laluan MDE+ Admin <input type="password" name="password" required autocomplete="current-password"></label>
+      <p class="ps-csv-status" role="status"></p>
+      <div class="ps-csv-actions">
         <button type="button" class="btn ps-csv-close">Tutup</button>
         <button type="submit" class="btn btn-p ps-csv-ok">Semak fail</button>
       </div>
@@ -14394,7 +14446,10 @@ function renderOpsDashboard(){
   return `<div class="fin-wrap mde-ops">
     <div class="mde-op-head">
       <span>${l('Daily station activity','Aktiviti stesen harian')} <b>${esc(hariIni)}</b></span>
-      ${canAccess('ps_booking')?`<button type="button" class="mde-op-link" onclick="switchTab('ps_booking')">${l('Open PS Booking','Buka PS Booking')} <span aria-hidden="true">›</span></button>`:''}
+      <div class="mde-op-head-actions">
+        <button type="button" class="mde-op-sync-inline" onclick="showFbDiagnosis()" aria-label="${l('Sync status, tap to refresh','Status penyegerakan, ketik untuk segar semula')}">${esc(document.getElementById('fb-sync-dot')?.textContent?.trim()||l('Sync status','Status sync'))}</button>
+        ${canAccess('ps_booking')?`<button type="button" class="mde-op-link" onclick="switchTab('ps_booking')">${l('Open PS Booking','Buka PS Booking')} <span aria-hidden="true">›</span></button>`:''}
+      </div>
     </div>
     <section class="mde-op-kpis" aria-label="${l('Operational summary','Ringkasan operasi')}">
       ${kpi('active',l('Active Stations','Stesen Aktif'),aktif.length+' / '+sts.length,occupancy+'% '+l('in use','digunakan'))}
@@ -14413,17 +14468,18 @@ function renderOpsDashboard(){
           </div>`;}).join('')}</div>
         </section>
         <section class="mde-op-card mde-op-stations">
-          <div class="mde-op-card-head"><h2>${l('Station Performance','Prestasi Stesen')}</h2>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-            ${currentUser?.role==='Admin'?`<button type="button" class="btn sm" onclick="mdeOpenPSCSV()">${l('Import CSV','Import CSV')}</button>`:''}
-            <select class="ops-msel" onchange="setOpsBulan(this.value)" aria-label="${l('Report month','Bulan laporan')}">${monthOptions}</select></div>
+          <div class="mde-op-card-head mde-op-station-head"><h2>${l('Station Performance','Prestasi Stesen')}</h2>
+            <div class="mde-op-station-tools">
+              <label class="mde-op-month-label"><span class="mde-op-control-caption">${l('Report month','Bulan laporan')}</span><select class="ops-msel" onchange="setOpsBulan(this.value)">${monthOptions}</select></label>
+              ${currentUser?.role==='Admin'?`<button type="button" class="mde-op-import" onclick="mdeOpenPSCSV()">Import CSV</button>`:''}
+            </div>
           </div>
           <div class="mde-op-summary"><span>${perStation.length} ${l('stations','stesen')}</span><span>1–${hariDlmBulan} ${NB[(+_by[1])-1]}</span><span>${bulanJumBk} ${l('bookings','tempahan')}</span><strong>${rm(bulanJumHasil)}</strong></div>
-          ${missingHours?`<p style="margin:0 0 6px;font-size:11px;color:var(--t2)">${missingHours} ${l('bookings without recorded times are included in bookings and revenue, not hours.','tempahan tanpa waktu dikira pada bilangan dan hasil, bukan jam.')}</p>`:''}
+          ${missingHours?`<p class="mde-op-unknown-note">${missingHours} ${l('bookings without recorded times are included in bookings and revenue, not hours.','tempahan tanpa waktu dikira pada bilangan dan hasil, bukan jam.')}</p>`:''}
           <div class="mde-op-table" tabindex="0" aria-label="${l('Station performance table','Jadual prestasi stesen')}">
             <table class="fin-tbl">
-              <thead><tr><th>${l('Station','Stesen')}</th><th>${l('Type','Jenis')}</th><th>${l('Bookings','Tempahan')}</th><th>${l('Hours','Jam')}</th><th>${l('Revenue','Hasil')}</th></tr></thead>
-              <tbody>${perStation.map(x=>{const cc=col(x.s.type);return `<tr><td>${esc(x.s.name||l('Station ','Stesen ')+x.s.id)}</td><td><span class="mde-op-type" style="background:${cc.bg};color:${cc.tx}">${esc(x.s.type)}</span></td><td>${x.bil}</td><td>${x.unknown===x.bil&&x.bil?'—':knownHours(x.jam)+hours}</td><td><b>${rm(x.hasil)}</b>${x.hasil>0?track(x.hasil/hasilMaks*100,cc.bd):''}</td></tr>`;}).join('')||`<tr><td colspan="5">${l('No stations to show','Tiada stesen untuk dipaparkan')}</td></tr>`}</tbody>
+              <thead><tr><th>${l('Station','Stesen')}</th><th class="mde-op-type-column">${l('Type','Jenis')}</th><th>${l('Bookings','Tempahan')}</th><th>${l('Hours','Jam')}</th><th>${l('Revenue','Hasil')}</th></tr></thead>
+              <tbody>${perStation.map(x=>{const cc=col(x.s.type);return `<tr><td>${esc(x.s.name||l('Station ','Stesen ')+x.s.id)}<span class="mde-op-type mde-op-type-inline" style="background:${cc.bg};color:${cc.tx}">${esc(x.s.type)}</span></td><td class="mde-op-type-column"><span class="mde-op-type" style="background:${cc.bg};color:${cc.tx}">${esc(x.s.type)}</span></td><td>${x.bil}</td><td>${x.unknown===x.bil&&x.bil?'—':knownHours(x.jam)+hours}</td><td><b>${rm(x.hasil)}</b>${x.hasil>0?track(x.hasil/hasilMaks*100,cc.bd):''}</td></tr>`;}).join('')||`<tr><td colspan="5">${l('No stations to show','Tiada stesen untuk dipaparkan')}</td></tr>`}</tbody>
             </table>
           </div>
         </section>
