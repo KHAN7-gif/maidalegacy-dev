@@ -4625,6 +4625,14 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-ad-kpi b{display:block;font-size:clamp(15px,2.4vw,24px);letter-spacing:-.02em;overflow-wrap:anywhere}
 #root .mde-ad-pay-filters{display:grid;grid-template-columns:minmax(130px,1.25fr) repeat(4,minmax(95px,1fr)) auto;align-items:end;gap:6px 8px}
 #root .mde-ad-pay-filters label{display:grid;min-width:0;gap:4px;color:var(--ad-muted);font-size:11px;font-weight:750}
+/* Keep native date controls inside the Payroll filter tracks, including iOS Safari. */
+#root .mde-ad-pay-filters>label{grid-template-columns:minmax(0,1fr)}
+#root .mde-ad-pay-filters input[type="date"]{-webkit-appearance:none;appearance:none;display:block;inline-size:100%;min-inline-size:0;max-inline-size:100%;margin:0;text-align:start}
+#root .mde-ad-pay-filters input[type="date"]::-webkit-date-and-time-value{min-width:0;margin:0;text-align:start}
+#root .mde-ad-pay-filters input[type="date"]::-webkit-datetime-edit{padding:0}
+@media(max-width:360px){
+  #root .mde-ad-pay-filters>label:has(input[type="date"]){grid-column:1/-1}
+}
 #root .mde-ad-filter-status{grid-column:1/-1;color:#a32736;font-size:11px}
 #root .mde-ad-filter-status:empty{display:none}
 #root .mde-ad-pay-table{overflow:auto;overscroll-behavior-inline:contain;background:var(--ad-field);border-radius:9px;max-height:510px}
