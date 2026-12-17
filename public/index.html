@@ -4303,6 +4303,52 @@ function _apiPath(path){ return String(path).replace(/^mde\//,''); }
 function _apiUrl(path){ return `${API_BASE}/${_apiPath(path)}`; }
 function _apiHeaders(extra){ return {'X-API-Key':API_KEY, ...(extra||{})}; }
 
+const devOpsEpochKey='_mde_dev_ops_epoch';
+const devOpsNativeFetch=window.fetch.bind(window);
+let devOpsEpoch=localStorage.getItem(devOpsEpochKey)||'0', devOpsReloading=false;
+function devOpsSetEpoch(epoch){
+  const next=String(epoch||'0');
+  if(next==='0'||next===devOpsEpoch||devOpsReloading)return;
+  devOpsReloading=true;
+  ['mde_tx_v3','mde_dead_tx_meta_v1','mde_notes_v3','mde_clients_v1','mde_stock_v1','mde_remind_v1',
+   'mde_staff_v1','mde_gaji_v1','mde_docs_v1','mde_sign_v1','psbook_v1',
+   '_dirty_tx','_dead_tx','_ps_dirty','_ps_dead','_ps_dead_ts','_local_save_ts','_local_tx_count']
+    .forEach(k=>localStorage.removeItem(k));
+  // Keep share configuration, but discard the old history cache.
+  try{
+    const k='mde_syer_v1', old=JSON.parse(localStorage.getItem(k)||'null');
+    if(old)localStorage.setItem(k,JSON.stringify({cfg:old.cfg,history:[]}));
+  }catch(e){localStorage.removeItem('mde_syer_v1');}
+  ['core','docs','modules','gaji','staff','ps'].forEach(k=>localStorage.removeItem('_fb_fetch_ts_'+k));
+  localStorage.setItem(devOpsEpochKey,next);
+  location.reload();
+}
+async function devOpsCheckEpoch(){
+  try{
+    const r=await devOpsNativeFetch(_apiUrl('_dev_ops_epoch'),{headers:_apiHeaders(),cache:'no-store',
+      signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(6000):undefined});
+    if(r.ok)devOpsSetEpoch((await r.json()).epoch);
+  }catch(e){}
+}
+window.addEventListener('storage',ev=>{if(ev.key===devOpsEpochKey && ev.newValue && ev.newValue!==devOpsEpoch)devOpsSetEpoch(ev.newValue);});
+window.addEventListener('focus',devOpsCheckEpoch);
+window.addEventListener('online',devOpsCheckEpoch);
+const devOpsStart=devOpsCheckEpoch();
+window.fetch=async (input,init={})=>{
+  const url=new URL(typeof input==='string'||input instanceof URL?input:input.url,location.href);
+  const method=String(init.method||input?.method||'GET').toUpperCase();
+  if(url.origin!==location.origin||!url.pathname.startsWith(API_BASE+'/')||['GET','HEAD'].includes(method))
+    return devOpsNativeFetch(input,init);
+  await devOpsStart;
+  if(devOpsReloading)throw new Error('MDE+ DEV sedang dimuat semula.');
+  const headers=new Headers(init.headers||input?.headers);
+  headers.set('X-MDE-Operations-Epoch',devOpsEpoch);
+  const response=await devOpsNativeFetch(input,{...init,headers});
+  if(response.status===409)try{devOpsSetEpoch((await response.clone().json()).epoch);}catch(e){}
+  return response;
+};
+
+
 // ═══ DIAGNOSIS: simpan sebab sebenar kegagalan ═══
 let FB_LAST_ERR = null;   // {kod, sebab, cadangan, masa}
 
@@ -7724,6 +7770,81 @@ function renderRolesSettings(){
   </div>`;
 }
 
+function mdeOpenOpsReset(){
+  if(currentUser?.role!=='Admin')return;
+  const dlg=document.createElement('dialog');
+  dlg.setAttribute('aria-labelledby','ops-reset-heading');
+  dlg.style.cssText='max-width:440px;width:calc(100% - 28px);border:1px solid #fecaca;border-radius:16px;padding:20px;color:#27272a;background:#fff';
+  dlg.innerHTML=`<h2 id="ops-reset-heading" style="font-size:18px;color:#991b1b;margin:0 0 8px">Amaran: Reset rekod operasi DEV</h2>
+    <p style="font-size:13px;line-height:1.5">Semua transaksi, tempahan, pelanggan, stok, gaji, profil staf, dokumen, nota, peringatan dan sejarah syer akan dikosongkan pada semua peranti DEV. Akaun, tetapan dan sistem asal tidak disentuh.</p>
+    <p style="font-size:13px;line-height:1.5">Sandaran disimpan secara automatik sebelum reset. Tindakan ini tidak boleh diundur dari skrin ini.</p>
+    <form>
+      <label style="display:block;margin-top:10px">Kata laluan MDE+ Admin <input type="password" name="password" required autocomplete="current-password" style="display:block;width:100%;margin-top:4px"></label>
+      <p class="ops-status" role="status" style="font-size:13px;line-height:1.5;margin:12px 0;color:#991b1b"></p>
+      <label class="ops-confirm" hidden>Taip <strong>RESET DEV</strong> untuk sahkan <input type="text" name="confirmation" autocomplete="off" spellcheck="false" style="display:block;width:100%;margin-top:4px"></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
+        <button type="button" class="btn ops-close">Batal</button>
+        <button type="button" class="btn ops-download">Muat turun sandaran terakhir</button>
+        <button type="submit" class="btn ops-submit" style="background:#b91c1c;color:white">Semak rekod</button>
+      </div>
+    </form>`;
+  document.body.append(dlg);
+  const form=dlg.querySelector('form'), pw=form.elements.password, text=form.elements.confirmation;
+  const prompt=dlg.querySelector('.ops-confirm'), status=dlg.querySelector('.ops-status');
+  const submit=dlg.querySelector('.ops-submit'), close=dlg.querySelector('.ops-close'), download=dlg.querySelector('.ops-download');
+  let preview=null,busy=false;
+  const sync=()=>{
+    close.disabled=busy;download.disabled=busy;submit.disabled=busy||(preview&&text.value.trim()!=='RESET DEV');
+    prompt.hidden=!preview;text.required=!!preview;
+    submit.textContent=preview?'Reset sekarang':'Semak rekod';
+  };
+  const request=async(action,more={})=>{
+    if(!pw.value)throw new Error('Masukkan kata laluan MDE+ Admin.');
+    const r=await fetch(_apiUrl('_dev_ops_reset/'+action),{method:'POST',headers:_apiHeaders({'Content-Type':'application/json'}),
+      body:JSON.stringify({username:currentUser.username,password:pw.value,...more})});
+    const result=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(result.error||'Tidak dapat menghubungi MDE+ DEV.');
+    return result;
+  };
+  close.onclick=()=>dlg.close();
+  dlg.addEventListener('cancel',ev=>{if(busy)ev.preventDefault();});
+  dlg.addEventListener('close',()=>{pw.value='';dlg.remove();},{once:true});
+  text.oninput=sync;
+  pw.oninput=()=>{preview=null;text.value='';status.textContent='';sync();};
+  download.onclick=async()=>{
+    busy=true;sync();
+    try{
+      const r=await request('download');
+      dl(JSON.stringify(r.snapshot,null,2),'MDE_DEV_Sandaran_Sebelum_Reset.json','application/json;charset=utf-8');
+      status.textContent='Sandaran terakhir dihantar ke Muat Turun.';
+    }catch(e){status.textContent=e.message;}
+    finally{busy=false;sync();}
+  };
+  form.onsubmit=async ev=>{
+    ev.preventDefault();
+    if(busy)return;
+    busy=true;sync();
+    try{
+      if(!preview){
+        if(_dirtyTx.size||_deadTx.size||_psDirty.size||_psDead.size||_metaDirty)
+          throw new Error('Selesaikan penyegerakan rekod yang belum disimpan sebelum reset.');
+        const r=await request('preview');
+        if(!r.count){status.textContent='Tiada rekod operasi dalam DEV untuk dikosongkan.';return;}
+        preview=r;status.textContent='Transaksi: '+(r.counts.tx||0)+' · Tempahan: '+(r.counts.ps||0)+'. Rekod operasi lain turut akan dikosongkan. Taip RESET DEV untuk teruskan.';
+        requestAnimationFrame(()=>text.focus());
+      }else{
+        const r=await request('apply',{token:preview.token,expires:preview.expires,confirmation:text.value.trim()});
+        pw.value='';
+        if(!r.count){preview=null;status.textContent='Tiada rekod operasi untuk dikosongkan.';return;}
+        alert('Rekod operasi DEV dikosongkan. Sandaran disimpan dalam Data & Backup.');
+        devOpsSetEpoch(r.epoch);
+      }
+    }catch(e){preview=null;text.value='';status.textContent=e.message;}
+    finally{busy=false;sync();}
+  };
+  sync();dlg.showModal();
+}
+
 function renderDataSettings(){
   return `<div class="sec-hdr"><span class="sec-title">💾 Data & Backup</span></div>
   <div style="padding:0 12px 16px">
@@ -7732,6 +7853,12 @@ function renderDataSettings(){
       <div class="menu-row" onclick="backupIDB()"><div class="m-icon ci-te">💾</div><div class="m-label">Backup IndexedDB</div><div class="m-arr">›</div></div>
       <div class="menu-row" onclick="restoreIDB()"><div class="m-icon ci-in">🔄</div><div class="m-label">Pulihkan Sandaran</div><div class="m-arr">›</div></div>
       <div class="menu-row" onclick="importJSON()"><div class="m-icon ci-or">📂</div><div style="flex:1"><div class="m-label">Import / Restore JSON</div><div style="font-size:11px;color:var(--t2)">Backup v3.0, v4.0 & v4.1</div></div><div class="m-arr">›</div></div>
+    </div>
+    <div class="sec-hdr"><span class="sec-title">Reset DEV</span></div>
+    <div class="menu-card">
+      <button type="button" class="menu-row" onclick="mdeOpenOpsReset()" style="display:flex;width:100%;text-align:left;border:0;background:#fff1f2;color:#991b1b">
+        <span class="m-icon ci-re" aria-hidden="true">⚠</span><span style="flex:1"><span class="m-label">Reset Rekod Operasi DEV</span><span style="display:block;font-size:11px">Kosongkan rekod operasi; akaun dan tetapan kekal</span></span><span class="m-arr" aria-hidden="true">›</span>
+      </button>
     </div>
     <div class="sec-hdr"><span class="sec-title">📥 Import / Export</span></div>
     <div class="menu-card">

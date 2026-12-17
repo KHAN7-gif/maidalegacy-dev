@@ -100,3 +100,18 @@ test('does not overwrite a matching module record merely because its ID changed'
   assert.equal(result.overlap.skipped,1);
   assert.deepEqual(result.changes.blobs,{});
 });
+test('explicit import after Reset DEV can restore reset entries but not ordinary deletions',async()=>{
+  const epoch=Date.now(), payload=backup({transactions:[tx('reset',25),tx('manual',50)]});
+  const writes=[];
+  const conn={query:async(sql,values)=>{
+    if(sql.startsWith('INSERT')){writes.push(values);return [[]];}
+    if(sql.includes('FROM tx '))return [[{id:'reset',deleted_at:epoch},{id:'manual',deleted_at:epoch-10}]];
+    return [[]];
+  }};
+  const preview=await prepare(conn,payload,false,null,epoch);
+  assert.equal(preview.stats.added,1);
+  assert.equal(preview.stats.protected,1);
+  await prepare(conn,payload,true,preview.token,epoch);
+  assert.equal(writes[0][0][0][0],'reset');
+  assert.equal(writes[0][0][0].at(-1),null);
+});

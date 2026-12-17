@@ -161,7 +161,7 @@ function plan(d,state) {
   return {stats,changes,overlap};
 }
 
-async function prepare(conn,d,apply,token) {
+async function prepare(conn,d,apply,token,resetEpoch=0) {
   validate(d);
   const lock=apply?' FOR UPDATE':'';
   const [data]=await conn.query('SELECT path,data FROM kv_blobs WHERE path IN (?) ORDER BY path'+lock,[blobKeys]);
@@ -176,21 +176,21 @@ async function prepare(conn,d,apply,token) {
   const result=plan(d,{
     blobs,tx:tx.filter(r=>!r.deleted_at).map(r=>joinRecord(r,COLLECTIONS.tx)),
     syer:syer.filter(r=>!r.deleted_at).map(r=>joinRecord(r,COLLECTIONS.syer_hist)),
-    deletedTx:new Set(tx.filter(r=>r.deleted_at).map(r=>r.id.toLowerCase())),
-    deletedSyer:new Set(syer.filter(r=>r.deleted_at).map(r=>r.id.toLowerCase()))
+    deletedTx:new Set(tx.filter(r=>r.deleted_at && Number(r.deleted_at)!==resetEpoch).map(r=>r.id.toLowerCase())),
+    deletedSyer:new Set(syer.filter(r=>r.deleted_at && Number(r.deleted_at)!==resetEpoch).map(r=>r.id.toLowerCase()))
   });
-  const digest=createHash('sha256').update(JSON.stringify([d,result])).digest('hex');
+  const digest=createHash('sha256').update(JSON.stringify([d,result,resetEpoch])).digest('hex');
   if(!apply) return {stats:result.stats,overlap:result.overlap,token:digest};
   if(token!==digest) throw Object.assign(new Error('Rekod telah berubah. Buka pratonton semula sebelum mengimport.'),{status:409});
   const now=Date.now();
   async function saveRows(cfg, rows){
     if(!rows.length)return;
-    const cols=['id',...cfg.fields,cfg.blobCol,'updated_at'];
+    const cols=['id',...cfg.fields,cfg.blobCol,'updated_at','deleted_at'];
     const updates=cols.slice(1).map(c=>c+'=VALUES('+c+')').join(',');
     for(let i=0;i<rows.length;i+=250){
       const values=rows.slice(i,i+250).map(row=>{
         const record=splitRecord(row,cfg);
-        return [id(row),...cfg.fields.map(f=>record.cols[f]),JSON.stringify(record.blob),now];
+        return [id(row),...cfg.fields.map(f=>record.cols[f]),JSON.stringify(record.blob),now,null];
       });
       await conn.query('INSERT INTO '+cfg.table+' ('+cols.join(',')+') VALUES ? ON DUPLICATE KEY UPDATE '+updates,[values]);
     }
