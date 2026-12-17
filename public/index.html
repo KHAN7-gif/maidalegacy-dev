@@ -14254,6 +14254,62 @@ function buildFinanceAnalytics(enhanced=false){
 //  Data diambil terus dari ps_bks & tx, jadi sentiasa selari.
 // ═══════════════════════════════════════════════════════════
 
+function mdeOpenPSCSV(){
+  if(currentUser?.role!=='Admin')return;
+  const dlg=document.createElement('dialog');
+  dlg.setAttribute('aria-labelledby','ps-csv-heading');
+  dlg.style.cssText='width:calc(100% - 26px);max-width:460px;border:1px solid #dedce5;border-radius:15px;padding:20px;color:#27272a;background:#fff';
+  dlg.innerHTML=`<h2 id="ps-csv-heading" style="font-size:18px;margin:0 0 8px">Import CSV Tempahan</h2>
+    <p style="font-size:13px;line-height:1.5">Import tempahan selesai ke PS Booking DEV. Station Performance dikemas kini, tanpa menambah transaksi kewangan atau menimpa rekod sedia ada.</p>
+    <form>
+      <label style="display:block;margin:10px 0">Fail eksport PS Booking <input type="file" name="csv" accept=".csv,text/csv" required style="display:block;width:100%"></label>
+      <label style="display:block;margin:10px 0">Kata laluan MDE+ Admin <input type="password" name="password" required autocomplete="current-password" style="display:block;width:100%"></label>
+      <p class="ps-csv-status" role="status" style="white-space:pre-line;font-size:13px;line-height:1.5;margin:12px 0"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:15px">
+        <button type="button" class="btn ps-csv-close">Tutup</button>
+        <button type="submit" class="btn btn-p ps-csv-ok">Semak fail</button>
+      </div>
+    </form>`;
+  document.body.append(dlg);
+  const form=dlg.querySelector('form'), file=form.elements.csv, pw=form.elements.password;
+  const status=dlg.querySelector('.ps-csv-status'), close=dlg.querySelector('.ps-csv-close'), ok=dlg.querySelector('.ps-csv-ok');
+  let preview=null,csv='',busy=false,done=false;
+  const sync=()=>{
+    file.disabled=busy;pw.disabled=busy;close.disabled=busy;
+    ok.disabled=busy||done||(preview!=null&&!preview.stats.added);
+    ok.textContent=preview?'Sahkan import':'Semak fail';
+  };
+  const changed=()=>{preview=null;done=false;csv='';status.textContent='';sync();};
+  const summary=s=>`Baris dalam fail: ${s.rows}\nTempahan baharu: ${s.added}\nPendua / ID sedia ada: ${s.skipped}\nPerlu semakan (tidak diimport): ${s.review}\nBelum selesai / batal: ${s.ignored}\nTanpa waktu (tiada jam permainan): ${s.unknownHours}\nHasil tempahan baharu: RM${s.totalRevenue.toLocaleString('en-MY',{minimumFractionDigits:2})}`+
+     (s.firstMonth?'\nJulat bulan: '+s.firstMonth+' hingga '+s.lastMonth:'');
+  file.onchange=changed;pw.oninput=changed;
+  close.onclick=()=>dlg.close();
+  dlg.addEventListener('cancel',ev=>{if(busy)ev.preventDefault();});
+  dlg.addEventListener('close',()=>{pw.value='';csv='';dlg.remove();},{once:true});
+  form.onsubmit=async ev=>{
+    ev.preventDefault();
+    if(busy||done)return;
+    busy=true;sync();
+    try{
+      if(_psDirty.size||_psDead.size)throw new Error('Tunggu sehingga tempahan semasa selesai diselaraskan.');
+      const selected=file.files[0];
+      if(!selected||selected.size>1000000)throw new Error('Pilih fail CSV tempahan di bawah 1 MB.');
+      if(!preview)csv=await selected.text();
+      const r=await fetch(_apiUrl('_dev_ps_csv'),{method:'POST',headers:_apiHeaders({'Content-Type':'application/json'}),
+        body:JSON.stringify({csv,username:currentUser.username,password:pw.value,token:preview?.token,expires:preview?.expires})});
+      const v=await r.json().catch(()=>({}));
+      if(!r.ok||!v.stats)throw new Error(v.error||'Tidak dapat menghubungi MDE+ DEV.');
+      if(!preview){preview=v;status.textContent=summary(v.stats);return;}
+      done=true;pw.value='';csv='';
+      if(v.stats.lastMonth)opsBulan=v.stats.lastMonth;
+      try{await psLoad();render();}catch(e){}
+      status.textContent='Import disimpan.\n\n'+summary(v.stats);
+    }catch(e){preview=null;status.textContent=e.message;}
+    finally{busy=false;sync();}
+  };
+  sync();dlg.showModal();
+}
+
 let opsBulan = '';
 window.setOpsBulan = function(v){ opsBulan = v; render(); };
 
@@ -14271,7 +14327,8 @@ function renderOpsDashboard(){
   const hariBks = bks.filter(b=>b.date===hariIni && b.status!=='x');
   const aktif   = bks.filter(b=>b.status==='a' && new Date(b.et)>now);
   const hasil   = hariBks.reduce((s,b)=>s+(+b.amt||0),0);
-  const jamMain = hariBks.reduce((s,b)=>s+(+b.dur||0),0);
+  const opsHours=b=>b.timeUnknown?0:Number(b.durationHours??b.dur)||0;
+  const jamMain = hariBks.reduce((s,b)=>s+opsHours(b),0);
   const purata  = hariBks.length ? hasil/hariBks.length : 0;
 
   // Guna mengikut jenis
@@ -14302,7 +14359,7 @@ function renderOpsDashboard(){
   const perStation = sts.map(s=>{
     const bk = bks.filter(b=>b.sid===s.id && dalamBulan(b) && b.status!=='x');
     return {s, bil:bk.length, hasil:bk.reduce((a,b)=>a+(+b.amt||0),0),
-            jam:bk.reduce((a,b)=>a+(+b.dur||0),0)};
+            jam:bk.reduce((a,b)=>a+opsHours(b),0), unknown:bk.filter(b=>b.timeUnknown||!b.st||!b.et).length};
   }).sort((a,b)=>b.hasil-a.hasil);
   const hasilMaks = Math.max(...perStation.map(x=>x.hasil), 1);
   const bulanJumBk    = perStation.reduce((a,x)=>a+x.bil,0);
@@ -14311,11 +14368,12 @@ function renderOpsDashboard(){
   // Waktu sibuk — bulan sama
   const jamKira = new Array(24).fill(0);
   bks.filter(b=>dalamBulan(b) && b.status!=='x').forEach(b=>{
-    try{ const d=new Date(b.st); const my=new Date(d.getTime()+d.getTimezoneOffset()*60000+28800000);
-         jamKira[my.getHours()]++; }catch(e){}
+    if(b.timeUnknown||!b.st||!String(b.st).includes('T'))return;
+    const d=new Date(b.st);if(!Number.isFinite(d.getTime()))return;
+    const my=new Date(d.getTime()+28800000);jamKira[my.getUTCHours()]++;
   });
-  const jamMaks = Math.max(...jamKira, 1);
-  const jamSibuk = jamKira.indexOf(jamMaks);
+  const jamMaks = Math.max(...jamKira, 0);
+  const jamSibuk = jamMaks>0?jamKira.indexOf(jamMaks):-1;
 
   // Kaedah bayaran
   const bayar = {cash:0, qr:0, fpx:0};
@@ -14324,6 +14382,8 @@ function renderOpsDashboard(){
 
   const rm = n => 'RM'+(+n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
 
+  const knownHours=n=>Number(n.toFixed(2));
+  const missingHours=perStation.reduce((n,x)=>n+x.unknown,0);
   const hours=l('h','j'), peak=jamSibuk<0?'—':String(jamSibuk).padStart(2,'0')+':00';
   const occupancy=sts.length?(aktif.length/sts.length*100).toFixed(0):0;
   const kpi=(key,title,value,caption)=>`<div class="mde-op-kpi mde-op-${key}"><span>${title}</span><strong>${value}</strong><small>${caption}</small></div>`;
@@ -14338,9 +14398,9 @@ function renderOpsDashboard(){
     </div>
     <section class="mde-op-kpis" aria-label="${l('Operational summary','Ringkasan operasi')}">
       ${kpi('active',l('Active Stations','Stesen Aktif'),aktif.length+' / '+sts.length,occupancy+'% '+l('in use','digunakan'))}
-      ${kpi('bookings',l('Bookings Today','Tempahan Hari Ini'),hariBks.length,jamMain+' '+l('hours played','jam permainan'))}
+      ${kpi('bookings',l('Bookings Today','Tempahan Hari Ini'),hariBks.length,knownHours(jamMain)+' '+l('recorded hours','jam direkod'))}
       ${kpi('revenue',l('Revenue Today','Hasil Hari Ini'),rm(hasil),l('Average per booking','Purata setiap tempahan')+' '+rm(purata))}
-      ${kpi('peak',l('Peak Hour','Waktu Puncak'),peak,jamSibuk<0?l('No bookings this month','Tiada tempahan bulan ini'):`${jamMaks} ${l('bookings','tempahan')} · ${bulanLbl}`)}
+      ${kpi('peak',l('Peak Hour','Waktu Puncak'),peak,jamSibuk<0?l('No start times recorded','Tiada waktu mula direkod'):`${jamMaks} ${l('bookings','tempahan')} · ${bulanLbl}`)}
     </section>
     <div class="mde-op-layout">
       <div class="mde-op-column mde-op-main">
@@ -14354,13 +14414,16 @@ function renderOpsDashboard(){
         </section>
         <section class="mde-op-card mde-op-stations">
           <div class="mde-op-card-head"><h2>${l('Station Performance','Prestasi Stesen')}</h2>
-            <select class="ops-msel" onchange="setOpsBulan(this.value)" aria-label="${l('Report month','Bulan laporan')}">${monthOptions}</select>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            ${currentUser?.role==='Admin'?`<button type="button" class="btn sm" onclick="mdeOpenPSCSV()">${l('Import CSV','Import CSV')}</button>`:''}
+            <select class="ops-msel" onchange="setOpsBulan(this.value)" aria-label="${l('Report month','Bulan laporan')}">${monthOptions}</select></div>
           </div>
           <div class="mde-op-summary"><span>${perStation.length} ${l('stations','stesen')}</span><span>1–${hariDlmBulan} ${NB[(+_by[1])-1]}</span><span>${bulanJumBk} ${l('bookings','tempahan')}</span><strong>${rm(bulanJumHasil)}</strong></div>
+          ${missingHours?`<p style="margin:0 0 6px;font-size:11px;color:var(--t2)">${missingHours} ${l('bookings without recorded times are included in bookings and revenue, not hours.','tempahan tanpa waktu dikira pada bilangan dan hasil, bukan jam.')}</p>`:''}
           <div class="mde-op-table" tabindex="0" aria-label="${l('Station performance table','Jadual prestasi stesen')}">
             <table class="fin-tbl">
               <thead><tr><th>${l('Station','Stesen')}</th><th>${l('Type','Jenis')}</th><th>${l('Bookings','Tempahan')}</th><th>${l('Hours','Jam')}</th><th>${l('Revenue','Hasil')}</th></tr></thead>
-              <tbody>${perStation.map(x=>{const cc=col(x.s.type);return `<tr><td>${esc(x.s.name||l('Station ','Stesen ')+x.s.id)}</td><td><span class="mde-op-type" style="background:${cc.bg};color:${cc.tx}">${esc(x.s.type)}</span></td><td>${x.bil}</td><td>${x.jam}${hours}</td><td><b>${rm(x.hasil)}</b>${x.hasil>0?track(x.hasil/hasilMaks*100,cc.bd):''}</td></tr>`;}).join('')||`<tr><td colspan="5">${l('No stations to show','Tiada stesen untuk dipaparkan')}</td></tr>`}</tbody>
+              <tbody>${perStation.map(x=>{const cc=col(x.s.type);return `<tr><td>${esc(x.s.name||l('Station ','Stesen ')+x.s.id)}</td><td><span class="mde-op-type" style="background:${cc.bg};color:${cc.tx}">${esc(x.s.type)}</span></td><td>${x.bil}</td><td>${x.unknown===x.bil&&x.bil?'—':knownHours(x.jam)+hours}</td><td><b>${rm(x.hasil)}</b>${x.hasil>0?track(x.hasil/hasilMaks*100,cc.bd):''}</td></tr>`;}).join('')||`<tr><td colspan="5">${l('No stations to show','Tiada stesen untuk dipaparkan')}</td></tr>`}</tbody>
             </table>
           </div>
         </section>
@@ -14368,7 +14431,7 @@ function renderOpsDashboard(){
       <div class="mde-op-column mde-op-side">
         <section class="mde-op-card mde-op-peak-panel">
           ${head(l('Peak Hours','Corak Waktu Puncak'),bulanLbl)}
-          ${jamSibuk<0?`<div class="mde-op-empty">${l('No bookings for the selected month.','Tiada tempahan untuk bulan dipilih.')}</div>`:`
+          ${jamSibuk<0?`<div class="mde-op-empty">${l('No start times recorded for the selected month.','Tiada waktu mula direkod untuk bulan dipilih.')}</div>`:`
             <div class="mde-op-hist" role="img" aria-label="${l('Peak at','Puncak pada')} ${peak}">
               ${jamKira.map((n,h)=>`<div title="${String(h).padStart(2,'0')}:00 · ${n} ${l('bookings','tempahan')}"><i class="${n===jamMaks?'peak':''}" style="--fill:${(n/jamMaks*100).toFixed(1)}%"></i><span>${h%6===0?String(h).padStart(2,'0'):'&nbsp;'}</span></div>`).join('')}
             </div><div class="mde-op-caption"><span>${l('Peak at','Puncak pada')} <b>${peak}</b></span><span>${jamMaks} ${l('bookings','tempahan')}</span></div>`}

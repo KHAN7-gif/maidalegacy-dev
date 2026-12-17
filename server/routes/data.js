@@ -36,6 +36,28 @@ router.post('/_backup_merge_v41', async (req,res) => {
 });
 
 
+router.post('/_dev_ps_csv',resetAttempts,async(req,res)=>{
+  let conn;
+  try{
+    ops.assertDevGate(req);
+    const {csv,token,expires}=req.body||{};
+    if(token!=null&&(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)))return res.status(400).json({error:'Pratonton tidak sah.'});
+    conn=await pool.getConnection();
+    await conn.query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+    await conn.beginTransaction();
+    if(token!=null)await ops.guard(conn,req);
+    await ops.assertAdmin(conn,req.body);
+    const {epoch}=await ops.state(conn);
+    const result=await require('../ps-csv').prepare(conn,csv,{token,expires,epoch});
+    await conn.commit();
+    res.json(result);
+  }catch(e){
+    if(conn)await conn.rollback().catch(()=>{});
+    if(!e.status)console.error('[ps-csv]',e.code||e.name);
+    res.status(e.status||500).json({error:e.status?e.message:'Import tempahan tidak dapat disimpan.',epoch:e.epoch});
+  }finally{ if(conn)conn.release(); }
+});
+
 router.get('/_dev_ops_epoch', async (req,res) => {
   try {res.json({epoch:(await ops.state(pool)).epoch});}
   catch(e){res.status(503).json({error:'Data DEV tidak dapat disemak.'});}
