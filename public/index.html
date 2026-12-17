@@ -4344,6 +4344,7 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 <style id="mde-responsive-suite">
 /* Same MDE+ palette and components on smaller viewports; desktop rules are unchanged. */
 .mde-wide-table {display:contents}
+#root .mde-suite-sync{display:none}
 #root[data-mde-route="dokumen"] .dok-action-bar{box-sizing:border-box;width:100%;max-width:100%;margin-inline:0}
 #root[data-mde-route="ringkasan"] .fin-periods{min-width:0;max-width:100%;flex-wrap:wrap;white-space:normal}
 #root[data-mde-route="ringkasan"] .fin-periods>*{min-width:0;white-space:normal}
@@ -4466,6 +4467,13 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-fin-scope .mde-metric-period{grid-column:auto}
 }
 @media(max-width:599px){
+  body:has(#root[data-mde-route]) #fb-sync-dot {display:none!important}
+  #root .mde-suite-sync{display:inline-grid;place-items:center;flex:0 0 31px;min-height:31px;margin:0;align-self:center;border:1px solid #d5d8de;border-radius:99px;background:#f7f7f9;color:#50535b;cursor:pointer}
+  #root .mde-suite-sync::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  #root[data-mde-route="ops"] .mde-suite-sync{display:none}
+  #root .mde-fin-scope .fin-head{flex-direction:row;align-items:center;gap:4px 9px}
+  #root .mde-fin-scope .mde-metric:nth-child(2) .mde-metric-icon{display:none}
+  #root .mde-fin-scope .mde-metric:nth-child(2) .mde-metric-text b{font-size:clamp(10px,3.3vw,15px);white-space:nowrap}
   #root[data-mde-route] :is(.inp,.dok-input,.mde-rec-filters input,.mde-rec-filters select){font-size:16px}
   #root[data-mde-route="calendar"] .cal-amt-full{display:none}
   #root[data-mde-route="calendar"] .cal-amt-compact{display:inline;white-space:nowrap}
@@ -13213,6 +13221,8 @@ function showSyncStatus(state, msg){
   }
   const inlineOps=document.querySelector('#root .mde-op-sync-inline');
   if(inlineOps){inlineOps.textContent=el.textContent.trim();inlineOps.style.background=el.style.background;inlineOps.style.color=el.style.color;}
+  const suiteSync=document.querySelector('#root .mde-suite-sync');
+  if(suiteSync){suiteSync.title=el.textContent.trim();suiteSync.setAttribute('aria-label',suiteSync.title);suiteSync.style.background=el.style.background;suiteSync.style.color=el.style.color;}
 }
 
 function showFbDiagnosis(){
@@ -14378,6 +14388,15 @@ function syncMdeAppLanguage(){
  const root=document.getElementById('root'),nav=document.getElementById('glassNav'),bar=document.getElementById('appBar');
  if(root){
    syncMdePageTitle(root);
+   const mobileHead=root.querySelector(':scope > .mde-page-head,:scope > .mde-fin-scope .fin-head');
+   if(mobileHead && !mobileHead.querySelector('.mde-suite-sync')){
+     const badge=document.getElementById('fb-sync-dot'), sync=document.createElement('button');
+     sync.className='mde-suite-sync';sync.type='button';sync.onclick=showFbDiagnosis;
+     sync.title=badge?.textContent?.trim()||(mdeFinanceLang==='ms'?'Status penyegerakan':'Sync status');
+     sync.setAttribute('aria-label',sync.title);
+     if(badge){sync.style.background=badge.style.background;sync.style.color=badge.style.color;}
+     mobileHead.append(sync);
+   }
    mdeTranslateUI(root,MDE_APP_HEADINGS);
    if(['syer','analytic','ringkasan'].includes(root.dataset.mdeRoute)){
      for(const table of root.querySelectorAll('.card > table,.fin-card > table')){
