@@ -4623,6 +4623,50 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-ad-kpi.pay-total{background:#f4e3ef;color:var(--ad-accent)}
 #root .mde-ad-kpi span{display:block;font-size:11px;font-weight:750;margin-bottom:4px}
 #root .mde-ad-kpi b{display:block;font-size:clamp(15px,2.4vw,24px);letter-spacing:-.02em;overflow-wrap:anywhere}
+/* Administration: Share Distribution */
+#root .mde-share :is(.mde-share-kpis,.mde-share-split,.mde-share-config,.mde-share-config-row){display:grid;gap:8px;min-width:0}
+#root .mde-share .mde-share-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+#root .mde-share .mde-share-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+#root .mde-share .mde-share-split .mde-ad-kpi{background:var(--ad-field);border-radius:10px}
+#root .mde-share .mde-ad-kpi[data-tone=income] b,#root .mde-share .mde-share-linked{color:#17623e}
+#root .mde-share .mde-ad-kpi[data-tone=expense] b,#root .mde-share .mde-share-danger{color:#a1263d}
+#root .mde-share .mde-ad-kpi[data-tone=balance]{background:#f4e3ef;color:var(--ad-accent)}
+#root .mde-share .mde-ad-kpi small{display:block;color:var(--ad-muted);font-size:11px;margin-top:4px}
+#root .mde-share .mde-share-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px}
+#root .mde-share .mde-share-toolbar>label{width:min(100%,200px)}
+#root .mde-share label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;color:var(--ad-muted);font-size:11px;font-weight:750}
+#root .mde-share input[type=month]{display:block;inline-size:100%;min-inline-size:0;max-inline-size:100%;margin:0;appearance:none;-webkit-appearance:none;text-align:start}
+#root .mde-share input[type=month]::-webkit-date-and-time-value{min-width:0;margin:0;text-align:start}
+#root .mde-share .mde-share-config-row{grid-template-columns:minmax(0,2fr) minmax(75px,1fr) auto auto;align-items:end;padding:8px;background:var(--ad-field);border-radius:10px}
+#root .mde-share .mde-share-config-row input:not([type=checkbox]){background:#fff}
+#root .mde-share .mde-share-config-row .mde-share-check{display:flex;align-items:center;min-height:40px}
+#root .mde-share .mde-share-check input{width:17px;min-height:17px;margin:0 3px 0 0;accent-color:var(--ad-accent)}
+#root .mde-share .mde-share-config-label{margin:13px 0 6px;font-size:13px}
+#root .mde-share .mde-share-settings-actions{margin-top:8px}
+#root .mde-share .mde-share-amount{color:var(--ad-accent);overflow-wrap:anywhere}
+#root .mde-share .mde-share-table{width:100%;table-layout:fixed;border-spacing:0;font-size:12px;text-align:left}
+#root .mde-share .mde-share-table :is(th,td){padding:8px;background:var(--ad-field);overflow-wrap:anywhere;border-bottom:2px solid var(--ad-surface)}
+#root .mde-share .mde-share-table th{background:#eeeff2;font-size:11px;color:var(--ad-muted)}
+#root .mde-share .mde-share-table .mde-share-lead{width:26%}
+#root .mde-share .mde-ad-status[data-tone=paid]{background:#d7efe2;color:#17623e}
+#root .mde-share .mde-ad-status[data-tone=pending],#root .mde-share .mde-share-manual{background:#f8edcf;color:#795713}
+#root .mde-share .mde-share-manual{border-radius:5px;padding:1px 4px;white-space:nowrap}
+#root .mde-share .mde-share-history summary{cursor:pointer;font-size:14px}
+#root .mde-share .mde-share-history summary span{margin-inline-start:8px;color:var(--ad-muted);font-size:11px}
+#root .mde-share .mde-share-history[open] summary{margin-bottom:9px}
+@media(max-width:700px){
+  #root .mde-share .mde-share-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #root .mde-share .mde-share-kpis>:last-child{grid-column:1/-1}
+  #root .mde-share .mde-share-toolbar>label{width:100%}
+  #root .mde-share .mde-share-config-row{grid-template-columns:minmax(0,1fr) minmax(70px,95px)}
+  #root .mde-share .mde-share-config-row>.mde-ad-actions{justify-self:end}
+  #root .mde-share .mde-share-stack,#root .mde-share .mde-share-stack tbody{display:block}
+  #root .mde-share .mde-share-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #root .mde-share .mde-share-stack tbody tr{display:grid;gap:4px;margin-bottom:6px;padding:8px;background:var(--ad-field);border-radius:9px}
+  #root .mde-share .mde-share-stack td{display:grid;grid-template-columns:minmax(65px,.8fr) minmax(0,1.2fr);gap:4px;align-items:center;padding:1px 0;border:0}
+  #root .mde-share .mde-share-stack td:not(.mde-share-lead)::before{content:attr(data-label);font-size:11px;color:var(--ad-muted)}
+  #root .mde-share .mde-share-stack td.mde-share-lead{display:block;width:auto;font-size:13px}
+}
 #root .mde-ad-pay-filters{display:grid;grid-template-columns:minmax(130px,1.25fr) repeat(4,minmax(95px,1fr)) auto;align-items:end;gap:6px 8px}
 #root .mde-ad-pay-filters label{display:grid;min-width:0;gap:4px;color:var(--ad-muted);font-size:11px;font-weight:750}
 /* Keep native date controls inside the Payroll filter tracks, including iOS Safari. */
@@ -8887,16 +8931,6 @@ function renderSyer(){
   const syerPool=netProfit>0?netProfit*(syerCfg.syerPct/100):0;
   const totalShPct=syerCfg.shareholders.filter(s=>s.active).reduce((s,x)=>s+x.pct,0);
 
-  // Shareholder rows
-  const shRows=syerCfg.shareholders.filter(s=>s.active).map(sh=>{
-    const amt=syerPool*(sh.pct/100);
-    return`<tr>
-      <td style="font-weight:700">${sh.name}</td>
-      <td style="text-align:center">${sh.pct.toFixed(2)}</td>
-      <td style="text-align:right;font-weight:800;color:var(--blue)">${fmtRM(amt)}</td>
-    </tr>`;
-  }).join('');
-
   // History for this month
   const mHistory=(()=>{
     const seen=new Set(), out=[];
@@ -8906,49 +8940,14 @@ function renderSyer(){
     });
     return out;
   })();
-  const histRows=mHistory.map(h=>`
-    <tr>
-      <td style="padding:10px 12px;font-weight:700;border-bottom:1px solid #f5f5f5">
-        ${h.name}
-        ${h.manual?'<span style="font-size:10px;font-weight:700;background:#fef3c7;color:#d97706;padding:1px 6px;border-radius:var(--r-full);margin-left:4px">Manual</span>':''}
-      </td>
-      <td style="text-align:center;padding:8px;border-bottom:1px solid #f5f5f5">${h.pct?h.pct.toFixed(2):'—'}</td>
-      <td style="text-align:right;padding:8px;font-weight:800;color:var(--blue);border-bottom:1px solid #f5f5f5">RM ${h.amount.toFixed(2)}</td>
-      <td style="padding:8px;border-bottom:1px solid #f5f5f5">
-        <span class="badge-type ${h.status==='paid'?'bt-paid':'bt-pending'}">${h.status==='paid'?'Paid':'Pending'}</span>
-      </td>
-      <td style="font-size:11px;color:var(--t2);padding:8px;border-bottom:1px solid #f5f5f5">
-        ${h.txDate||h.createdAt||'—'}
-        ${h.txId?'<br><span style="color:var(--green);font-size:10px">📊 Dalam Transaksi</span>':''}
-      </td>
-      <td style="padding:8px;border-bottom:1px solid #f5f5f5">
-        <div style="display:flex;gap:4px">
-          ${h.status!=='paid'?`<button class="act-ico-btn aib-edit" onclick="markSyerPaid('${h.id}')" title="Mark Paid">✅</button>`:''}
-          <button class="act-ico-btn aib-del" onclick="delSyerHistory('${h.id}')" title="Padam">🗑️</button>
-        </div>
-      </td>
-    </tr>`).join('');
-
-  // All history (all months)
-  // Sort by txDate or createdAt descending
   const allHist=[...syerHistory].sort((a,b)=>{
     const da=a.txDate||a.createdAt||'';
     const db=b.txDate||b.createdAt||'';
     return db.localeCompare(da);
   });
 
-  const allHistRows=allHist.map(h=>`
-    <tr>
-      <td style="font-size:12px;font-weight:700;white-space:nowrap">${h.txDate||h.month||'—'}</td>
-      <td style="font-weight:700">${h.name}${h.manual?'<span style="font-size:10px;font-weight:700;background:#fef3c7;color:#d97706;padding:1px 6px;border-radius:20px;margin-left:5px">Manual</span>':''}</td>
-      <td style="text-align:center">${h.pct?h.pct.toFixed(2):'—'}</td>
-      <td style="text-align:right;font-weight:800;color:var(--blue)">${fmtRM(h.amount)}</td>
-      <td><span class="badge-type ${h.status==='paid'?'bt-paid':'bt-pending'}">${h.status==='paid'?'Paid':'Pending'}</span></td>
-    </tr>`).join('');
-
-  // ── Jumlah Keseluruhan Per Pemegang Syer ──────────────────────
-  const totalBySh={};
-  const countBySh={};
+  const totalBySh=Object.create(null);
+  const countBySh=Object.create(null);
   syerHistory.forEach(h=>{
     if(!totalBySh[h.name])totalBySh[h.name]=0;
     if(!countBySh[h.name])countBySh[h.name]=0;
@@ -8956,195 +8955,83 @@ function renderSyer(){
     countBySh[h.name]++;
   });
   const grandTotal=Object.values(totalBySh).reduce((s,v)=>s+v,0);
-  const totalShRows=Object.entries(totalBySh)
-    .sort((a,b)=>b[1]-a[1])
-    .map(([name,amt])=>{
-      const pct=grandTotal>0?(amt/grandTotal*100).toFixed(1):'0';
-      const barW=grandTotal>0?Math.round(amt/grandTotal*100):0;
-      return`<tr>
-        <td style="padding:12px 14px;font-weight:800">${name}</td>
-        <td style="padding:12px 8px;text-align:center;color:var(--t2);font-size:12px">${countBySh[name]} kali</td>
-        <td style="padding:12px 14px">
-          <div style="display:flex;align-items:center;gap:8px">
-            <div style="flex:1;background:#f3f4f6;border-radius:4px;height:8px;overflow:hidden">
-              <div style="width:${barW}%;height:100%;background:linear-gradient(90deg,var(--p),var(--blue));border-radius:4px"></div>
-            </div>
-            <span style="font-size:11px;color:var(--t2);font-weight:700;min-width:35px">${pct}%</span>
-          </div>
-        </td>
-        <td style="padding:12px 14px;text-align:right;font-size:17px;font-weight:900;color:var(--blue)">RM ${amt.toFixed(2)}</td>
-      </tr>`;
-    }).join('');
-
-  // Shareholder config editor
-  const shConfig=syerCfg.shareholders.map((sh,i)=>`
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-      <input class="dok-input" style="flex:2" value="${sh.name}" oninput="syerCfg.shareholders[${i}].name=this.value">
-      <input type="number" class="dok-input" style="width:70px" value="${sh.pct}" min="0" max="100" step="0.01" oninput="syerCfg.shareholders[${i}].pct=+this.value">
-      <span style="font-size:12px;color:var(--t2)">%</span>
-      <label style="display:flex;align-items:center;gap:4px;cursor:pointer">
-        <input type="checkbox" ${sh.active?'checked':''} onchange="syerCfg.shareholders[${i}].active=this.checked">
-        <span style="font-size:12px">Aktif</span>
-      </label>
-      <button class="act-ico-btn aib-del" onclick="syerCfg.shareholders.splice(${i},1);saveSyer();render()">🗑️</button>
-    </div>`).join('');
-
-  return `
-  <div class="top-bar" style="position:sticky;top:0;z-index:40">
-    <div class="tb-row1">
-      <div style="font-size:15px;font-weight:900" data-mde-legacy-page-title>💰 Pembahagian Syer</div>
-    </div>
-  </div>
-
-  <div style="padding:0 12px 80px">
-
-    <!-- Month Selector -->
-    <div class="card" style="margin-bottom:12px;padding:16px">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>
-          <div style="font-size:11px;font-weight:700;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Bulan</div>
-          <input type="month" class="dok-input" style="width:180px" value="${syerMonth}" onchange="syerMonth=this.value;render()">
-        </div>
-        <button class="btn btn-p" onclick="calcSyerDist()" style="margin-top:16px">⚙️ Proses &amp; Rekod</button>
-        <button class="btn" onclick="render()" style="margin-top:16px">🔄 Kira Semula</button>
-      </div>
-    </div>
-
-    <!-- Summary Cards -->
-    <div class="mde-syer-summaries" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
-      <div class="stat-card"><div class="sc-lbl">Jumlah Income</div><div class="sc-val" style="color:var(--green)">${fmtRM(mIncome)}</div></div>
-      <div class="stat-card"><div class="sc-lbl">Jumlah Expenses</div><div class="sc-val" style="color:var(--red)">${fmtRM(mExpense)}</div><div style="font-size:10px;color:var(--t3);margin-top:2px">termasuk gaji RM ${mGaji.toFixed(2)}</div></div>
-      <div class="stat-card"><div class="sc-lbl">Net Profit (= Baki)</div><div class="sc-val" style="color:${netProfit>=0?'var(--green)':'var(--red)'}">${fmtRM(netProfit)}</div></div>
-    </div>
-
-    <!-- Distribution Split -->
-    <div class="card" style="margin-bottom:12px;padding:16px">
-      <div style="font-size:14px;font-weight:800;margin-bottom:12px">📊 Ringkasan Pembahagian</div>
-      <div class="mde-syer-breakdown" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-        <div style="background:#f9fafb;border-radius:var(--r-md);padding:14px;border:1px solid var(--border)">
-          <div style="font-size:11px;color:var(--t2);font-weight:700;margin-bottom:6px">Konfigurasi</div>
-          <div style="font-size:13px;font-weight:700">Kedai: <span style="color:var(--blue)">${syerCfg.kedaiPct.toFixed(2)}%</span></div>
-          <div style="font-size:13px;font-weight:700">Syer: <span style="color:var(--purple)">${syerCfg.syerPct.toFixed(2)}%</span></div>
-        </div>
-        <div style="background:#f0fdf4;border-radius:var(--r-md);padding:14px;border:1px solid #bbf7d0">
-          <div style="font-size:11px;color:var(--t2);font-weight:700;margin-bottom:4px">Bahagian Kedai (${syerCfg.kedaiPct}%)</div>
-          <div style="font-size:20px;font-weight:900;color:var(--green)">${fmtRM(kedaiAmt)}</div>
-        </div>
-        <div style="background:#f5f3ff;border-radius:var(--r-md);padding:14px;border:1px solid #ddd6fe">
-          <div style="font-size:11px;color:var(--t2);font-weight:700;margin-bottom:4px">Pool Syer (${syerCfg.syerPct}%)</div>
-          <div style="font-size:20px;font-weight:900;color:var(--purple)">${fmtRM(syerPool)}</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Shareholder Distribution -->
-    <div class="card" style="margin-bottom:12px;padding:16px">
-      <div style="font-size:14px;font-weight:800;margin-bottom:4px">👥 Pembahagian Mengikut Pemegang Syer (${syerMonth})</div>
-      <div style="font-size:12px;color:var(--t2);margin-bottom:12px">
-        Jumlah % aktif: <b>${totalShPct.toFixed(2)}%</b> &nbsp;·&nbsp; Pool: <b>${fmtRM(syerPool)}</b>
-      </div>
-      <table style="width:100%;border-collapse:collapse">
-        <thead><tr>
-          <th style="text-align:left;padding:8px 12px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:12px">Nama</th>
-          <th style="text-align:center;padding:8px 12px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:12px">Peratus (%)</th>
-          <th style="text-align:right;padding:8px 12px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:12px">Jumlah (RM)</th>
-        </tr></thead>
-        <tbody>${shRows||`<tr><td colspan="3" style="text-align:center;padding:20px;color:var(--t2)">Tiada pemegang syer aktif</td></tr>`}</tbody>
-      </table>
-    </div>
-
-    <!-- History This Month -->
-    <div class="card" style="margin-bottom:12px;padding:16px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-        <div style="font-size:14px;font-weight:800">📋 Sejarah Pembahagian Bulan Ini</div>
-        <button class="btn btn-p sm" onclick="syerManualAdd()">＋ Tambah Manual</button>
-        <button class="btn sm" style="background:#fff3cd;color:#856404;border:1px solid #ffe08a" onclick="syerBersihDuplikat()">🧹 Bersih Duplikat</button>
-      </div>
-      ${mHistory.length?`<table style="width:100%;border-collapse:collapse">
-        <thead><tr>
-          <th style="text-align:left;padding:8px 12px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:12px">Nama</th>
-          <th style="text-align:center;padding:8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:12px">%</th>
-          <th style="text-align:right;padding:8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:12px">Jumlah (RM)</th>
-          <th style="padding:8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:12px">Status</th>
-          <th style="padding:8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:12px">Tarikh / Dibuat</th>
-          <th style="padding:8px;background:#f9fafb;border-bottom:2px solid var(--border)"></th>
-        </tr></thead>
-        <tbody>${histRows}</tbody>
-      </table>`:
-      `<div style="text-align:center;padding:24px;color:var(--t2);font-size:13px">📭 Tiada rekod pembahagian bulan ini.<br>Klik <b>Proses & Rekod</b> untuk jana auto atau <b>+ Tambah Manual</b>.</div>`}
-    </div>
-
-    <!-- All History -->
-    <div class="card" style="margin-bottom:12px;padding:16px">
-      <div style="font-size:14px;font-weight:800;margin-bottom:12px">🗂️ Semua Sejarah Pembahagian</div>
-      ${allHist.length?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
-        <thead><tr>
-          <th style="text-align:left;padding:8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:11px">Tarikh Bayar</th>
-          <th style="text-align:left;padding:8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:11px">Nama</th>
-          <th style="text-align:center;padding:8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:11px">%</th>
-          <th style="text-align:right;padding:8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:11px">Jumlah</th>
-          <th style="padding:8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:11px">Status</th>
-        </tr></thead>
-        <tbody>${allHistRows}</tbody>
-        <tfoot>
-          <tr style="background:#f0f4ff">
-            <td colspan="3" style="padding:10px 8px;font-size:12px;font-weight:700;color:var(--t2)">JUMLAH KESELURUHAN (${allHist.length} rekod)</td>
-            <td style="padding:10px 8px;text-align:right;font-size:15px;font-weight:900;color:var(--blue)">RM ${grandTotal.toFixed(2)}</td>
-            <td></td>
-          </tr>
-        </tfoot>
-      </table></div>`:
-      `<div style="text-align:center;padding:24px;color:var(--t2);font-size:13px">📭 Belum ada rekod pembahagian</div>`}
-    </div>
-
-    <!-- Total Per Pemegang Syer -->
-    <div class="card" style="margin-bottom:12px;padding:16px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-        <div>
-          <div style="font-size:14px;font-weight:800">📊 Jumlah Keseluruhan Per Pemegang Syer</div>
-          <div style="font-size:12px;color:var(--t2);margin-top:2px">Rekod semua pembahagian yang telah dibuat</div>
-        </div>
-        <div style="background:var(--blue-lt);border-radius:var(--r-lg);padding:10px 16px;text-align:right">
-          <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.4px">Grand Total</div>
-          <div style="font-size:20px;font-weight:900;color:var(--blue)">RM ${grandTotal.toFixed(2)}</div>
-        </div>
-      </div>
-      ${Object.keys(totalBySh).length?`
-      <table style="width:100%;border-collapse:collapse">
-        <thead><tr>
-          <th style="text-align:left;padding:10px 14px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.4px">Nama Pemegang Syer</th>
-          <th style="text-align:center;padding:10px 8px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.4px">Bil. Bayaran</th>
-          <th style="padding:10px 14px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.4px">Nisbah</th>
-          <th style="text-align:right;padding:10px 14px;background:#f9fafb;border-bottom:2px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.4px">Jumlah Diterima</th>
-        </tr></thead>
-        <tbody>${totalShRows}</tbody>
-      </table>`:`<div style="text-align:center;padding:24px;color:var(--t2);font-size:13px">📭 Belum ada data</div>`}
-    </div>
-
-    <!-- Config Card -->
-    <div class="card" style="margin-bottom:12px;padding:16px">
-      <div style="font-size:14px;font-weight:800;margin-bottom:12px">⚙️ Konfigurasi Pembahagian</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
-        <div class="dok-field">
-          <label>% Bahagian Kedai</label>
-          <input type="number" class="dok-input" value="${syerCfg.kedaiPct}" min="0" max="100" step="0.01"
-            oninput="syerCfg.kedaiPct=+this.value;syerCfg.syerPct=+(100-syerCfg.kedaiPct).toFixed(2)">
-        </div>
-        <div class="dok-field">
-          <label>% Pool Syer</label>
-          <input type="number" class="dok-input" value="${syerCfg.syerPct}" min="0" max="100" step="0.01"
-            oninput="syerCfg.syerPct=+this.value;syerCfg.kedaiPct=+(100-syerCfg.syerPct).toFixed(2)">
-        </div>
-      </div>
-      <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px">Pemegang Syer:</div>
-      ${shConfig}
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <button class="btn sm" onclick="syerCfg.shareholders.push({id:'sh'+Date.now(),name:'Nama Baru',pct:0,active:true});render()">+ Tambah Pemegang</button>
-        <button class="btn btn-p sm" onclick="saveSyer();alert('✅ Konfigurasi disimpan!');render()">💾 Simpan Konfigurasi</button>
-      </div>
-    </div>
-
+  const l=mdeAdL, esc=mdeAdEsc, money=mdeAdMoney;
+  const percent=n=>Number(n).toFixed(2)+'%';
+  const monthDate=new Date(mKey+'-01T00:00:00Z');
+  const monthName=Number.isNaN(monthDate.getTime())?esc(mKey):new Intl.DateTimeFormat(l('en-MY','ms-MY'),{month:'long',year:'numeric',timeZone:'UTC'}).format(monthDate);
+  const tile=(label,value,tone='',note='')=>`<div class="mde-ad-kpi" data-tone="${tone}"><span>${label}</span><b>${value}</b>${note?`<small>${note}</small>`:''}</div>`;
+  const title=(label,side='')=>`<div class="mde-ad-panel-head"><h2>${label}</h2>${side}</div>`;
+  const empty=label=>`<p class="mde-ad-empty">${label}</p>`;
+  const button=(label,action,primary=false)=>`<button type="button" ${primary?'class="mde-ad-primary"':''} onclick="${action}">${label}</button>`;
+  const cols={name:l('Name','Nama'),pct:l('Share','Syer'),amount:l('Amount','Jumlah'),status:l('Status','Status'),date:l('Date','Tarikh'),actions:l('Actions','Tindakan'),records:l('Records','Rekod')};
+  const table=(headers,rows,stack=false)=>`<table role="table" class="mde-share-table ${stack?'mde-share-stack':''}"><thead role="rowgroup"><tr role="row">${headers.map(x=>`<th role="columnheader" scope="col">${x}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows.map(row=>`<tr role="row">${row.map((v,i)=>`<td role="cell" class="${i===0?'mde-share-lead':''}" data-label="${headers[i]}"><div class="mde-share-cell">${v}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const amount=n=>`<strong class="mde-share-amount">${money(n)}</strong>`;
+  const badge=h=>`<span class="mde-ad-status" data-tone="${h.status==='paid'?'paid':'pending'}">${h.status==='paid'?l('Paid','Dibayar'):l('Pending','Belum bayar')}</span>`;
+  const name=h=>`<strong>${esc(h.name)}</strong>${h.manual?' <small class="mde-share-manual">Manual</small>':''}`;
+  const actions=h=>`<div class="mde-ad-actions">
+    ${h.status==='paid'?'':`<button type="button" data-id="${esc(h.id)}" onclick="markSyerPaid(this.dataset.id)">${l('Mark paid','Tanda dibayar')}</button>`}
+    <button type="button" class="mde-share-danger" data-id="${esc(h.id)}" onclick="delSyerHistory(this.dataset.id)">${l('Delete','Padam')}</button>
   </div>`;
+  const shRows=syerCfg.shareholders.filter(sh=>sh.active).map(sh=>[`<strong>${esc(sh.name)}</strong>`,percent(sh.pct),amount(syerPool*(sh.pct/100))]);
+  const histRows=mHistory.map(h=>[name(h),h.pct?percent(h.pct):'—',amount(h.amount),badge(h),esc(h.txDate||h.createdAt||'—')+(h.txId?` <small class="mde-share-linked">${l('In Transactions','Dalam Transaksi')}</small>`:''),actions(h)]);
+  const allRows=allHist.map(h=>[name(h),esc(h.txDate||h.month||'—'),h.pct?percent(h.pct):'—',amount(h.amount),badge(h)]);
+  const totals=Object.entries(totalBySh).sort((a,b)=>b[1]-a[1]).map(([key,value])=>[`<strong>${esc(key)}</strong>`,countBySh[key],(grandTotal>0?(value/grandTotal*100).toFixed(1):'0')+'%',amount(value)]);
+  const shConfig=syerCfg.shareholders.map((sh,i)=>`<div class="mde-share-config-row">
+    <label>${cols.name}<input type="text" value="${esc(sh.name)}" oninput="syerCfg.shareholders[${i}].name=this.value"></label>
+    <label>${l('Share (%)','Syer (%)')}<input type="number" min="0" max="100" step="0.01" value="${esc(sh.pct)}" oninput="syerCfg.shareholders[${i}].pct=+this.value"></label>
+    <label class="mde-share-check"><input type="checkbox" ${sh.active?'checked':''} onchange="syerCfg.shareholders[${i}].active=this.checked"> ${l('Active','Aktif')}</label>
+    <div class="mde-ad-actions">${button(l('Remove','Buang'),'syerCfg.shareholders.splice('+i+',1);saveSyer();render()')}</div>
+  </div>`).join('');
+  return `<section class="fin-wrap mde-ad mde-share">
+    <section class="mde-ad-panel">
+      ${title(l('Distribution by month','Pembahagian mengikut bulan'))}
+      <div class="mde-share-toolbar">
+        <label>${l('Month','Bulan')}<input type="month" value="${esc(syerMonth)}" onchange="if(this.value){syerMonth=this.value;render();}else{this.value=syerMonth;}"></label>
+        <div class="mde-ad-actions">${button(l('Process &amp; record','Proses &amp; rekod'),'calcSyerDist()',true)}${button(l('Recalculate','Kira semula'),'render()')}</div>
+      </div>
+    </section>
+    <div class="mde-share-kpis">
+      ${tile(l('Income','Pendapatan'),money(mIncome),'income')}
+      ${tile(l('Expenses','Belanja'),money(mExpense),'expense',l('Includes payroll: ','Termasuk gaji: ')+money(mGaji))}
+      ${tile(l('Balance','Baki'),money(netProfit),'balance')}
+    </div>
+    <section class="mde-ad-panel">
+      ${title(l('Distribution summary','Ringkasan pembahagian'),`<span>${monthName}</span>`)}
+      <div class="mde-share-split">
+        ${tile(l('Shop allocation','Bahagian kedai')+' · '+percent(syerCfg.kedaiPct),money(kedaiAmt))}
+        ${tile(l('Share pool','Tabung syer')+' · '+percent(syerCfg.syerPct),money(syerPool),'balance')}
+      </div>
+    </section>
+    <section class="mde-ad-panel">
+      ${title(l('Shareholders','Pemegang syer'),`<span>${l('Active share','Syer aktif')}: <b>${percent(totalShPct)}</b></span>`)}
+      ${shRows.length?table([cols.name,cols.pct,cols.amount],shRows):empty(l('No active shareholders.','Tiada pemegang syer aktif.'))}
+    </section>
+    <section class="mde-ad-panel">
+      ${title(l('Monthly distribution records','Rekod pembahagian bulanan'),`<div class="mde-ad-actions">${button(l('Add manually','Tambah manual'),'syerManualAdd()')}${button(l('Review duplicates','Semak duplikat'),'syerBersihDuplikat()')}</div>`)}
+      ${histRows.length?table([cols.name,cols.pct,cols.amount,cols.status,cols.date,cols.actions],histRows,true):empty(l('No distributions recorded for this month.','Tiada pembahagian direkodkan untuk bulan ini.'))}
+    </section>
+    <details class="mde-ad-panel mde-share-history">
+      <summary><strong>${l('All distribution records','Semua rekod pembahagian')}</strong><span>${allHist.length} ${cols.records.toLowerCase()}</span></summary>
+      ${allRows.length?table([cols.name,cols.date,cols.pct,cols.amount,cols.status],allRows,true):empty(l('No distributions recorded yet.','Belum ada rekod pembahagian.'))}
+    </details>
+    <section class="mde-ad-panel">
+      ${title(l('Totals by shareholder','Jumlah mengikut pemegang syer'),`<span>${l('Total recorded','Jumlah direkodkan')}: ${amount(grandTotal)}</span>`)}
+      ${totals.length?table([cols.name,cols.records,l('Proportion','Nisbah'),cols.amount],totals,true):empty(l('No shareholder totals yet.','Belum ada jumlah pembahagian.'))}
+    </section>
+    <section class="mde-ad-panel">
+      ${title(l('Distribution settings','Tetapan pembahagian'))}
+      <div class="mde-share-split mde-share-rates">
+        <label>${l('Shop allocation (%)','Bahagian kedai (%)')}<input name="shop-share" type="number" min="0" max="100" step="0.01" value="${esc(syerCfg.kedaiPct)}" oninput="syerCfg.kedaiPct=+this.value;syerCfg.syerPct=+(100-syerCfg.kedaiPct).toFixed(2);this.closest('.mde-share-rates').querySelector('[name=pool-share]').value=syerCfg.syerPct"></label>
+        <label>${l('Share pool (%)','Tabung syer (%)')}<input name="pool-share" type="number" min="0" max="100" step="0.01" value="${esc(syerCfg.syerPct)}" oninput="syerCfg.syerPct=+this.value;syerCfg.kedaiPct=+(100-syerCfg.syerPct).toFixed(2);this.closest('.mde-share-rates').querySelector('[name=shop-share]').value=syerCfg.kedaiPct"></label>
+      </div>
+      <h3 class="mde-share-config-label">${l('Shareholder settings','Tetapan pemegang syer')}</h3>
+      <div class="mde-share-config">${shConfig}</div>
+      <div class="mde-ad-actions mde-share-settings-actions">
+        ${button(l('Add shareholder','Tambah pemegang'),'syerCfg.shareholders.push({id:\'sh\'+Date.now(),name:\'Nama Baru\',pct:0,active:true});render()')}
+        ${button(l('Save settings','Simpan tetapan'),'saveSyer();alert(mdeAdL(\'Settings saved.\',\'Tetapan disimpan.\'));render()',true)}
+      </div>
+    </section>
+  </section>`;
 }
 
 window.calcSyerDist=async ()=>{
