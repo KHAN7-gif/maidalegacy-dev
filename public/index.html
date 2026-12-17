@@ -4623,6 +4623,24 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-ad-kpi.pay-total{background:#f4e3ef;color:var(--ad-accent)}
 #root .mde-ad-kpi span{display:block;font-size:11px;font-weight:750;margin-bottom:4px}
 #root .mde-ad-kpi b{display:block;font-size:clamp(15px,2.4vw,24px);letter-spacing:-.02em;overflow-wrap:anywhere}
+/* Share Distribution dialogs share the Administration palette and phone-safe controls. */
+.mde-share-dialog{box-sizing:border-box;width:min(460px,calc(100% - 24px));max-width:none;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #d7d9e0;border-radius:17px;margin:auto;padding:clamp(14px,4vw,22px);background:#f0f1f3;color:#26272e;box-shadow:0 16px 40px #20202b36}
+.mde-share-dialog::backdrop{background:rgba(29,29,38,.52)}
+.mde-share-dialog h2{margin:0 0 11px;font-size:clamp(17px,4.5vw,22px);line-height:1.2;letter-spacing:-.025em}
+.mde-share-dialog p{margin:0 0 9px;font-size:14px;line-height:1.45}
+.mde-share-dialog .mde-share-dialog-note{color:#555963}
+.mde-share-dialog-fields,.mde-share-dialog-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.mde-share-dialog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mde-share-dialog label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;color:#555963;font-size:12px;font-weight:750}
+.mde-share-dialog :is(input:not([type=checkbox]),select){box-sizing:border-box;inline-size:100%;min-inline-size:0;max-inline-size:100%;min-height:44px;margin:0;padding:6px 8px;border:1px solid #d7d9e0;border-radius:9px;background:#fff;color:#26272e;font:inherit;font-size:16px;font-weight:400}
+.mde-share-dialog input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:start}
+.mde-share-dialog input[type=date]::-webkit-date-and-time-value{min-width:0;margin:0;text-align:start}
+.mde-share-dialog .mde-share-dialog-check{display:flex;align-items:center;gap:8px;border-radius:9px;background:#e4e5e8;padding:8px;color:#26272e;min-height:40px}
+.mde-share-dialog input[type=checkbox]{width:17px;height:17px;flex:0 0 17px;margin:0;accent-color:#8d205e}
+.mde-share-dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;margin-top:12px}
+.mde-share-dialog-actions button{min-height:44px;padding:6px 12px;border:1px solid #d7d9e0;border-radius:9px;background:#fff;color:#26272e;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.mde-share-dialog-actions .mde-share-dialog-primary{background:#8d205e;border-color:#8d205e;color:#fff}
+.mde-share-dialog :is(button,input,select):focus-visible{outline:2px solid #8d205e;outline-offset:2px}
 /* Administration: Share Distribution */
 #root .mde-share :is(.mde-share-kpis,.mde-share-split,.mde-share-config,.mde-share-config-row){display:grid;gap:8px;min-width:0}
 #root .mde-share .mde-share-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -8987,7 +9005,7 @@ function renderSyer(){
       ${title(l('Distribution by month','Pembahagian mengikut bulan'))}
       <div class="mde-share-toolbar">
         <label>${l('Month','Bulan')}<input type="month" value="${esc(syerMonth)}" onchange="if(this.value){syerMonth=this.value;render();}else{this.value=syerMonth;}"></label>
-        <div class="mde-ad-actions">${button(l('Process &amp; record','Proses &amp; rekod'),'calcSyerDist()',true)}${button(l('Recalculate','Kira semula'),'render()')}</div>
+        <div class="mde-ad-actions">${button(l('Process &amp; record','Proses &amp; rekod'),'syerConfirmProcess()',true)}${button(l('Recalculate','Kira semula'),'render()')}</div>
       </div>
     </section>
     <div class="mde-share-kpis">
@@ -9190,59 +9208,81 @@ window.delSyerHistory=id=>{
   syerHistory=syerHistory.filter(x=>String(x.id)!==String(id));saveSyer();render();
 };
 
-window.syerManualAdd=function(){
-  // Get active shareholders for dropdown
-  const shOpts=syerCfg.shareholders.filter(s=>s.active)
-    .map(s=>`<option value="${s.name}" data-pct="${s.pct}">${s.name} (${s.pct}%)</option>`).join('');
-  const mKey=syerMonth;
-  const [mY,mM]=mKey.split('-');
-  const lastDay=new Date(+mY,+mM,0).getDate();
-  const defaultDate=`${mKey}-${String(lastDay).padStart(2,'0')}`;
+function mdeShowSyerDialog(id, title, body, opener){
+  if(document.getElementById(id))return null;
+  const dialog=document.createElement('dialog');
+  dialog.id=id;
+  dialog.className='mde-share-dialog';
+  dialog.setAttribute('aria-labelledby',id+'Title');
+  dialog.innerHTML=`<h2 id="${id}Title">${title}</h2>${body}`;
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(opener?.isConnected)opener.focus();
+  },{once:true});
+  document.body.append(dialog);
+  dialog.showModal();
+  return dialog;
+}
+window.syerConfirmProcess=function(){
+  if(window._syerBusy)return;
+  const l=mdeAdL, month=syerMonth, opener=document.activeElement;
+  const label=new Intl.DateTimeFormat(l('en-MY','ms-MY'),{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(month+'-01T00:00:00Z'));
+  const dialog=mdeShowSyerDialog(
+    'syerProcessModal',
+    l('Confirm share distribution','Sahkan pembahagian syer'),
+    `<p id="syerProcessDescription">${l('Process the distribution for','Proses pembahagian untuk')} <strong>${mdeAdEsc(label)}</strong>?</p>
+     <p class="mde-share-dialog-note">${l('This records shareholder payments and adds them to Transactions as expenses. If records already exist for this month, you will be asked separately before replacing them.','Tindakan ini merekodkan bayaran pemegang syer dan memasukkannya sebagai belanja dalam Transaksi. Jika rekod bulan ini sudah ada, pengesahan berasingan diperlukan sebelum menggantikannya.')}</p>
+     <form method="dialog" class="mde-share-dialog-actions">
+       <button type="submit" value="cancel" autofocus>${l('Cancel','Batal')}</button>
+       <button type="submit" value="record" class="mde-share-dialog-primary">${l('Confirm &amp; record','Sahkan &amp; rekod')}</button>
+     </form>`, opener);
+  if(!dialog)return;
+  dialog.setAttribute('aria-describedby','syerProcessDescription');
+  dialog.addEventListener('close',()=>{
+    if(dialog.returnValue==='record'&&syerMonth===month)void window.calcSyerDist();
+  },{once:true});
+};
 
-  const html=`<div class="modal-overlay show" id="syerManualModal">
-    <div class="modal-box" style="max-width:460px;width:95%;border-radius:20px;padding:26px 24px">
-      <div style="font-size:17px;font-weight:800;margin-bottom:18px;letter-spacing:-.3px">➕ Tambah Pembahagian Manual</div>
-      <div class="dok-field" style="margin-bottom:10px">
-        <label>Pemegang Syer *</label>
-        <select class="dok-input" id="smName" onchange="syerAutoFill()">
-          <option value="">-- Pilih Pemegang Syer --</option>
-          ${shOpts}
-          <option value="__custom__">✏️ Nama lain (isi manual)</option>
-        </select>
-      </div>
-      <div class="dok-field" id="smCustomWrap" style="margin-bottom:10px;display:none">
-        <label>Nama (manual)</label>
-        <input class="dok-input" id="smCustomName" placeholder="Nama pemegang syer...">
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-        <div class="dok-field">
-          <label>Peratus Syer (%)</label>
-          <input type="number" class="dok-input" id="smPct" value="0" min="0" max="100" step="0.01" oninput="syerAutoCalc()">
-        </div>
-        <div class="dok-field">
-          <label>Jumlah (RM) *</label>
-          <input type="number" class="dok-input" id="smAmt" value="0" min="0" step="0.01">
-        </div>
-      </div>
-      <div class="dok-field" style="margin-bottom:10px">
-        <label>Tarikh Bayaran *</label>
-        <input type="date" class="dok-input" id="smDate" value="${defaultDate}">
-      </div>
-      <div class="dok-field" style="margin-bottom:10px">
-        <label>Catatan</label>
-        <input class="dok-input" id="smNotes" placeholder="Catatan pembahagian...">
-      </div>
-      <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:var(--r-md);padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:8px">
-        <input type="checkbox" id="smLinkTx" checked style="width:16px;height:16px;accent-color:var(--green)">
-        <label for="smLinkTx" style="font-size:12px;font-weight:700;color:var(--green);cursor:pointer">📊 Auto masuk Transaksi Harian sebagai Perbelanjaan</label>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button class="btn sm" onclick="document.getElementById('syerManualModal').remove()">Batal</button>
-        <button class="btn btn-p sm" onclick="saveSyerManual()">💾 Simpan</button>
-      </div>
+window.syerManualAdd=function(){
+  const l=mdeAdL, esc=mdeAdEsc;
+  const shOpts=syerCfg.shareholders.filter(s=>s.active)
+    .map(s=>`<option value="${esc(s.name)}" data-pct="${esc(s.pct)}">${esc(s.name)} (${esc(s.pct)}%)</option>`).join('');
+  const [mY,mM]=syerMonth.split('-');
+  const lastDay=new Date(+mY,+mM,0).getDate();
+  const defaultDate=`${syerMonth}-${String(lastDay).padStart(2,'0')}`;
+  const html=`<div class="mde-share-dialog-fields">
+    <label for="smName">${l('Shareholder *','Pemegang syer *')}
+      <select id="smName" onchange="syerAutoFill()">
+        <option value="">${l('Choose shareholder','Pilih pemegang syer')}</option>
+        ${shOpts}
+        <option value="__custom__">${l('Other name (manual entry)','Nama lain (isi manual)')}</option>
+      </select>
+    </label>
+    <div id="smCustomWrap" style="display:none">
+      <label for="smCustomName">${l('Name (manual entry)','Nama (isi manual)')}
+        <input id="smCustomName" placeholder="${l('Shareholder name','Nama pemegang syer')}">
+      </label>
     </div>
+    <div class="mde-share-dialog-grid">
+      <label for="smPct">${l('Share (%)','Syer (%)')}
+        <input type="number" id="smPct" value="0" min="0" max="100" step="0.01" inputmode="decimal" oninput="syerAutoCalc()">
+      </label>
+      <label for="smAmt">${l('Amount (RM) *','Jumlah (RM) *')}
+        <input type="number" id="smAmt" value="0" min="0" step="0.01" inputmode="decimal">
+      </label>
+    </div>
+    <label for="smDate">${l('Payment date *','Tarikh bayaran *')}<input type="date" id="smDate" value="${esc(defaultDate)}"></label>
+    <label for="smNotes">${l('Notes','Catatan')}<input id="smNotes" placeholder="${l('Optional','Pilihan')}"></label>
+    <label for="smLinkTx" class="mde-share-dialog-check">
+      <input type="checkbox" id="smLinkTx" checked>
+      <span>${l('Add to Transactions as an expense','Masukkan dalam Transaksi sebagai belanja')}</span>
+    </label>
+  </div>
+  <div class="mde-share-dialog-actions">
+    <button type="button" onclick="this.closest('dialog').close()">${l('Cancel','Batal')}</button>
+    <button type="button" class="mde-share-dialog-primary" onclick="saveSyerManual()">${l('Save','Simpan')}</button>
   </div>`;
-  document.body.insertAdjacentHTML('beforeend',html);
+  mdeShowSyerDialog('syerManualModal',l('Add manual distribution','Tambah pembahagian manual'),html,document.activeElement);
 };
 
 window.syerAutoFill=function(){
