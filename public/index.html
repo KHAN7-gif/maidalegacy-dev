@@ -4668,6 +4668,54 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-set-user-modal input:not([type=checkbox]){font-size:16px}
 }
 </style>
+<style id="mde-ps-dialog-workspace">
+:is(#ps-modal-persistent,#psSwitchSheet){width:min(100% - 24px,480px);max-width:none;max-height:90vh;max-height:90dvh;box-sizing:border-box;margin:auto;padding:clamp(12px,3vw,19px);border:1px solid #d7d9e0;border-radius:17px;background:#e4e5e8;color:#26272e;overflow:auto;overscroll-behavior:contain;box-shadow:0 16px 40px #20202b36}
+:is(#ps-modal-persistent,#psSwitchSheet)::backdrop{background:#26263082}
+#psSwitchSheet{width:min(100% - 24px,540px)}
+#ps-modal-persistent .ps-mt2,#psSwitchSheet .ps-sw-title{margin:0 0 5px;font-size:clamp(17px,4.6vw,21px);line-height:1.2;text-align:left;color:#26272e}
+#ps-modal-persistent .ps-ms2{margin:0;font-size:13px;line-height:1.5;color:#555963;text-align:left}
+#ps-modal-persistent .ps-ms2 p{margin:7px 0 0}
+#ps-modal-persistent .mde-ps-dialog-detail{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;background:#f7f7f9;border-radius:9px;padding:8px;color:#26272e}
+#ps-modal-persistent .mde-ps-dialog-detail span{font-weight:800;color:#93216a}
+#ps-modal-persistent .mde-ps-dialog-warning{padding:8px;border-radius:9px;background:#f9e9eb;color:#8a2337}
+:is(#ps-modal-persistent .ps-mbtns,#psSwitchSheet .mde-ps-sw-footer){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+:is(#ps-modal-persistent .ps-mb,#psSwitchSheet :is(.ps-sw-cancel,.ps-sw-confirm)){box-sizing:border-box;min-height:44px;margin:0;padding:6px 8px;border:1px solid #d7d9e0;border-radius:9px;background:#f7f7f9;color:#26272e;font:750 13px system-ui;cursor:pointer;box-shadow:none;transform:none}
+:is(#ps-modal-persistent #ps-mOk-p,#psSwitchSheet #psSwitchConfirm){display:block;background:#8d205e;border-color:#8d205e;color:#fff}
+#ps-modal-persistent[data-tone=danger] #ps-mOk-p{background:#a1263d;border-color:#a1263d;color:#fff}
+#psSwitchSheet .mde-ps-sw-footer button{width:100%}
+#psSwitchSheet #psSwitchConfirm:disabled{background:#d9dbe0;border-color:#d9dbe0;color:#555963;cursor:default}
+:is(#ps-modal-persistent,#psSwitchSheet) button:focus-visible{outline:2px solid #93216a;outline-offset:2px}
+#psSwitchSheet .ps-switch-box{width:auto;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+#psSwitchSheet .ps-sw-hdr{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:5px 10px;padding:0 0 7px;border:0;background:transparent}
+#psSwitchSheet .ps-sw-sub{margin:2px 0 0;font-size:12px;color:#555963}
+#psSwitchSheet .ps-sw-pill{border:0;background:#f4e3ef;color:#772456}
+#psSwitchSheet .ps-sw-info{margin:0;padding:8px;border:1px solid #d7d9e0;border-radius:9px;background:#f7f7f9;color:#555963}
+#psSwitchSheet .ps-sw-row{display:flex;gap:4px 8px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:12px;color:#555963}
+#psSwitchSheet #psSwPreview{margin-top:6px;padding-top:7px;border-top:1px solid #d7d9e0;font-size:12px;line-height:1.35}
+#psSwitchSheet .mde-ps-sw-total{color:#93216a}
+#psSwitchSheet [data-tone=expense]{color:#a1263d}
+#psSwitchSheet [data-tone=income]{color:#17623e}
+#psSwitchSheet .ps-sw-sec-title{padding:8px 0 4px;color:#555963}
+#psSwitchSheet .ps-sw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0}
+#psSwitchSheet .ps-sw-st{display:grid;place-content:center;min-width:0;min-height:52px;border:1px solid #d7d9e0;border-radius:9px;background:#f7f7f9;padding:5px 3px;color:#26272e;overflow-wrap:anywhere}
+#psSwitchSheet .ps-sw-st:hover{border-color:#bf91ad}
+#psSwitchSheet .ps-sw-st[aria-pressed=true]{background:#f4e3ef;border-color:#ab6b93;color:#772456}
+#psSwitchSheet .st-num{display:block;color:#555963;font-size:10px}
+#psSwitchSheet .mde-ps-sw-empty{grid-column:1/-1;margin:0;padding:7px;font-size:12px;color:#555963}
+@media(max-width:450px){#psSwitchSheet .ps-sw-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Keep the other booking tabs on the same neutral surfaces without changing station colors or chart series. */
+#root .mde-ps-booking :is(#ps-vAnal,#ps-vPrice,#ps-vStation) .ps-card{background:#e4e5e8;border-radius:15px;box-shadow:none}
+#root .mde-ps-booking #ps-vAnal :is(.ps-cw,.ps-smc,.ps-fb),#root .mde-ps-booking #ps-vPrice .ps-pi{background:#f7f7f9;border-color:#d7d9e0;border-radius:9px;box-shadow:none}
+#root .mde-ps-booking #ps-vPrice :is(.ps-btn-edit,.ps-btn-save){border-radius:9px;box-shadow:none;min-height:40px}
+#root .mde-ps-booking #ps-vPrice .ps-btn-save{background:#8d205e;color:#fff}
+#root .mde-ps-booking #ps-vPrice .ps-btn-edit{background:#f7f7f9;color:#26272e;border:1px solid #d7d9e0}
+#root .mde-ps-booking #ps-vAnal input:is([type=date],[type=month]){min-inline-size:0;max-inline-size:100%;min-height:40px;appearance:none;-webkit-appearance:none}
+#root .mde-ps-booking #ps-vAnal input::-webkit-date-and-time-value{min-width:0;text-align:start}
+@media(max-width:720px){
+  #root .mde-ps-booking #ps-vPrice .mde-ps-promo-grid{grid-template-columns:minmax(0,1fr)!important}
+  #root .mde-ps-booking #ps-vAnal input:is([type=date],[type=month]){font-size:16px!important}
+}
+</style>
 <style id="mde-ps-record-workspace">
 #root #ps-vList .mde-psr{--psr-card:#e4e5e8;--psr-field:#f7f7f9;--psr-border:#d7d9e0;--psr-ink:#26272e;--psr-sub:#555963;--psr-accent:#93216a;display:grid;gap:8px;min-width:0;color:var(--psr-ink);container-type:inline-size}
 #root #ps-vList .mde-ps-section-head{margin:0}
@@ -9825,25 +9873,34 @@ function psHasOvlp(sid,date,st,et,excl=null){const s=new Date(st).getTime(),e=ne
 let _ps_tt;
 function psToast(m,c=''){const e=document.getElementById('ps-toast');if(!e)return;e.textContent=m;e.className='ps-toast-mod show '+(c||'');clearTimeout(_ps_tt);_ps_tt=setTimeout(()=>e.className='ps-toast-mod',3500);}
 function psConfirm2(t,s,cls,cb){
-  var modal=document.getElementById('ps-modal-persistent');
-  if(!modal){
-    modal=document.createElement('div');
-    modal.id='ps-modal-persistent';
-    modal.innerHTML='<div class="ps-mbox"><div class="ps-mt2" id="ps-mT-p"></div><div class="ps-ms2" id="ps-mS-p"></div><div class="ps-mbtns"><button class="ps-mb ps-mb-c" onclick="psCloseModal()">Batal</button><button class="ps-mb ps-mb-ok" id="ps-mOk-p">Sahkan</button></div></div>';
-    modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px';
-    document.body.appendChild(modal);
-  }
-  document.getElementById('ps-mT-p').textContent=t;
-  document.getElementById('ps-mS-p').innerHTML=s;
-  var b=document.getElementById('ps-mOk-p');
-  b.className='ps-mb '+cls;
-  b.onclick=null;
-  b.addEventListener('click',function _cb(){b.removeEventListener('click',_cb);psCloseModal();try{cb();}catch(e){console.error(e);}},{once:true});
-  modal.style.display='flex';
+  psCloseModal();
+  const l=mdeAdL, opener=document.activeElement;
+  const modal=document.createElement('dialog');
+  modal.id='ps-modal-persistent';
+  modal.setAttribute('aria-labelledby','ps-mT-p');
+  modal.setAttribute('aria-describedby','ps-mS-p');
+  modal.dataset.tone=cls==='ps-mb-d'?'danger':'primary';
+  modal.innerHTML=`<h2 class="ps-mt2" id="ps-mT-p"></h2><div class="ps-ms2" id="ps-mS-p"></div>
+    <div class="ps-mbtns"><button type="button" class="ps-mb ps-mb-c" autofocus>${l('Cancel','Batal')}</button>
+    <button type="button" class="ps-mb" id="ps-mOk-p">${l('Confirm','Sahkan')}</button></div>`;
+  modal.querySelector('#ps-mT-p').textContent=t;
+  modal.querySelector('#ps-mS-p').innerHTML=s;
+  modal.querySelector('.ps-mb-c').onclick=()=>psCloseModal();
+  modal.querySelector('#ps-mOk-p').onclick=function(){
+    if(!modal.open)return;
+    this.disabled=true;
+    psCloseModal();
+    try{cb();}catch(e){console.error(e);}
+  };
+  modal.addEventListener('cancel',e=>{e.preventDefault();psCloseModal();});
+  modal.addEventListener('close',()=>{modal.remove();if(opener?.isConnected)opener.focus({preventScroll:true});},{once:true});
+  document.body.appendChild(modal);
+  modal.showModal();
 }
 function psCloseModal(){
-  var m=document.getElementById('ps-modal-persistent');if(m)m.style.display='none';
-  var o=document.getElementById('ps-modal');if(o)o.classList.remove('show');
+  const modal=document.getElementById('ps-modal-persistent');
+  if(modal){if(modal.open)modal.close();modal.remove();}
+  document.getElementById('ps-modal')?.classList.remove('show');
 }
 
 // Beep & Speak
@@ -10066,8 +10123,11 @@ function psPanelTamat(id){
 }
 function psAddJoyPanel(id){
   const b=ps_bks.find(b=>String(b.id)===String(id));if(!b)return;
-  const st=PS_STATIONS.find(s=>s.id===b.sid);const isPS5=st?.type==='PS5';const price=PS_JOY_PRICE[st?.type]||5;const lbl=isPS5?'DS5':'DS4';
-  const _cur=isPS5?(b.xDS5||0):(b.xDS4||0);psConfirm2(`Tambah Joystik ${lbl} #${_cur+1}`,`${st?.name} (${st?.type})<br>Joystik ke-${_cur+1} = <strong>RM ${price}</strong>`,'ps-mb-ok',()=>{if(isPS5)b.xDS5=(b.xDS5||0)+1;else b.xDS4=(b.xDS4||0)+1;b.amt+=price;psSave();psRPanel();psToast(`${lbl} #${_cur+1} ditambah · +RM${price}`,'g');});
+  const st=PS_STATIONS.find(s=>s.id===b.sid), isPS5=st?.type==='PS5', price=PS_JOY_PRICE[st?.type]||5, lbl=isPS5?'DS5':'DS4';
+  const l=mdeAdL,esc=mdeAdEsc, count=isPS5?(b.xDS5||0):(b.xDS4||0);
+  psConfirm2(l('Add controller','Tambah alat kawalan')+' '+lbl+' #'+(count+1)+'?',
+    `<p class="mde-ps-dialog-detail"><strong>${esc(st?.name||l('Station','Stesen'))}</strong><span>+ ${mdeAdMoney(price)}</span></p><p>${l('The extra controller will be added to the booking total.','Caj alat kawalan tambahan akan dimasukkan dalam jumlah tempahan.')}</p>`,
+    'ps-mb-ok',()=>{if(isPS5)b.xDS5=(b.xDS5||0)+1;else b.xDS4=(b.xDS4||0)+1;b.amt+=price;psSave();psRPanel();if(ps_av==='senarai')psRList();psToast(`${lbl} #${count+1} ${l('added','ditambah')} · +${mdeAdMoney(price)}`,'g');});
 }
 
 // Booking Form
@@ -10461,12 +10521,15 @@ function psAdd1h(id){
 }
 function psAddJoy(id){const b=ps_bks.find(b=>String(b.id)===String(id));if(!b)return;const st=PS_STATIONS.find(s=>s.id===b.sid);const price=PS_JOY_PRICE[st?.type]||5;b.amt+=price;psSave();psRList();psToast(`Joy ditambah · +RM${price}`,'g');}
 function psBatalBk(id){
-  const b=ps_bks.find(b=>String(b.id)===String(id));if(!b)return;
-  const st=PS_STATIONS.find(s=>s.id===b.sid);
-  const statusLbl=b.status==='a'?'AKTIF':'SELESAI';
+  if(currentUser?.role!=='Admin')return;
+  const b=ps_bks.find(b=>String(b.id)===String(id));if(!b||b.status==='x')return;
+  const st=PS_STATIONS.find(s=>s.id===b.sid), l=mdeAdL,esc=mdeAdEsc;
+  const statusLbl=b.status==='a'?l('Active','Aktif'):l('Completed','Selesai');
   psConfirm2(
-    '✕ Batalkan Booking',
-    `<strong>${st?.name||'Station'} (${st?.type})</strong> · #${b.no||b.id}<br>Status semasa: <strong>${statusLbl}</strong><br>Tempoh: ${b.dur} jam · ${b.players}P · ${(b.payment||'cash').toUpperCase()}<br><br><span style="color:#ff3b30;font-weight:700">Jumlah RM ${b.amt.toFixed(2)} TIDAK akan dikira dalam jumlah harian.</span><br><br>Station akan kembali ke status <strong>Kosong</strong>. Rekod ini disimpan sebagai DIBATALKAN dan boleh dilihat dalam filter "Dibatalkan".`,
+    l('Cancel this booking?','Batalkan tempahan ini?'),
+    `<p class="mde-ps-dialog-detail"><strong>${esc(st?.name||l('Station','Stesen'))} · #${esc(b.no||b.id)}</strong><span>${mdeAdMoney(b.amt)}</span></p>
+      <p>${statusLbl} · ${esc(b.dur)} ${l('hr','jam')} · ${esc(b.players)}P · ${esc((b.payment||'cash').toUpperCase())}</p>
+      <p class="mde-ps-dialog-warning">${l('This amount will be excluded from the daily total. You can still find the booking under Cancelled.','Jumlah ini tidak dikira dalam jumlah harian. Rekod masih boleh dilihat di bawah Dibatalkan.')}</p>`,
     'ps-mb-d',
     ()=>{
       b.status='x';
@@ -10705,7 +10768,7 @@ function psRPrice(){
         ?`<div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#16a34a;font-weight:700">✅ Promo aktif: Isnin–Jumaat 10:00AM–12:59PM · Harga custom digunakan</div>`
         :`<div style="background:#f9fafb;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--t3)">Promosi tidak aktif — harga normal digunakan pada waktu tersebut</div>`
       }
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <div class="mde-ps-promo-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
         <div style="background:#f0f7ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:16px">
           <div style="font-size:13px;font-weight:800;color:#1d4ed8;margin-bottom:12px">🎮 PS5 — Harga Promo</div>
           <div style="display:flex;flex-direction:column;gap:10px">
@@ -11091,7 +11154,7 @@ function psOpenActSheet(bkId){
   title.textContent=(st?.name||l('Station','Stesen'))+(st?.type?' · '+st.type:'');
   document.getElementById('psActSub').innerHTML=`<div class="mde-psa-meta"><span>#${esc(b.no||b.id)}</span><span>${esc(b.players)}P</span><span>${pay}</span><span>${esc(b.dur)} ${l('hr','jam')}</span></div>
     <div class="mde-psa-values"><strong>${mdeAdMoney(b.amt)}</strong>${isAktif&&rem>0?`<span>${psActIcon('time')} ${esc(psFmtCd(rem))}</span>`:''}</div>`;
-  const button=(fn,icon,label,desc,tone='')=>`<button type="button" class="ps-act-btn" data-tone="${tone}" data-booking="${esc(b.id)}" onclick="psCloseActSheet();${fn}(this.dataset.booking)">
+  const button=(fn,icon,label,desc,tone='')=>`<button type="button" class="ps-act-btn" data-tone="${tone}" data-booking="${esc(b.id)}" onclick="psCloseActSheet();psRequestBookingAction('${fn}',this.dataset.booking)">
     <span class="ps-act-btn-icon">${psActIcon(icon)}</span><span class="ps-act-btn-text"><strong class="ps-act-btn-name">${label}</strong><small class="ps-act-btn-desc">${desc}</small></span>
   </button>`;
   const cancel=(label)=>button('psBatalBk','close',label,l('Admin only · excluded from the total','Admin sahaja · tidak dikira dalam jumlah'),'danger');
@@ -11120,6 +11183,26 @@ function psOpenActSheet(bkId){
 }
 
 
+function psRequestBookingAction(key,id){
+  const b=ps_bks.find(x=>String(x.id)===String(id));if(!b||b.status==='x')return;
+  if(key==='psOpenSwitchSheet'){if(b.status==='a')psOpenSwitchSheet(id);return;}
+  if(key==='psAddJoyPanel'){if(b.status==='a')psAddJoyPanel(id);return;}
+  if(key==='psBatalBk'){if(currentUser?.role==='Admin')psBatalBk(id);return;}
+  const l=mdeAdL,esc=mdeAdEsc,st=PS_STATIONS.find(s=>s.id===b.sid);
+  const detail=`<p class="mde-ps-dialog-detail"><strong>${esc(st?.name||l('Station','Stesen'))} · #${esc(b.no||b.id)}</strong><span>${mdeAdMoney(b.amt)}</span></p>`;
+  const options={
+    psEndFromList:[l('End this session?','Tamatkan sesi ini?'),l('The booking will be marked as completed.','Tempahan akan ditanda sebagai selesai.'),psEndFromList,true],
+    psAdd1h:[l('Extend by 1 hour?','Lanjutkan 1 jam?'),l('The end time and price will be updated.','Masa tamat dan harga akan dikemas kini.'),psAdd1h,true],
+    psPrintResit:[l('Print this receipt?','Cetak resit ini?'),l('A print window will open. No booking details will change.','Tetingkap cetakan akan dibuka. Butiran tempahan tidak berubah.'),psPrintResit,false]
+  };
+  const action=Object.hasOwn(options,key)?options[key]:null;
+  if(!action||(action[3]&&b.status!=='a'))return;
+  psConfirm2(action[0],detail+'<p>'+action[1]+'</p>','ps-mb-ok',()=>{
+    const latest=ps_bks.find(x=>String(x.id)===String(id));
+    if(!latest||latest.status==='x'||(action[3]&&latest.status!=='a'))return;
+    action[2](id);
+  });
+}
 function psOverlayStateForStation(sid){
   const now=Date.now();
   const b=ps_bks.find(bk=>{
@@ -11339,86 +11422,47 @@ function renderPsOverlay(){
 let _swBkId=null, _swTargetSid=null;
 
 function psOpenSwitchSheet(bkId){
-  var b=ps_bks.find(function(x){return String(x.id)===String(bkId);});
-  if(!b)return;
-  var st=PS_STATIONS.find(function(s){return s.id===b.sid;});
-  if(!st){psToast('Station tidak dijumpai','r');return;}
+  const b=ps_bks.find(x=>String(x.id)===String(bkId));if(!b)return;
+  const st=PS_STATIONS.find(s=>s.id===b.sid),l=mdeAdL,esc=mdeAdEsc;
+  if(!st){psToast(l('Station not found','Stesen tidak dijumpai'),'r');return;}
   _swBkId=bkId; _swTargetSid=null;
-
-  var joy=(b.xDS5||0)*8+(b.xDS4||0)*5;
-  var hargaSemasa=b.amt||0;
-
-  // Header
-  document.getElementById('psSwitchTitle').textContent='Tukar Station: '+(st.name||('Station '+st.id));
-  document.getElementById('psSwitchSub').textContent='Masa & joystik dikekalkan · harga ikut jenis baharu';
-  var pill=document.getElementById('psSwitchPill');
-  if(pill) pill.textContent='Dari '+st.type;
-  var sec=document.getElementById('psSwitchSecTitle');
-  if(sec) sec.textContent='Station Tersedia';
-
-  // Price info
-  document.getElementById('psSwitchInfo').innerHTML=
-    '<div class="ps-sw-row"><span class="ps-sw-lbl">'+(st.name||('Station '+st.id))+' ('+st.type+' · '+b.dur+'j · '+b.players+'P)</span>'+
-    '<span class="ps-sw-val">RM '+hargaSemasa.toFixed(2)+'</span></div>'+
-    (joy>0?'<div class="ps-sw-row" style="font-size:11px;color:#6b7280"><span>Joystik (dikekalkan)</span><span>RM '+joy.toFixed(2)+'</span></div>':'')+
-    '<div id="psSwPreview" style="margin-top:8px;padding-top:8px;border-top:1px dashed #bfdbfe;font-size:12px;color:#6b7280">'+
-      'Pilih station di bawah untuk lihat harga baharu.'+
-    '</div>';
-
-
-  // Available PS5 stations
-  var avail=PS_STATIONS.filter(function(s){
-    return s.id!==b.sid && s.active!==false && !psIsBusy(s.id);
-  });
-  var grid=document.getElementById('psSwitchGrid');
-  var confirm=document.getElementById('psSwitchConfirm');
-  if(!avail.length){
-    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:24px;color:#9ca3af;font-size:13px;font-weight:600">😔 Tiada station lain yang kosong</div>';
-    confirm.style.display='none';
-  }else{
-    grid.innerHTML=avail.map(function(s){
-      var cc=(typeof psTypeColor==='function')?psTypeColor(s.type):{bd:'#2563eb',tx:'#1d4ed8'};
-      var ic=(typeof psTypeIcon==='function')?psTypeIcon(s.type):'';
-      return '<button class="ps-sw-st" id="pssw-'+s.id+'" onclick="psSelectSwSt('+s.id+')" '+
-        'style="border-color:'+cc.bd+'55">'+
-        '<div class="st-type" style="color:'+cc.tx+'">'+ic+' '+s.type+'</div>'+
-        '<div class="st-num">'+(s.name||('St '+s.id))+'</div>'+
-      '</button>';
-    }).join('');
-  }
-  document.getElementById('psSwitchConfirm').style.display='none';
-  document.getElementById('psSwitchSheet').classList.add('show');
+  const joy=(b.xDS5||0)*8+(b.xDS4||0)*5, modal=document.getElementById('psSwitchSheet');
+  document.getElementById('psSwitchTitle').textContent=l('Switch station','Tukar stesen')+': '+(st.name||('Station '+st.id));
+  document.getElementById('psSwitchSub').textContent=l('Time and controllers stay the same. Price follows the new station.','Masa dan alat kawalan kekal. Harga ikut stesen baharu.');
+  document.getElementById('psSwitchPill').textContent=l('From','Dari')+' '+st.type;
+  document.getElementById('psSwitchSecTitle').textContent=l('Available stations','Stesen tersedia');
+  document.getElementById('psSwitchInfo').innerHTML=`<div class="ps-sw-row"><span class="ps-sw-lbl">${l('Current amount','Jumlah semasa')} · ${esc(b.dur)} ${l('hr','jam')} · ${esc(b.players)}P</span><strong class="ps-sw-val">${mdeAdMoney(b.amt||0)}</strong></div>
+    ${joy>0?`<div class="ps-sw-row"><span>${l('Controllers retained','Alat kawalan dikekalkan')}</span><span>${mdeAdMoney(joy)}</span></div>`:''}
+    <div id="psSwPreview" aria-live="polite">${l('Choose a station to preview the new price.','Pilih stesen untuk semak harga baharu.')}</div>`;
+  const avail=PS_STATIONS.filter(s=>s.id!==b.sid&&s.active!==false&&!psIsBusy(s.id));
+  document.getElementById('psSwitchGrid').innerHTML=avail.length?avail.map(s=>`<button type="button" class="ps-sw-st" id="pssw-${esc(s.id)}" data-sid="${esc(s.id)}" aria-pressed="false" onclick="psSelectSwSt(Number(this.dataset.sid))"><span class="st-type">${esc(s.type==='eRacing'?l('Sim racing','Sim racing'):s.type)}</span><span class="st-num">${esc(s.name||('Station '+s.id))}</span></button>`).join(''):
+    `<p class="mde-ps-sw-empty">${l('No other station is available.','Tiada stesen lain tersedia.')}</p>`;
+  const confirm=document.getElementById('psSwitchConfirm');
+  confirm.disabled=true;
+  confirm.textContent=l('Confirm switch','Sahkan pertukaran');
+  modal.querySelector('.ps-sw-cancel').textContent=l('Cancel','Batal');
+  if(!modal.open)modal.showModal();
 }
-
 function psSelectSwSt(sid){
+  const b=ps_bks.find(x=>String(x.id)===String(_swBkId));
+  const target=PS_STATIONS.find(s=>String(s.id)===String(sid));
+  const selected=document.getElementById('pssw-'+sid);
+  if(!b||!target||!selected)return;
   _swTargetSid=sid;
-  document.querySelectorAll('.ps-sw-st').forEach(function(el){el.classList.remove('on');});
-  var el=document.getElementById('pssw-'+sid); if(el) el.classList.add('on');
-
-  var b=ps_bks.find(function(x){return String(x.id)===String(_swBkId);});
-  var t=PS_STATIONS.find(function(s){return String(s.id)===String(sid);});
-  var pv=document.getElementById('psSwPreview');
-  if(b&&t&&pv){
-    var joy=(b.xDS5||0)*8+(b.xDS4||0)*5;
-    var asas=(PS_RATES[t.type]&&PS_RATES[t.type][b.players]&&PS_RATES[t.type][b.players][b.dur])||0;
-    if(b.loyalty) asas=0;
-    var baru=asas+joy, beza=baru-(b.amt||0);
-    var cc=(typeof psTypeColor==='function')?psTypeColor(t.type):{tx:'#1d4ed8'};
-    pv.innerHTML=
-      '<div class="ps-sw-row"><span class="ps-sw-lbl">Harga '+t.type+' ('+b.dur+'j · '+b.players+'P)</span>'+
-      '<span class="ps-sw-val">RM '+asas.toFixed(2)+'</span></div>'+
-      '<div class="ps-sw-row"><span class="ps-sw-lbl">'+(beza>=0?'Tambahan bayar':'Pulangan')+'</span>'+
-      '<span class="ps-sw-diff" style="color:'+(beza>=0?'#dc2626':'#16a34a')+'">'+(beza>=0?'+':'−')+' RM '+Math.abs(beza).toFixed(2)+'</span></div>'+
-      '<div class="ps-sw-row" style="border-top:1px solid #bfdbfe;margin-top:6px;padding-top:6px;font-size:13px">'+
-      '<span class="ps-sw-lbl" style="font-weight:700">Jumlah baharu</span>'+
-      '<span class="ps-sw-val" style="color:'+cc.tx+';font-size:15px">RM '+baru.toFixed(2)+'</span></div>';
-  }
-  var pill=document.getElementById('psSwitchPill');
-  if(pill && b && t) pill.textContent=(PS_STATIONS.find(function(s){return String(s.id)===String(b.sid);})||{}).type+' → '+t.type;
-  var cf=document.getElementById('psSwitchConfirm');
-  if(cf) cf.style.display='block';
+  document.querySelectorAll('#psSwitchGrid .ps-sw-st').forEach(el=>el.setAttribute('aria-pressed',String(el===selected)));
+  const l=mdeAdL,esc=mdeAdEsc;
+  const joy=(b.xDS5||0)*8+(b.xDS4||0)*5;
+  let asas=(PS_RATES[target.type]&&PS_RATES[target.type][b.players]&&PS_RATES[target.type][b.players][b.dur])||0;
+  if(b.loyalty)asas=0;
+  const baru=asas+joy, beza=baru-(b.amt||0);
+  document.getElementById('psSwPreview').innerHTML=`<div class="ps-sw-row"><span>${l('Selected station','Stesen dipilih')}</span><strong>${esc(target.name||target.type)}</strong></div>
+    <div class="ps-sw-row"><span>${l('Base price','Harga asas')}</span><strong>${mdeAdMoney(asas)}</strong></div>
+    <div class="ps-sw-row"><span>${beza===0?l('No price difference','Tiada beza harga'):beza>0?l('Extra to pay','Tambahan bayaran'):l('Refund','Pulangan')}</span><strong data-tone="${beza>0?'expense':'income'}">${beza>0?'+':beza<0?'−':''}${mdeAdMoney(Math.abs(beza))}</strong></div>
+    <div class="ps-sw-row mde-ps-sw-total"><span>${l('New total','Jumlah baharu')}</span><strong>${mdeAdMoney(baru)}</strong></div>`;
+  const source=PS_STATIONS.find(s=>String(s.id)===String(b.sid));
+  document.getElementById('psSwitchPill').textContent=(source?.type||'—')+' → '+target.type;
+  document.getElementById('psSwitchConfirm').disabled=false;
 }
-
 
 function psConfirmSwitch(){
   if(!_swBkId) return;
@@ -11442,12 +11486,13 @@ function psConfirmSwitch(){
   psCloseSwitchSheet();
   psCloseActSheet();
   psRPanel();
+  if(ps_av==='senarai')psRList();
   psToast('✅ Bertukar ke '+(t.name||('St '+_swTargetSid))+' ('+t.type+') · RM '+b.amt.toFixed(2),'g');
 }
 
 function psCloseSwitchSheet(){
-  var el=document.getElementById('psSwitchSheet');
-  if(el)el.classList.remove('show');
+  const el=document.getElementById('psSwitchSheet');
+  if(el?.open)el.close();
   _swBkId=null; _swTargetSid=null;
 }
 
@@ -15131,22 +15176,21 @@ async function bersihSyerBertindih(senyap){
 </script>
 
 <!-- ── Switch Station Sheet ────────────────────────────── -->
-<div class="ps-switch-sheet" id="psSwitchSheet" onclick="if(event.target===this)psCloseSwitchSheet()">
+<dialog id="psSwitchSheet" aria-labelledby="psSwitchTitle" aria-describedby="psSwitchSub" oncancel="event.preventDefault();psCloseSwitchSheet()">
   <div class="ps-switch-box">
     <div class="ps-sw-hdr">
-      <div>
-        <div class="ps-sw-title" id="psSwitchTitle">Tukar Station</div>
-        <div class="ps-sw-sub" id="psSwitchSub">PS4 → PS5 sahaja</div>
-      </div>
-      <span class="ps-sw-pill" id="psSwitchPill">Tukar</span>
+      <div><h2 class="ps-sw-title" id="psSwitchTitle"></h2><p class="ps-sw-sub" id="psSwitchSub"></p></div>
+      <span class="ps-sw-pill" id="psSwitchPill"></span>
     </div>
     <div class="ps-sw-info" id="psSwitchInfo"></div>
-    <div class="ps-sw-sec-title" id="psSwitchSecTitle">Station Tersedia</div>
+    <div class="ps-sw-sec-title" id="psSwitchSecTitle"></div>
     <div class="ps-sw-grid" id="psSwitchGrid"></div>
-    <button class="ps-sw-confirm" id="psSwitchConfirm" onclick="psConfirmSwitch()">Sahkan</button>
-    <button class="ps-sw-cancel" onclick="psCloseSwitchSheet()">Batal</button>
+    <div class="mde-ps-sw-footer">
+      <button type="button" class="ps-sw-cancel" onclick="psCloseSwitchSheet()" autofocus>Cancel</button>
+      <button type="button" class="ps-sw-confirm" id="psSwitchConfirm" onclick="psConfirmSwitch()" disabled>Confirm</button>
+    </div>
   </div>
-</div>
+</dialog>
 
 <script>
 function toggleLockEye(){
