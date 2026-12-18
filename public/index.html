@@ -4812,7 +4812,7 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #mde-notify-dialog button:focus-visible,#mde-notify-button:focus-visible{outline:2px solid #93216a;outline-offset:2px}
 </style>
 <style id="mde-settings-refinement">
-#root[data-mde-route=settings] > :is(.mde-page-head,.mde-set){width:100%;max-width:1280px;box-sizing:border-box;margin-inline:auto;padding-inline:clamp(12px,2.8vw,29px)}
+#root[data-mde-route=settings] > :is(.mde-page-head,.mde-set){width:100%;max-width:none;box-sizing:border-box;margin-inline:0;padding-inline:clamp(12px,1.5vw,26px)}
 #root[data-mde-route=settings]>.mde-page-head{padding-block:clamp(5px,1.25vw,17px) 10px}
 #root[data-mde-route=settings]>.mde-page-head .mde-page-title{font-size:clamp(29px,3.7vw,49px);line-height:1.06;letter-spacing:-.05em}
 #root[data-mde-route=settings]>.mde-set{gap:12px}
@@ -4849,6 +4849,32 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-set .mde-set-access svg{width:13px;height:13px;flex:none}
 @media(max-width:790px){#root .mde-set .mde-set-nav button small{display:none}}
 @media(max-width:520px){#root .mde-set .mde-set-user>.mde-ad-actions{grid-column:2/-1}#root .mde-set .mde-set-stat{padding:7px 5px}}
+</style>
+<style id="mde-settings-wide-workspace">
+#root[data-mde-route=settings]>.mde-set{padding-bottom:14px}
+#root .mde-set .mde-set-layout{grid-template-columns:clamp(190px,17vw,245px) minmax(0,1fr);gap:clamp(9px,1.25vw,18px)}
+#root .mde-set .mde-set-account-grid{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+#root .mde-set .mde-set-user-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#root .mde-set .mde-set-stat[data-tone=inactive]{background:#f0f0f3;color:#555963}
+#root .mde-set .mde-set-quick{display:none}
+#root .mde-set .mde-set-workspace .mde-set-content{container-type:inline-size}
+#root .mde-set .mde-set-user{min-width:0}
+@media(min-width:1120px){
+  #root .mde-set .mde-set-workspace{grid-template-columns:clamp(190px,16vw,232px) minmax(0,1fr) clamp(195px,17vw,252px);align-items:stretch}
+  #root .mde-set .mde-set-workspace .mde-set-nav{align-self:stretch;align-content:start}
+  #root .mde-set .mde-set-workspace .mde-set-content{min-height:max(330px,calc(100vh - 214px));min-height:max(330px,calc(100dvh - 214px));align-items:stretch}
+  #root .mde-set .mde-set-quick{display:grid;gap:6px;align-content:start;min-width:0;background:#f7f7f9;border:1px solid #dfe0e5;border-radius:15px;padding:10px}
+  #root .mde-set .mde-set-quick h2{font-size:14px;line-height:1.2;margin:3px 1px 4px}
+  #root .mde-set .mde-set-shortcut{display:grid;grid-template-columns:18px minmax(0,1fr) 14px;gap:6px;align-items:center;min-height:46px;padding:6px;border:1px solid #dfe0e5;border-radius:9px;background:#ededf0;color:#26272e;text-align:left;font:inherit;cursor:pointer}
+  #root .mde-set .mde-set-shortcut:hover{background:#f4e3ef;border-color:#e0b6cf}
+  #root .mde-set .mde-set-shortcut svg{color:#93216a}
+  #root .mde-set .mde-set-shortcut strong,#root .mde-set .mde-set-dev-note strong{display:block;font-size:12px}
+  #root .mde-set .mde-set-shortcut small,#root .mde-set .mde-set-dev-note small{display:block;font-size:10px;line-height:1.35;color:#555963;margin-top:3px}
+  #root .mde-set .mde-set-dev-note{margin-top:4px;padding:8px;border:1px solid #e5d2df;background:#f4eaf1;border-radius:9px;color:#772456}
+}
+@container(min-width:680px){#root .mde-set .mde-set-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:790px){#root .mde-set .mde-set-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#root .mde-set .mde-set-user-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="mde-admin-workspaces">
 #root .mde-ad{--ad-ink:#26272e;--ad-muted:#555963;--ad-surface:#e4e5e8;--ad-field:#f7f7f9;--ad-line:#d7d9e0;--ad-accent:#93216a;display:grid;gap:10px;min-width:0;color:var(--ad-ink);font-variant-numeric:tabular-nums}
@@ -8464,9 +8490,20 @@ function renderSettings(){
       <div class="mde-set-profile-id"><span class="mde-set-mark" aria-hidden="true">M<span>+</span></span><div><strong>MDE+</strong><small>${l('Signed in as','Log masuk sebagai')} <b>${esc(currentUser?.username||'—')}</b></small></div><span class="mde-ad-status mde-set-account-role">${esc(currentUser?.role||'—')}</span></div>
       <div class="mde-ad-actions"><button type="button" onclick="lockApp()">${mdeSettingsIcon('roles')}${l('Lock app','Kunci aplikasi')}</button></div>
     </div>
-    <div class="mde-set-layout">${settingsNav()}<div class="mde-set-content">${body}</div></div>
+    <div class="mde-set-layout${settingsSection==='users'?' mde-set-workspace':''}">${settingsNav()}<div class="mde-set-content">${body}</div>${settingsSection==='users'?mdeSettingsQuickAccess():''}</div>
     <div id="userModal" class="mde-set-user-modal" style="display:none"><div class="mde-set-user-dialog" role="dialog" aria-modal="true" aria-label="${l('Manage user','Urus pengguna')}"><div id="userModalContent"></div></div></div>
   </section>`;
+}
+function mdeSettingsQuickAccess(){
+  const l=mdeSettingsLabel;
+  const link=(key,label,desc)=>`<button type="button" class="mde-set-shortcut" data-target="${key}" onclick="switchSettingsSection(this.dataset.target)">${mdeSettingsIcon(key)}<span><strong>${label}</strong><small>${desc}</small></span>${mdeAdSvg('arrow')}</button>`;
+  return `<aside class="mde-set-quick" aria-labelledby="mde-set-quick-title">
+    <h2 id="mde-set-quick-title">${l('Quick access','Akses pantas')}</h2>
+    ${link('roles',l('Review permissions','Semak kebenaran'),l('See which modules each role can access','Lihat modul yang boleh diakses setiap peranan'))}
+    ${link('data',l('Data & backup','Data & sandaran'),l('Open backup and restore tools','Buka alat sandaran dan pemulihan'))}
+    ${link('cloud',l('Cloud & sync','Cloud & penyegerakan'),l('Open connection and sync tools','Buka alat sambungan dan penyegerakan'))}
+    <div class="mde-set-dev-note"><strong>MDE+ DEV</strong><small>${l('Separate development workspace','Ruang kerja pembangunan berasingan')}</small></div>
+  </aside>`;
 }
 function renderUserCardsClean(){
   const l=mdeSettingsLabel, esc=mdeAdEsc, isAdmin=currentUser?.role==='Admin';
@@ -8484,9 +8521,10 @@ function renderUserCardsClean(){
       </div>`:''}
     </article>`;
   }).join('')||`<p class="mde-ad-empty">${l('No users.','Tiada pengguna.')}</p>`;
-  if(!isAdmin)return rows;
+  const accountList=`<div class="mde-set-account-grid">${rows}</div>`;
+  if(!isAdmin)return accountList;
   const stat=(label,value,tone='')=>`<div class="mde-set-stat" data-tone="${tone}"><small>${label}</small><b>${value}</b></div>`;
-  return `<div class="mde-set-user-stats" aria-label="${l('Account summary','Ringkasan akaun')}">${stat(l('Total accounts','Jumlah akaun'),appUsers.length)}${stat(l('Active accounts','Akaun aktif'),appUsers.filter(u=>u.active!==false).length,'active')}${stat(l('Admins','Admin'),appUsers.filter(u=>u.role==='Admin').length,'admin')}</div>${rows}`;
+  return `<div class="mde-set-user-stats" aria-label="${l('Account summary','Ringkasan akaun')}">${stat(l('Total accounts','Jumlah akaun'),appUsers.length)}${stat(l('Active accounts','Akaun aktif'),appUsers.filter(u=>u.active!==false).length,'active')}${stat(l('Admins','Admin'),appUsers.filter(u=>u.role==='Admin').length,'admin')}${stat(l('Inactive accounts','Akaun tidak aktif'),appUsers.filter(u=>u.active===false).length,'inactive')}</div>${accountList}`;
 
 }
 function renderRolesSettings(){
