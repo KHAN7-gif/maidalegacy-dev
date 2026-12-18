@@ -4572,9 +4572,19 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-rpt-barset>div{height:78px;display:flex;gap:2px;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--rpt-border)}
 #root .mde-rpt-barset i{display:block;width:35%;max-width:13px;border-radius:5px 5px 0 0;background:var(--rpt-in)}
 #root .mde-rpt-barset i.out{background:var(--rpt-out)}
-#root .mde-rpt :is(button,select,[tabindex]):focus-visible{outline:2px solid #93216a;outline-offset:2px}
+#root .mde-rpt-stack{display:grid;min-width:0;gap:10px}
+#root #mde-report-transactions{grid-column:1/-1}
+#root .mde-rpt-txlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin-bottom:5px}
+#root .mde-rpt-txlist .mde-rpt-txrow{margin:0}
+#root .mde-rpt-txlist>.mde-rpt-empty{grid-column:1/-1}
+#root .mde-rpt-more-cats{margin-top:6px}
+#root .mde-rpt-more-cats summary{cursor:pointer;padding:8px 9px;border-radius:9px;background:var(--rpt-inner);font-size:12px;font-weight:750;color:var(--rpt-balance)}
+#root .mde-rpt-more-cats[open] .mde-rpt-cats{margin-top:5px}
+#root .mde-rpt-barset>div{height:clamp(78px,8vw,126px)}
+#root .mde-rpt-trend[data-wide=true]{grid-template-columns:repeat(var(--rpt-cols),minmax(29px,1fr));overflow-x:auto}
+#root .mde-rpt :is(button,select,summary,[tabindex]):focus-visible{outline:2px solid #93216a;outline-offset:2px}
 @media(max-width:740px){
-  #root .mde-rpt-columns{grid-template-columns:minmax(0,1fr)}
+  #root .mde-rpt-columns,#root .mde-rpt-txlist{grid-template-columns:minmax(0,1fr)}
   #root .mde-rpt-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
   #root .mde-rpt-filters>div{grid-column:1/-1}
   #root .mde-rpt-filters select{font-size:16px;min-height:44px}
@@ -5962,6 +5972,12 @@ function renderCatList() {
 // ================================================================
 //  CALENDAR STATE
 // ================================================================
+const MDE_FIRST_PICKER_YEAR=2010;
+function mdePickerYears(lastYear){
+  const end=Math.max(MDE_FIRST_PICKER_YEAR,Number(lastYear)||new Date().getFullYear());
+  return Array.from({length:end-MDE_FIRST_PICKER_YEAR+1},(_,i)=>end-i);
+}
+function mdeCalendarLastYear(){return Math.max(2030,new Date().getFullYear());}
 let curY = new Date().getFullYear();
 let curM = new Date().getMonth(); // 0=Jan ... 5=Jun ... 11=Dis
 
@@ -6038,7 +6054,7 @@ function renderCalendar() {
   }
   let monthSel='', yearSel='';
   MS.forEach((m,i)=>monthSel+=`<option value="${i}"${i===curM?' selected':''}>${m}</option>`);
-  for(let y=2025;y<=2030;y++) yearSel+=`<option value="${y}"${y===curY?' selected':''}>${y}</option>`;
+  for(const y of mdePickerYears(mdeCalendarLastYear())) yearSel+=`<option value="${y}"${y===curY?' selected':''}>${y}</option>`;
 
   const monthKey=`${curY}-${String(curM+1).padStart(2,'0')}`, todayMY=psMyToday();
   const current=monthKey===todayMY.slice(0,7), elapsed=current?+todayMY.slice(8,10):monthKey<todayMY.slice(0,7)?dim:0;
@@ -6207,7 +6223,7 @@ function renderAnalytic() {
   const MS2=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
   let mSel2='', ySel2='';
   MS2.forEach((m,i)=>mSel2+=`<option value="${i}"${i===tM?' selected':''}>${m}</option>`);
-  for(let y=2025;y<=2030;y++) ySel2+=`<option value="${y}"${y===tY?' selected':''}>${y}</option>`;
+  for(const y of mdePickerYears(mdeCalendarLastYear())) ySel2+=`<option value="${y}"${y===tY?' selected':''}>${y}</option>`;
 
   const ms=`${tY}-${String(tM+1).padStart(2,'0')}`;
   const incByCat={}, expByCat={};
@@ -6414,7 +6430,7 @@ function renderRecord() {
     </tr>`).join('');
 
   let yearOpts=`<option value="">${all}</option>`;
-  for(let y=2025;y<=2030;y++) yearOpts+=`<option value="${y}"${recF.year===String(y)?' selected':''}>${y}</option>`;
+  for(const y of mdePickerYears(mdeCalendarLastYear())) yearOpts+=`<option value="${y}"${recF.year===String(y)?' selected':''}>${y}</option>`;
   const months=name(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']);
   const opt=(v,l,selected)=>`<option value="${esc(v)}"${selected?' selected':''}>${esc(l)}</option>`;
   const field=(id,label,inner)=>`<div class="fi"><label for="${id}">${label}</label>${inner}</div>`;
@@ -8611,8 +8627,8 @@ window.switchTabFromMore = function(tab) {
 // ================================================================
 function attachCalEvents() {
   const pM=$('prevM'),nM=$('nextM'),ms=$('mSel'),ys=$('ySel');
-  if(pM) pM.onclick=()=>{let m=curM-1,y=curY;if(m<0){m=11;y--;}if(y>=2025&&y<=2030){curM=m;curY=y;render();}};
-  if(nM) nM.onclick=()=>{let m=curM+1,y=curY;if(m>11){m=0;y++;}if(y>=2025&&y<=2030){curM=m;curY=y;render();}};
+  if(pM) pM.onclick=()=>{let m=curM-1,y=curY;if(m<0){m=11;y--;}if(y>=MDE_FIRST_PICKER_YEAR&&y<=mdeCalendarLastYear()){curM=m;curY=y;render();}};
+  if(nM) nM.onclick=()=>{let m=curM+1,y=curY;if(m>11){m=0;y++;}if(y>=MDE_FIRST_PICKER_YEAR&&y<=mdeCalendarLastYear()){curM=m;curY=y;render();}};
   if(ms) ms.onchange=()=>{curM=+ms.value;render();};
   if(ys) ys.onchange=()=>{curY=+ys.value;render();};
 }
@@ -12336,7 +12352,7 @@ function renderAchievement(){
 let mdeSelectedSstYear=null;
 const MDE_SST_RATE=0.06; // existing DEV estimate; this change only adds year filtering
 function mdeSstYearOptions(currentYear){
-  return Array.from({length:Math.max(currentYear-2025+1,1)},(_,i)=>Math.max(currentYear,2025)-i);
+  return mdePickerYears(currentYear);
 }
 function mdeSstContext(){
   const [year,month]=psMyToday().split('-').map(Number);
@@ -14196,28 +14212,30 @@ function mdeMonthlyCalendar(now=new Date()){
 }
 function mdeMonthlyData(requestYear,requestMonth,list,clock){
   const {year,month}=clock;
-  const years=new Set([year,year-1]), map=new Map();
+  const recordedYears=new Set(), map=new Map();
   for(const t of list){
     const date=String(t?.date||'').match(/^(\d{4})-(0[1-9]|1[0-2])-\d{2}(?:$|T| )/);
     if(!date||(t.type!=='income'&&t.type!=='expense'))continue;
     const y=Number(date[1]),m=Number(date[2]);
     if(y>year||(y===year&&m>month))continue;
-    years.add(y);
+    recordedYears.add(y);
     const idx=y+'-'+m,row=map.get(idx)||{inc:0,exp:0,count:0};
     const amt=Number(t.amount)||0;
     if(t.type==='income')row.inc+=amt;else row.exp+=amt;
     row.count++;
     map.set(idx,row);
   }
-  const available=[...years].sort((a,b)=>b-a);
+  const available=mdePickerYears(year);
   const selectedYear=requestYear==='all'?'all':available.includes(+requestYear)?+requestYear:year;
   const monthCap=selectedYear===year?month:12;
   const selectedMonth=requestMonth==='all'?'all':Number.isInteger(+requestMonth)&&+requestMonth>=1&&+requestMonth<=monthCap?+requestMonth:'all';
   const rows=[];
-  for(const y of selectedYear==='all'?available:[selectedYear]){
+  const rowYears=selectedYear==='all'?[...recordedYears].sort((a,b)=>b-a):recordedYears.has(selectedYear)?[selectedYear]:[];
+  for(const y of rowYears){
     const end=y===year?month:12;
     for(let m=1;m<=end;m++){
       if(selectedMonth!=='all'&&m!==selectedMonth)continue;
+      if(selectedYear==='all'&&selectedMonth!=='all'&&!map.has(y+'-'+m))continue;
       const r=map.get(y+'-'+m)||{inc:0,exp:0,count:0};
       rows.push({year:y,month:m,...r,profit:r.inc-r.exp});
     }
@@ -14315,11 +14333,15 @@ function renderMdeReportsDashboard(){
   const catRows=[...breakdown].sort((a,b)=>b[1].amt-a[1].amt||a[0].localeCompare(b[0]));
   const base=mdeReportSide==='income'?totals.inc:totals.exp;
   const catName=name=>esc(name||l('Uncategorized','Tanpa kategori'));
-  const categories=catRows.length?catRows.map(([name,v])=>{
+  const categoryButtons=catRows.map(([name,v])=>{
     const ratio=base>0?v.amt/base*100:0;
     const selected=mdeReportCategory?.name===name&&mdeReportCategory.side===mdeReportSide;
     return `<button type="button" class="mde-rpt-category" aria-pressed="${selected}" data-category="${esc(name)}" onclick="mdeReportChange('category',this.dataset.category)"><span>${catName(name)}<small>${counts(v.n)} · ${pct(ratio)}</small></span><b class="${mdeReportSide==='income'?'mde-rpt-in':'mde-rpt-out'}">${money(v.amt)}</b><i aria-hidden="true"><i style="width:${Math.min(100,Math.max(0,ratio))}%"></i></i></button>`;
-  }).join(''):`<p class="mde-rpt-empty">${l('No records for this category type.','Tiada rekod untuk jenis kategori ini.')}</p>`;
+  });
+  const visibleCatCount=6;
+  const moreCats=categoryButtons.slice(visibleCatCount);
+  const showSelected=mdeReportCategory?.side===mdeReportSide&&catRows.slice(visibleCatCount).some(([name])=>name===mdeReportCategory.name);
+  const categories=categoryButtons.length?categoryButtons.slice(0,visibleCatCount).join(''):`<p class="mde-rpt-empty">${l('No records for this category type.','Tiada rekod untuk jenis kategori ini.')}</p>`;
   const specific=d.selectedYear!=='all'&&d.selectedMonth!=='all';
   let series;
   if(specific){
@@ -14355,19 +14377,22 @@ function renderMdeReportsDashboard(){
     </section>
     <div class="mde-rpt-kpis">${metric('mde-rpt-in',kinds.income,totals.inc)}${metric('mde-rpt-out',kinds.expense,totals.exp)}${metric('mde-rpt-bal',l('Balance','Baki'),totals.inc-totals.exp)}</div>
     <div class="mde-rpt-columns">
+      <div class="mde-rpt-stack">
       <section class="mde-rpt-panel" id="mde-report-monthly">${title(l('Monthly Summary','Ringkasan Bulanan'),'<span class="mde-rpt-mobile-label">MYR</span>')}
         <div class="mde-rpt-table" tabindex="0" role="region" aria-label="${l('Monthly summary table, scroll for all columns','Jadual ringkasan bulanan, tatal untuk semua lajur')}"><table class="fin-tbl"><thead><tr>${cols.map((c,i)=>`<th scope="col" aria-label="${c}">${dual(c,shortCols[i])}</th>`).join('')}</tr></thead><tbody>${monthlyRows||`<tr><td colspan="5">${noData}</td></tr>`}</tbody><tfoot><tr><th scope="row">${l('Total','Jumlah')}</th><td class="mde-rpt-in">${tableMoney(totals.inc)}</td><td class="mde-rpt-out">${tableMoney(totals.exp)}</td><td class="mde-rpt-bal">${tableMoney(totals.inc-totals.exp)}</td><td>${margin(totals.inc,totals.exp)}</td></tr></tfoot></table></div>
       </section>
+      <section class="mde-rpt-panel" id="mde-report-trend">${title(specific?l('Weekly Trend','Trend Mingguan'):d.selectedYear==='all'?l('Yearly Trend','Trend Tahunan'):l('Monthly Trend','Trend Bulanan'),specific?monthName(d.selectedMonth)+' '+d.selectedYear:caption)}
+        ${totals.count?`<div class="mde-rpt-legend"><span>${kinds.income}</span><span>${kinds.expense}</span></div><div class="mde-rpt-trend" data-wide="${series.length>12}" tabindex="${series.length>12?'0':'-1'}" style="--rpt-cols:${Math.max(1,series.length)}" role="img" aria-label="${l('Income and expenses by period','Pendapatan dan perbelanjaan mengikut tempoh')}">${trend}</div>`:`<p class="mde-rpt-empty">${noData}</p>`}${comparison}
+      </section>
+      </div>
       <section class="mde-rpt-panel" id="mde-report-expenses">${title(mdeReportSide==='expense'?l('Spending Breakdown','Pecahan Perbelanjaan'):l('Income Breakdown','Pecahan Pendapatan'))}
         <div class="mde-rpt-switch" role="group" aria-label="${l('Category type','Jenis kategori')}">${['expense','income'].map(t=>`<button type="button" aria-pressed="${t===mdeReportSide}" onclick="mdeReportChange('side','${t}')">${kinds[t]}</button>`).join('')}</div>
         <div class="mde-rpt-cats">${categories}</div>
-      </section>
-      <section class="mde-rpt-panel" id="mde-report-trend">${title(specific?l('Weekly Trend','Trend Mingguan'):d.selectedYear==='all'?l('Yearly Trend','Trend Tahunan'):l('Monthly Trend','Trend Bulanan'),specific?monthName(d.selectedMonth)+' '+d.selectedYear:caption)}
-        ${totals.count?`<div class="mde-rpt-legend"><span>${kinds.income}</span><span>${kinds.expense}</span></div><div class="mde-rpt-trend" style="--rpt-cols:${Math.max(1,series.length)}" role="img" aria-label="${l('Income and expenses by period','Pendapatan dan perbelanjaan mengikut tempoh')}">${trend}</div>`:`<p class="mde-rpt-empty">${noData}</p>`}${comparison}
+        ${moreCats.length?`<details class="mde-rpt-more-cats"${showSelected?' open':''}><summary>${l('More categories','Kategori lain')} (${moreCats.length})</summary><div class="mde-rpt-cats">${moreCats.join('')}</div></details>`:''}
       </section>
       <section class="mde-rpt-panel" id="mde-report-transactions">${title(l('Transactions','Transaksi'),counts(txRows.length))}
         ${mdeReportCategory?`<div class="mde-rpt-active-cat"><span>${catName(mdeReportCategory.name)}</span><button type="button" onclick="mdeReportChange('clear')">${l('Clear category','Buang penapis kategori')}</button></div>`:''}
-        ${transactions||`<p class="mde-rpt-empty">${noData}</p>`}
+        <div class="mde-rpt-txlist">${transactions||`<p class="mde-rpt-empty">${noData}</p>`}</div>
         ${txRows.length>mdeReportLimit?`<button type="button" class="mde-rpt-more" onclick="mdeReportChange('more')">${l('Show more transactions','Lihat lagi transaksi')}</button>`:''}
       </section>
     </div>
