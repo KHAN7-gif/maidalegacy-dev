@@ -4810,6 +4810,45 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #mde-notify-dialog button{min-height:40px;padding:6px 9px;border:1px solid #d7d9e0;border-radius:9px;background:#fff;color:#26272e;font:750 12px system-ui;cursor:pointer}
 #mde-notify-dialog button:focus-visible,#mde-notify-button:focus-visible{outline:2px solid #93216a;outline-offset:2px}
 </style>
+<style id="mde-settings-refinement">
+#root[data-mde-route=settings] > :is(.mde-page-head,.mde-set){width:100%;max-width:1280px;box-sizing:border-box;margin-inline:auto;padding-inline:clamp(12px,2.8vw,29px)}
+#root[data-mde-route=settings]>.mde-page-head{padding-block:clamp(5px,1.25vw,17px) 10px}
+#root[data-mde-route=settings]>.mde-page-head .mde-page-title{font-size:clamp(29px,3.7vw,49px);line-height:1.06;letter-spacing:-.05em}
+#root[data-mde-route=settings]>.mde-set{gap:12px}
+#root .mde-set .mde-set-profile{border:1px solid #ded8df;background:linear-gradient(110deg,#f3e7ef 0%,#f0eef2 54%,#e9eaed 100%);padding:clamp(11px,1.8vw,20px);gap:8px}
+#root .mde-set .mde-set-profile-id{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0}
+#root .mde-set .mde-set-profile-id small{margin-top:3px;overflow-wrap:anywhere}
+#root .mde-set .mde-set-mark{display:grid;place-content:center;grid-auto-flow:column;flex:0 0 42px;height:42px;border-radius:11px;background:#8d205e;color:#fff;font-size:18px;font-weight:900;letter-spacing:-.04em}
+#root .mde-set .mde-set-mark span{color:#f7b7dd}
+#root .mde-set .mde-set-account-role{background:#e8d7e3;color:#772456}
+#root .mde-set .mde-set-layout{gap:12px}
+#root .mde-set .mde-set-nav{background:#f7f7f9;border:1px solid #dfe0e5;padding:7px;gap:4px}
+#root .mde-set .mde-set-nav-title{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin:6px 7px 3px;color:#555963;grid-column:1/-1}
+#root .mde-set .mde-set-nav button{background:transparent;line-height:1.2;border-radius:9px;padding:7px;gap:7px}
+#root .mde-set .mde-set-nav button[aria-current=page]{background:#f4e3ef;border-color:#e0b6cf}
+#root .mde-set .mde-set-nav button strong{display:block;font-size:12px}
+#root .mde-set .mde-set-nav button small{display:block;margin-top:3px;color:#555963;font-size:10px;font-weight:550}
+#root .mde-set .mde-set-nav-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#e9eaee;flex:none}
+#root .mde-set .mde-set-nav [aria-current=page] .mde-set-nav-icon{background:#eccee0;color:#8d205e}
+#root .mde-set .mde-set-panel{border:1px solid #dfe0e5;background:#ededf0}
+#root .mde-set .mde-set-panel[data-tone=danger]{background:#f9e9eb;border-color:#ebc5cc}
+#root .mde-set .mde-set-panel .mde-ad-panel-head h2{font-size:clamp(16px,2.3vw,21px)}
+#root .mde-set .mde-set-user-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:3px}
+#root .mde-set .mde-set-stat{display:grid;gap:2px;padding:8px;border:1px solid #dfe0e5;border-radius:10px;min-width:0;background:#f7f7f9}
+#root .mde-set .mde-set-stat small{font-size:11px;color:#555963;line-height:1.2;overflow-wrap:anywhere}
+#root .mde-set .mde-set-stat b{font-size:clamp(18px,3vw,25px);line-height:1.1}
+#root .mde-set .mde-set-stat[data-tone=active]{background:#e4f0e9;border-color:#d0e6d8;color:#17623e}
+#root .mde-set .mde-set-stat[data-tone=admin]{background:#f4e3ef;border-color:#ead1e2;color:#772456}
+#root .mde-set .mde-set-user{background:#fafafc;border:1px solid #e2e3e7;padding:9px;gap:5px 9px;grid-template-columns:36px minmax(0,1fr) auto}
+#root .mde-set .mde-set-user[data-self=true]{border-color:#d9aec8}
+#root .mde-set .mde-set-you{margin-inline-start:4px;color:#772456;font-size:10px;font-weight:700}
+#root .mde-set .mde-set-user .mde-ad-status[data-role=admin]{background:#f4e3ef;color:#772456}
+#root .mde-set .mde-set-user .mde-ad-status[data-tone=active]{background:#d8efe4;color:#17623e}
+#root .mde-set .mde-set-user .mde-set-access{display:flex;gap:4px;align-items:center;margin-top:4px}
+#root .mde-set .mde-set-access svg{width:13px;height:13px;flex:none}
+@media(max-width:790px){#root .mde-set .mde-set-nav button small{display:none}}
+@media(max-width:520px){#root .mde-set .mde-set-user>.mde-ad-actions{grid-column:2/-1}#root .mde-set .mde-set-stat{padding:7px 5px}}
+</style>
 <style id="mde-admin-workspaces">
 #root .mde-ad{--ad-ink:#26272e;--ad-muted:#555963;--ad-surface:#e4e5e8;--ad-field:#f7f7f9;--ad-line:#d7d9e0;--ad-accent:#93216a;display:grid;gap:10px;min-width:0;color:var(--ad-ink);font-variant-numeric:tabular-nums}
 #root .mde-ad :is(.mde-ad-hero,.mde-ad-panel,.mde-ad-kpi){background:var(--ad-surface);border-radius:17px;padding:clamp(11px,1.45vw,18px);min-width:0}
@@ -8402,14 +8441,15 @@ function mdeSettingsRows(...rows){return `<div class="mde-set-rows">${rows.join(
 function settingsNav(){
   const l=mdeSettingsLabel;
   const items=[
-    ['users',l('Users & access','Pengguna & akses')],
-    ['roles',l('Roles & permissions','Peranan & kebenaran')],
-    ['data',l('Data & backup','Data & sandaran')],
-    ['cloud',l('Cloud & sync','Cloud & penyegerakan')],
-    ['system',l('System','Sistem')]
+    ['users',l('Users & access','Pengguna & akses'),l('Accounts and module access','Akaun dan akses modul')],
+    ['roles',l('Roles & permissions','Peranan & kebenaran'),l('Default access by role','Akses lalai ikut peranan')],
+    ['data',l('Data & backup','Data & sandaran'),l('Import, export and restore','Import, eksport dan pulih')],
+    ['cloud',l('Cloud & sync','Cloud & penyegerakan'),l('Connection and sync tools','Sambungan dan alat segerak')],
+    ['system',l('System','Sistem'),l('App and branding','Aplikasi dan jenama')]
   ];
   return `<nav class="mde-set-nav" aria-label="${l('Settings sections','Bahagian tetapan')}">
-    ${items.map(([k,title])=>`<button type="button" data-section="${k}" ${settingsSection===k?'aria-current="page"':''} onclick="switchSettingsSection(this.dataset.section)">${mdeSettingsIcon(k)}<span>${title}</span></button>`).join('')}
+    <p class="mde-set-nav-title">${l('Settings sections','Bahagian tetapan')}</p>
+    ${items.map(([k,title,desc])=>`<button type="button" data-section="${k}" ${settingsSection===k?'aria-current="page"':''} onclick="switchSettingsSection(this.dataset.section)"><span class="mde-set-nav-icon">${mdeSettingsIcon(k)}</span><span><strong>${title}</strong><small>${desc}</small></span></button>`).join('')}
   </nav>`;
 }
 function renderSettings(){
@@ -8419,7 +8459,8 @@ function renderSettings(){
       isAdmin?`<button type="button" class="mde-ad-primary" onclick="openAddUserModal()">${mdeAdSvg('plus')}${l('Add user','Tambah pengguna')}</button>`:''):
     settingsSection==='roles'?renderRolesSettings():settingsSection==='data'?renderDataSettings():settingsSection==='cloud'?renderCloudSettings():renderSystemSettings();
   return `<section class="fin-wrap mde-ad mde-set" id="settingsRoot">
-    <div class="mde-ad-hero"><div><strong>MDE+</strong><small>${l('Signed in as','Log masuk sebagai')} <b>${esc(currentUser?.username||'—')}</b> · ${esc(currentUser?.role||'—')}</small></div>
+    <div class="mde-ad-hero mde-set-profile">
+      <div class="mde-set-profile-id"><span class="mde-set-mark" aria-hidden="true">M<span>+</span></span><div><strong>MDE+</strong><small>${l('Signed in as','Log masuk sebagai')} <b>${esc(currentUser?.username||'—')}</b></small></div><span class="mde-ad-status mde-set-account-role">${esc(currentUser?.role||'—')}</span></div>
       <div class="mde-ad-actions"><button type="button" onclick="lockApp()">${mdeSettingsIcon('roles')}${l('Lock app','Kunci aplikasi')}</button></div>
     </div>
     <div class="mde-set-layout">${settingsNav()}<div class="mde-set-content">${body}</div></div>
@@ -8428,13 +8469,13 @@ function renderSettings(){
 }
 function renderUserCardsClean(){
   const l=mdeSettingsLabel, esc=mdeAdEsc, isAdmin=currentUser?.role==='Admin';
-  return appUsers.map(u=>{
+  const rows=appUsers.map(u=>{
     const mine=u.id===currentUser?.id, admin=u.role==='Admin', active=u.active!==false;
-    return `<article class="mde-set-user">
+    return `<article class="mde-set-user"${mine?' data-self="true"':''}>
       <span class="mde-set-avatar" aria-hidden="true">${esc((u.username||'?').slice(0,1).toUpperCase())}</span>
-      <div class="mde-set-user-main"><strong>${esc(u.username)}${mine?` <small>(${l('You','Anda')})</small>`:''}</strong>
-        <div class="mde-set-user-tags"><span class="mde-ad-status">${admin?'Admin':l('Staff','Staf')}</span><span class="mde-ad-status" data-tone="${active?'active':'inactive'}">${active?l('Active','Aktif'):l('Inactive','Tidak aktif')}</span></div>
-        <small>${admin?l('All modules','Semua modul'):getUserPerms(u).length+' '+l('modules allowed','modul dibenarkan')}</small>
+      <div class="mde-set-user-main"><strong>${esc(u.username)}${mine?` <span class="mde-set-you">${l('You','Anda')}</span>`:''}</strong>
+        <div class="mde-set-user-tags"><span class="mde-ad-status" data-role="${admin?'admin':'staff'}">${admin?'Admin':l('Staff','Staf')}</span><span class="mde-ad-status" data-tone="${active?'active':'inactive'}">${active?l('Active','Aktif'):l('Inactive','Tidak aktif')}</span></div>
+        <small class="mde-set-access">${mdeSettingsIcon('roles')}${admin?l('All modules','Semua modul'):getUserPerms(u).length+' '+l('modules allowed','modul dibenarkan')}</small>
       </div>
       ${isAdmin?`<div class="mde-ad-actions">
         <button type="button" data-id="${esc(u.id)}" onclick="openEditUserModal(this.dataset.id)">${l('Edit','Sunting')}</button>
@@ -8442,6 +8483,10 @@ function renderUserCardsClean(){
       </div>`:''}
     </article>`;
   }).join('')||`<p class="mde-ad-empty">${l('No users.','Tiada pengguna.')}</p>`;
+  if(!isAdmin)return rows;
+  const stat=(label,value,tone='')=>`<div class="mde-set-stat" data-tone="${tone}"><small>${label}</small><b>${value}</b></div>`;
+  return `<div class="mde-set-user-stats" aria-label="${l('Account summary','Ringkasan akaun')}">${stat(l('Total accounts','Jumlah akaun'),appUsers.length)}${stat(l('Active accounts','Akaun aktif'),appUsers.filter(u=>u.active!==false).length,'active')}${stat(l('Admins','Admin'),appUsers.filter(u=>u.role==='Admin').length,'admin')}</div>${rows}`;
+
 }
 function renderRolesSettings(){
   const l=mdeSettingsLabel, esc=mdeAdEsc;
