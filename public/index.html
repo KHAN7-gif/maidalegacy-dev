@@ -3244,7 +3244,6 @@ body.amenu-open .ps-mob-nav{ display:none !important }
   .mde-cf-month{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;font-size:9px;color:#44444a}
   .mde-cf-track{height:126px;width:min(100%,29px);position:relative;border-radius:999px;background:#f0f0f2}
   .mde-cf-fill{position:absolute;inset:auto 0 0;height:var(--mde-cf-height);border-radius:inherit;background:#fff}
-  .mde-cf-peak{background:#222225}.mde-cf-last{background:#e45f26}
   .mde-cf-foot{margin-top:14px;padding-top:10px;border-top:1px solid #cacace;font-size:11px;color:#4a4a50}
 }
 
@@ -4445,8 +4444,6 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-fin-scope .mde-cf-month{display:grid;justify-items:center;gap:4px;min-width:0;font-size:clamp(8px,2vw,10px)}
   #root .mde-fin-scope .mde-cf-track{height:100px;width:min(100%,22px);position:relative;border-radius:99px;background:#f7f7f9}
   #root .mde-fin-scope .mde-cf-fill{position:absolute;inset:auto 0 0;height:var(--mde-cf-height);border-radius:inherit;background:#fff}
-  #root .mde-fin-scope .mde-cf-peak{background:#222225}
-  #root .mde-fin-scope .mde-cf-last{background:#e45f26}
   #root .mde-fin-scope .mde-cf-bd{margin-top:10px;padding-top:8px;border-top:1px solid #d5d8dc;font-size:12px}
   #root .mde-fin-scope .mde-cf-bd-bar{display:flex;gap:3px;margin:6px 0}
   #root .mde-fin-scope .mde-cf-bd-bar i,#root .mde-fin-scope .mde-cf-bd-row i{display:block;height:7px;border-radius:8px}
@@ -4466,6 +4463,18 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-fin-scope .mde-metricbar{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.8fr)}
   #root .mde-fin-scope .mde-metric-period{grid-column:auto}
 }
+  /* Cash-flow bars share the Financial Overview palette. */
+  #root .mde-desktop-cash .mde-cf-inc{--cf-strong:#17623e;--cf-light:#a8cdb7}
+  #root .mde-desktop-cash .mde-cf-exp{--cf-strong:#a1263d;--cf-light:#e5a9b3}
+  #root .mde-fin-scope .mde-desktop-cash .mde-cf-fill{background:var(--cf-light)}
+  #root .mde-fin-scope .mde-desktop-cash .mde-cf-peak{background:var(--cf-strong)}
+  #root .mde-fin-scope .mde-desktop-cash .mde-cf-last{background:#93216a}
+  #root .mde-fin-scope .mde-desktop-cash .mde-cf-peak.mde-cf-last{box-shadow:inset 0 0 0 2px var(--cf-strong)}
+  #root .mde-desktop-cash .mde-cf-legend{display:flex;flex-wrap:wrap;gap:4px 11px;margin-top:7px;font-size:10px;line-height:1.4;color:#50515a}
+  #root .mde-desktop-cash .mde-cf-legend span{display:inline-flex;align-items:center;gap:4px}
+  #root .mde-desktop-cash .mde-cf-key::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cf-strong);flex:none}
+  #root .mde-desktop-cash .mde-cf-key-current::before{background:#93216a}
+  #root .mde-desktop-cash .mde-cf-month.mde-cf-is-current>span:last-child{color:#93216a;font-weight:800}
 @media(max-width:599px){
   body:has(#root[data-mde-route]) #fb-sync-dot {display:none!important}
   #root .mde-suite-sync{display:inline-grid;place-items:center;flex:0 0 31px;min-height:31px;margin:0;align-self:center;border:1px solid #d5d8de;border-radius:99px;background:#f7f7f9;color:#50535b;cursor:pointer}
@@ -14387,13 +14396,15 @@ function buildDesktopCashFlow(){
     const high=Math.max(0,...series);
     const peak=series.lastIndexOf(high);
     const columns=rows.map((r,i)=>{
-      const point=series[i], kind=i===currentMonth?' mde-cf-last':i===peak?' mde-cf-peak':'';
+      const point=series[i], isCurrent=i===currentMonth, isPeak=high>0&&i===peak;
+      const kind=(isCurrent?' mde-cf-last':'')+(isPeak?' mde-cf-peak':'');
       const label=r.label.split(' ')[0];
       const tip=r.label+': '+_rmFmt(r[key]);
       const bar=point>0?'<i class="mde-cf-fill'+kind+'" style="--mde-cf-height:'+((point/high)*100).toFixed(1)+'%"></i>':'';
-      return '<div class="mde-cf-month" title="'+tip+'"><span aria-hidden="true" class="mde-cf-track">'+bar+'</span><span aria-label="'+tip+'">'+label+'</span></div>';
+      return '<div class="mde-cf-month'+(isCurrent?' mde-cf-is-current':'')+'" title="'+tip+'"><span aria-hidden="true" class="mde-cf-track">'+bar+'</span><span aria-label="'+tip+'">'+label+'</span></div>';
     }).join('');
-    return '<div class="mde-cf-view mde-cf-'+key+'"><p class="mde-cf-sub">'+(incoming?'Total inflow':'Total outflow')+' · '+({hariini:'Today','7hari':'Last 7 days',bulanini:'This month','30hari':'Last 30 days','3bulan':'Last 3 months','6bulan':'Last 6 months','12bulan':'Last 12 months',semua:'All time'}[homePeriod]||'Selected period')+'</p><div class="mde-cf-amount">'+_rmFmt(incoming?totals.inc:totals.exp)+'</div><div class="mde-cf-meta"><span>'+ ('Monthly Trend · Jan–Dec')+'</span><strong>'+ (high>0?_rmFmt(high):'No records')+'</strong></div><div class="mde-cf-plot" style="--mde-cf-count:'+monthCount+'">'+columns+'</div>'+(incoming?buildDesktopCashBreakdown(totals,true):'')+'</div>';
+    const legend='<div class="mde-cf-legend">'+(high>0?'<span class="mde-cf-key">'+(incoming?'Highest inflow':'Highest outflow')+'</span>':'')+'<span class="mde-cf-key mde-cf-key-current">Current month</span></div>';
+    return '<div class="mde-cf-view mde-cf-'+key+'"><p class="mde-cf-sub">'+(incoming?'Total inflow':'Total outflow')+' · '+({hariini:'Today','7hari':'Last 7 days',bulanini:'This month','30hari':'Last 30 days','3bulan':'Last 3 months','6bulan':'Last 6 months','12bulan':'Last 12 months',semua:'All time'}[homePeriod]||'Selected period')+'</p><div class="mde-cf-amount">'+_rmFmt(incoming?totals.inc:totals.exp)+'</div><div class="mde-cf-meta"><span>'+ ('Monthly Trend · Jan–Dec')+'</span><strong>'+ (high>0?_rmFmt(high):'No records')+'</strong></div><div class="mde-cf-plot" style="--mde-cf-count:'+monthCount+'">'+columns+'</div>'+legend+(incoming?buildDesktopCashBreakdown(totals,true):'')+'</div>';
   }).join('');
   return '<section class="fin-card mde-desktop-cash" aria-label="Cash Flow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-inc" type="radio" value="inc" checked aria-label="Inflow"><input class="mde-cf-input" name="mde-desktop-cash-series" id="mde-cf-exp" type="radio" value="exp" aria-label="Outflow"><div class="mde-cf-head"><strong>Cash Flow</strong><div class="mde-cf-pills"><label data-cf="inc" for="mde-cf-inc">Inflow</label><label data-cf="exp" for="mde-cf-exp">Outflow</label></div></div>'+views+'</section>';
 }
@@ -14434,7 +14445,7 @@ const mdeFinanceBM={
  'Recent Transactions':'Transaksi Terkini','Latest activity in this period':'Aktiviti terkini dalam tempoh ini','No transactions for this period.':'Tiada transaksi untuk tempoh ini.','View all':'Lihat semua',
  'Cash Flow':'Aliran Tunai','Inflow':'Masuk','Outflow':'Keluar','Net Profit':'Untung Bersih','Inflow minus outflow':'Jumlah masuk tolak jumlah keluar',
  'Income by Category':'Pendapatan Ikut Kategori','Spending by Category':'Perbelanjaan Ikut Kategori','No transactions for this period':'Tiada transaksi untuk tempoh ini',
- 'Monthly Trend · Jan–Dec':'Trend Bulanan · Jan–Dis','No records':'Tiada rekod','Detailed Reports':'Laporan Terperinci',
+ 'Monthly Trend · Jan–Dec':'Trend Bulanan · Jan–Dis','Highest inflow':'Masuk tertinggi','Highest outflow':'Keluar tertinggi','Current month':'Bulan semasa','No records':'Tiada rekod','Detailed Reports':'Laporan Terperinci',
  'Last 7 days':'7 Hari Lalu','This month':'Bulan Ini','Last 30 days':'30 Hari Lalu','Last 3 months':'3 Bulan Lalu','Last 6 months':'6 Bulan Lalu','Last 12 months':'12 Bulan Lalu','All time':'Semua Masa','Selected period':'Tempoh Dipilih',
  'Total inflow':'Jumlah masuk','Total outflow':'Jumlah keluar','Other':'Lain-lain',
  'Jan':'Jan','Feb':'Feb','Mar':'Mac','Apr':'Apr','May':'Mei','Jun':'Jun','Jul':'Jul','Aug':'Ogo','Sep':'Sep','Sept':'Sep','Oct':'Okt','Nov':'Nov','Dec':'Dis'
@@ -14443,7 +14454,7 @@ function applyMdeFinanceLanguage(root){
  if(mdeFinanceLang!=='ms')return;
  const area=root.querySelector('.mde-fin-scope');
  if(!area)return;
- const list='.mde-fin-title-desktop,.mde-metric-text small,.mde-metric-date small,.mde-metric-options button,.mde-overview-kpi header,.mde-overview-kpi .mde-kpi-months,.mde-recent-head h2,.mde-recent-head p,.mde-recent-head button,.mde-recent-empty,.mde-cf-head strong,.mde-cf-pills label,.mde-cf-sub,.mde-cf-meta span,.mde-cf-meta strong,.mde-cf-month>span:last-child,.mde-cf-bd>strong,.mde-cf-bd>p,.mde-profit-banner>b,.mde-show-legacy';
+ const list='.mde-fin-title-desktop,.mde-metric-text small,.mde-metric-date small,.mde-metric-options button,.mde-overview-kpi header,.mde-overview-kpi .mde-kpi-months,.mde-recent-head h2,.mde-recent-head p,.mde-recent-head button,.mde-recent-empty,.mde-cf-head strong,.mde-cf-pills label,.mde-cf-sub,.mde-cf-meta span,.mde-cf-meta strong,.mde-cf-month>span:last-child,.mde-cf-legend span,.mde-cf-bd>strong,.mde-cf-bd>p,.mde-profit-banner>b,.mde-show-legacy';
  for(const e of area.querySelectorAll(list)){
    const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
    for(let n=walker.nextNode();n;n=walker.nextNode()){
