@@ -1,6 +1,6 @@
 {
-  "name": "MDE Finance Pro — Maida Legacy",
-  "short_name": "MDE Finance",
+  "name": "MDE+",
+  "short_name": "MDE+",
   "description": "Sistem Pengurusan Kewangan & PS Booking untuk Maida Legacy",
   "start_url": "./index.html",
   "scope": "./",
@@ -8,7 +8,7 @@
   "orientation": "portrait-primary",
   "background_color": "#f2f2f7",
   "theme_color": "#d4006b",
-  "lang": "ms",
+  "lang": "en",
   "categories": ["finance", "business", "productivity"],
   "icons": [
     {

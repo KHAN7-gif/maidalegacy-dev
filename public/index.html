@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>MAIDA LEGACY DEV | MDE Finance Pro | v4.1 Operational Intelligence</title>
+<title>MDE+ | Maida Legacy DEV</title>
 
 <!-- ===== PWA ===== -->
 <link rel="manifest" href="manifest.json">
@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MDE Finance">
+<meta name="apple-mobile-web-app-title" content="MDE+">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <!-- ===== PWA END ===== -->
@@ -1864,7 +1864,7 @@ textarea.m-input{border-radius:14px;resize:vertical}
     padding:20px 10px 20px;gap:2px
   }
   .glass-content::before{
-    content:'🏪 MDE Finance';
+    content:'🏪 MDE+';
     display:flex;
     align-items:center;
     font-size:14px;font-weight:900;
@@ -2920,7 +2920,7 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 
 <!-- ═══ BAR ATAS (mudah alih) ═══ -->
 <div class="app-bar" id="appBar">
-  <div class="app-bar-logo"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span>MDE Finance</span></div>
+  <div class="app-bar-logo"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span>MDE+</span></div>
   <div class="app-bar-acts">
     <div class="mde-app-lang" data-mde-app-lang role="group" aria-label="Language"><button type="button" lang="ms" aria-label="Bahasa Melayu" aria-pressed="false" onclick="setMdeFinanceLang('ms',this)">BM</button><button type="button" lang="en" aria-label="English" aria-pressed="true" onclick="setMdeFinanceLang('en',this)">EN</button></div>
     <button class="ab-btn" onclick="switchTab('ringkasan')" aria-label="Notifikasi">
@@ -3173,14 +3173,15 @@ body.amenu-open .ps-mob-nav{ display:none !important }
 <!-- ===== LOCK SCREEN ===== -->
 <div class="lock-screen" id="lockScreen" style="display:none">
   <div class="lock-logo">
-    <div class="lock-logo-txt">MAIDA <span>LEGACY</span></div>
-    <div class="lock-logo-sub">MDE Finance Pro &middot; v4.0 &middot; Maida Digital Enterprise</div>
+    <div class="lock-logo-brand">MAIDA ESPORTS</div>
+    <div class="lock-logo-txt">MDE<span>+</span></div>
+    <div class="lock-logo-sub">Maida Digital Enterprise</div>
   </div>
   <div class="lock-card">
-    <div class="lock-title">Login</div>
+    <h1 class="lock-title">Sign in</h1>
     <div class="lock-timeout-msg" id="lockTimeoutMsg">Session expired. Please sign in again.</div>
     <div class="lock-input-group">
-      <label class="lock-input-label">Username</label>
+      <label class="lock-input-label" for="lockUser">Username</label>
       <div class="lock-input-wrap">
         <span class="lock-input-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
         <input class="lock-input" type="text" id="lockUser" placeholder="Username"
@@ -3189,13 +3190,13 @@ body.amenu-open .ps-mob-nav{ display:none !important }
       </div>
     </div>
     <div class="lock-input-group">
-      <label class="lock-input-label">Password</label>
+      <label class="lock-input-label" for="lockPass">Password</label>
       <div class="lock-input-wrap">
         <span class="lock-input-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
         <input class="lock-input" type="password" id="lockPass" placeholder="Password"
           autocomplete="current-password"
           onkeypress="if(event.key==='Enter')tryLogin()">
-        <button class="eye-btn" id="eyeBtn" onclick="toggleLockEye()" tabindex="-1">
+        <button type="button" class="eye-btn" id="eyeBtn" onclick="toggleLockEye()" aria-label="Show password" aria-pressed="false">
           <svg id="lockEyeIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
       </div>
@@ -3207,7 +3208,7 @@ body.amenu-open .ps-mob-nav{ display:none !important }
     <div class="lock-error" id="lockError"></div>
     <div class="lock-time" id="lockTime"></div>
   </div>
-  <div class="lock-footer">&copy; 2026 maidaesports &mdash; MDE Finance Pro &middot; v4.0<br>All Rights Reserved</div>
+  <div class="lock-footer">&copy; 2027 maidaesports &mdash; MDE+ Pro &middot; v2.0<br>All Rights Reserved</div>
 </div>
 
 <style id="mde-plus-desktop-reference">
@@ -4595,6 +4596,79 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
   #root .mde-rpt-table tr>*:last-child{width:14%}
   #root .mde-rpt-table .mde-rpt-full-label{display:none}
   #root .mde-rpt-mobile-label{display:inline}
+}
+</style>
+<style id="mde-login-workspace">
+#lockScreen{background:#f0f1f3;color:#24252b;padding:clamp(12px,4vw,30px);overflow:auto;overscroll-behavior:contain;justify-content:safe center}
+#lockScreen::before,#lockScreen::after{display:none}
+#lockScreen .lock-logo{flex:none;margin:0 0 16px}
+#lockScreen .lock-logo-brand{margin-bottom:6px;font-size:11px;letter-spacing:.16em;font-weight:850;color:#555963}
+#lockScreen .lock-logo-txt{font-size:clamp(39px,7vw,54px);letter-spacing:-.06em;color:#24252b}
+#lockScreen .lock-logo-txt span{color:#93216a;font-style:normal}
+#lockScreen .lock-logo-sub{margin-top:5px;font-size:11px;letter-spacing:.03em;text-transform:none;color:#555963}
+#lockScreen .lock-card{box-sizing:border-box;width:100%;max-width:400px;flex:none;padding:clamp(14px,4vw,23px);border:1px solid #d7d9e0;border-radius:17px;background:#e4e5e8;box-shadow:none}
+#lockScreen .lock-title{margin:0 0 12px;text-align:left;color:#24252b;font-size:19px;font-weight:850}
+#lockScreen .lock-input-group{margin:0 0 10px}
+#lockScreen .lock-input-label{display:block;margin:0 0 4px;color:#555963;font-size:12px;font-weight:750}
+#lockScreen .lock-input-wrap{box-sizing:border-box;min-width:0;min-height:46px;margin:0;border:1px solid #d7d9e0;border-radius:9px;background:#f7f7f9}
+#lockScreen .lock-input-wrap:focus-within{border-color:#93216a;box-shadow:0 0 0 2px #93216a24;background:#fff}
+#lockScreen .lock-input{flex:1 1 0;min-width:0;width:0;box-sizing:border-box;margin:0;padding:9px 8px 9px 0;border:0;border-radius:0;background:transparent;font-size:16px;font-weight:550;letter-spacing:normal;outline:none;box-shadow:none}
+#lockScreen .lock-input::placeholder,#lockScreen .lock-input-icon,#lockScreen .eye-btn{color:#626771}
+#lockScreen .eye-btn{position:static;transform:none;display:grid;place-items:center;width:44px;min-height:44px;margin:0;padding:0;color:#555963}
+#lockScreen .eye-btn[aria-pressed=true]{color:#93216a}
+#lockScreen .lock-btn{background:#8d205e;border:1px solid #8d205e;border-radius:9px;min-height:44px;margin:5px 0 0;padding:9px 12px;box-shadow:none;letter-spacing:normal}
+#lockScreen .lock-btn:hover{transform:none;background:#762050;box-shadow:none}
+#lockScreen :is(.lock-btn,.eye-btn):focus-visible{outline:2px solid #93216a;outline-offset:2px}
+#lockScreen .eye-btn:focus-visible{outline-offset:-3px}
+#lockScreen .lock-footer,#lockScreen .lock-time{color:#555963}
+#lockScreen .lock-footer{margin-top:11px}
+#lockScreen .lock-time:empty{display:none}
+#lockScreen .lock-error{color:#9b273d;background:#f9e9eb;border-color:#ebc5cc}
+#lockScreen .lock-timeout-msg{color:#795713;background:#f9edd0;border-color:#ead3a5}
+</style>
+<style id="mde-settings-workspace">
+#root .mde-set{--set-accent:#93216a;--set-field:#f7f7f9;--set-line:#d7d9e0}
+#root .mde-set-layout{display:grid;grid-template-columns:minmax(150px,205px) minmax(0,1fr);align-items:start;gap:10px}
+#root .mde-set-nav,#root .mde-set-content,#root .mde-set-rows,#root .mde-set-user-list{display:grid;min-width:0;gap:7px}
+#root .mde-set-nav{padding:7px;background:#e4e5e8;border-radius:15px}
+#root .mde-set-nav button{display:flex;align-items:center;gap:7px;min-width:0;text-align:left;padding:8px;min-height:44px;background:var(--set-field);border:1px solid transparent;border-radius:9px;color:var(--ad-ink);font:750 12px/1.25 system-ui;cursor:pointer}
+#root .mde-set-nav button[aria-current=page]{background:#f4e3ef;border-color:#d9a9c8;color:#772456}
+#root .mde-set-nav svg,#root .mde-set-action svg{width:17px;height:17px;flex:none}
+#root .mde-set-panel p{margin:4px 0 0;font-size:12px;color:var(--ad-muted)}
+#root .mde-set-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px}
+#root .mde-set-action{display:grid;grid-template-columns:25px minmax(0,1fr) 16px;align-items:center;gap:6px;min-height:44px;width:100%;padding:7px;text-align:left;background:var(--set-field);border:1px solid var(--set-line);border-radius:9px;color:var(--ad-ink);cursor:pointer;font:inherit}
+#root .mde-set-action>span:first-child{display:grid;place-items:center;color:var(--set-accent)}
+#root .mde-set-action strong,#root .mde-set-user strong,#root .mde-set-info strong{font-size:13px;overflow-wrap:anywhere}
+#root .mde-set :is(.mde-set-action,.mde-set-user-main,.mde-set-info,.mde-set-matrix) small{display:block;margin-top:3px;color:var(--ad-muted);font-size:11px;overflow-wrap:anywhere}
+#root .mde-set-user-main strong small{display:inline}
+#root .mde-set-panel[data-tone=danger]{background:#f9e9eb;border:1px solid #ebc5cc}
+#root .mde-set-panel[data-tone=danger] :is(.mde-set-action,h2),#root .mde-set .mde-set-danger{color:#9b273d}
+#root .mde-set-user{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:8px;border-radius:9px;background:var(--set-field)}
+#root .mde-set-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#f4e3ef;color:#772456;font-weight:850}
+#root .mde-set-user-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+#root .mde-set [data-tone=active]{background:#d8efe4;color:#17623e}
+#root .mde-set-info{background:var(--set-field);border-radius:9px;padding:10px;min-width:0}
+#root .mde-set-matrix{margin-top:8px}
+#root .mde-set-matrix table{width:100%;table-layout:fixed;border-spacing:0;background:var(--set-field);border-radius:9px;font-size:12px}
+#root .mde-set-matrix :is(th,td){padding:7px;border-bottom:1px solid var(--set-line);text-align:center;overflow-wrap:anywhere}
+#root .mde-set-matrix tr>:first-child{width:62%;text-align:left}
+#root .mde-set-matrix td{color:#17623e;font-weight:750}
+#root .mde-set-logo-fields label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;color:var(--ad-muted);font-size:12px;font-weight:750}
+#root .mde-set-logo-fields img{width:40px;height:40px;object-fit:contain}
+#root .mde-set-logo-actions{margin-top:8px}
+#root .mde-set-user-modal{position:fixed;inset:0;z-index:9990;align-items:center;justify-content:center;padding:12px;background:#20202870}
+#root .mde-set-user-dialog{width:min(100%,600px);max-height:92vh;max-height:92dvh;min-width:0;overflow:auto;overscroll-behavior:contain;background:#f7f7f9;border-radius:17px}
+#root .mde-set-user-dialog #userModalContent{min-height:0;display:flex;flex-direction:column}
+#root .mde-set-user-dialog input:not([type=checkbox]){max-width:100%;box-sizing:border-box}
+@media(max-width:790px){
+  #root .mde-set-layout{grid-template-columns:minmax(0,1fr)}
+  #root .mde-set-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  #root .mde-set-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #root .mde-set .mde-set-pair{grid-template-columns:minmax(0,1fr)}
+  #root .mde-set-user>.mde-ad-actions{grid-column:2}
+  #root .mde-set-user-modal input:not([type=checkbox]){font-size:16px}
 }
 </style>
 <style id="mde-admin-workspaces">
@@ -6821,7 +6895,7 @@ function printPDF() {
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<title>Rekod Transaksi MDE Finance</title>
+<title>Rekod Transaksi MDE+</title>
 <style>
 body{font-family:Arial,sans-serif;padding:24px;font-size:13px;color:#172033}
 h2{margin:0 0 6px}
@@ -6852,7 +6926,7 @@ th{background:#f5f5f5;font-weight:700}
 
 </head>
 <body>
-<h2>Rekod Transaksi MDE Finance</h2>
+<h2>Rekod Transaksi MDE+</h2>
 <div class="meta">Diexport: ${new Date().toLocaleString('ms-MY')}</div>
 <table>
 <thead><tr><th>Tarikh</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Jumlah</th></tr></thead>
@@ -7405,7 +7479,7 @@ function buildDocHTML() {
        <div style="font-size:9px;font-weight:800;letter-spacing:2px;color:#aaa;margin-top:2px;margin-left:2px">Maida Digital Enterprise &nbsp;·&nbsp; LA0083119-X</div>`;
 
   return `<!DOCTYPE html>
-<html lang="ms"><head><meta charset="UTF-8"><title>${C.lbl} — ${num}</title>
+<html lang="en"><head><meta charset="UTF-8"><title>${C.lbl} — ${num}</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -7617,7 +7691,7 @@ function renderAboutSystem(){
           <div id="aboutLogoBox" style="width:76px;height:76px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 8px 22px rgba(31,41,55,.10)">📊</div>
           <div style="flex:1;min-width:220px">
             <div style="font-size:12px;font-weight:800;letter-spacing:1.2px;color:#6366f1;text-transform:uppercase">ABOUT SYSTEM</div>
-            <h1 style="margin:5px 0 4px;font-size:30px;line-height:1.15">MDE Finance Pro</h1>
+            <h1 style="margin:5px 0 4px;font-size:30px;line-height:1.15">MDE+</h1>
             <div style="font-size:14px;color:#667085">MAIDA Legacy · Versi ${ver}</div>
           </div>
           <div style="background:#fff;border:1px solid rgba(79,70,229,.12);border-radius:14px;padding:12px 15px;min-width:170px">
@@ -7628,7 +7702,7 @@ function renderAboutSystem(){
         </div>
         <div style="margin-top:24px;max-width:820px">
           <p style="font-size:15px;line-height:1.8;color:#475467;margin:0">
-            MDE Finance Pro ialah sistem pengurusan operasi dan kewangan yang direka untuk menyatukan rekod transaksi,
+            MDE+ ialah sistem pengurusan operasi dan kewangan yang direka untuk menyatukan rekod transaksi,
             operasi, analitik, dokumen, pengguna dan modul perniagaan dalam satu aplikasi.
           </p>
         </div>
@@ -7657,7 +7731,7 @@ function renderAboutSystem(){
       </section>
 
       <section style="margin-top:22px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #eaecf0;border-radius:16px;padding:15px 18px">
-        <div><b style="font-size:13px">MDE Finance Pro</b><div style="font-size:11px;color:#667085;margin-top:3px">MAIDA Legacy · ${ver}</div></div>
+        <div><b style="font-size:13px">MDE+</b><div style="font-size:11px;color:#667085;margin-top:3px">MAIDA Legacy · ${ver}</div></div>
         <div style="font-size:11px;color:#98a2b3">Halaman ini hanya menerangkan sistem. Data operasi berada di Ringkasan dan modul masing-masing.</div>
       </section>
     </div>
@@ -8126,120 +8200,76 @@ function switchSettingsSection(sec){
   setTimeout(()=>document.getElementById('settingsRoot')?.scrollIntoView({behavior:'instant',block:'start'}),0);
 }
 
+function mdeSettingsLabel(en,bm){return mdeAdL(en,bm);}
+function mdeSettingsIcon(k){
+  const paths={
+    users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v1"/>',
+    roles:'<path d="M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10z"/><path d="m9 12 2 2 4-4"/>',
+    data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    cloud:'<path d="M7 18H6a4 4 0 1 1 .6-8 6 6 0 0 1 11.6 1A3.5 3.5 0 0 1 18 18h-2M12 21v-8m-3 3 3-3 3 3"/>',
+    system:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>'
+  };
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[k]||paths.system}</svg>`;
+}
+function mdeSettingsPanel(title,desc,body,extra='',tone=''){
+  return `<section class="mde-ad-panel mde-set-panel"${tone?` data-tone="${tone}"`:''}>
+    <div class="mde-ad-panel-head"><div><h2>${title}</h2>${desc?`<p>${desc}</p>`:''}</div>${extra}</div>${body}</section>`;
+}
+function mdeSettingsAction(title,desc,action,icon='arrow'){
+  return `<button type="button" class="mde-set-action" onclick="${action}"><span>${mdeAdSvg(icon)}</span><span><strong>${title}</strong>${desc?`<small>${desc}</small>`:''}</span>${mdeAdSvg('arrow')}</button>`;
+}
+function mdeSettingsRows(...rows){return `<div class="mde-set-rows">${rows.join('')}</div>`;}
 function settingsNav(){
+  const l=mdeSettingsLabel;
   const items=[
-    ['users','👤','Pengguna & Akses','Akaun pengguna'],
-    ['roles','🔐','Peranan & Kebenaran','Role & permission'],
-    ['data','💾','Data & Backup','Import, export & sandaran'],
-    ['cloud','☁️','Cloud & Sync','Pelayan & penyegerakan'],
-    ['system','⚙️','Sistem','Tetapan aplikasi']
+    ['users',l('Users & access','Pengguna & akses')],
+    ['roles',l('Roles & permissions','Peranan & kebenaran')],
+    ['data',l('Data & backup','Data & sandaran')],
+    ['cloud',l('Cloud & sync','Cloud & penyegerakan')],
+    ['system',l('System','Sistem')]
   ];
-  return `<div class="mde-settings-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;padding:0 12px 16px">
-    ${items.map(([k,ic,t,d])=>`<button onclick="switchSettingsSection('${k}')" aria-current="${settingsSection===k}" style="text-align:left;border:1.5px solid ${settingsSection===k?'#5b5bd6':'rgba(0,0,0,.07)'};background:${settingsSection===k?'#f0f0ff':'#fff'};border-radius:14px;padding:12px;cursor:pointer;font-family:inherit">
-      <div style="font-size:18px">${ic}</div><div style="font-size:12px;font-weight:900;color:var(--t1);margin-top:4px">${t}</div><div style="font-size:10px;color:var(--t2);margin-top:2px">${d}</div>
-    </button>`).join('')}
-  </div>`;
+  return `<nav class="mde-set-nav" aria-label="${l('Settings sections','Bahagian tetapan')}">
+    ${items.map(([k,title])=>`<button type="button" data-section="${k}" ${settingsSection===k?'aria-current="page"':''} onclick="switchSettingsSection(this.dataset.section)">${mdeSettingsIcon(k)}<span>${title}</span></button>`).join('')}
+  </nav>`;
 }
-
-function renderSettings() {
-  const totInc=getTotal('income'), totExp=getTotal('expense');
-  const isAdmin = currentUser?.role==='Admin';
-
-  const hero=`<div class="profile-hero">
-      <div class="profile-avatar">🏆</div>
-      <div class="profile-name">MAIDA LEGACY</div>
-      <div style="font-size:12px;color:var(--t2);margin-top:4px;font-weight:500">MDE Finance Pro · v4.1 &nbsp;·&nbsp; Log masuk: <strong>${currentUser?.username||'—'}</strong> &nbsp;<span style="background:${currentUser?.role==='Admin'?'#fee2e2':'#eff6ff'};color:${currentUser?.role==='Admin'?'#dc2626':'#1d4ed8'};font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px">${currentUser?.role||''}</span></div>
-      <div class="profile-stats">
-        <div class="ps-item"><div class="ps-val">${calcStreak()}🔥</div><div class="ps-lbl">Streak</div></div>
-        <div class="ps-item"><div class="ps-val">${calcTotalDays()}</div><div class="ps-lbl">Hari</div></div>
-        <div class="ps-item"><div class="ps-val">${tx.length}</div><div class="ps-lbl">Rekod</div></div>
-      </div>
-    </div>`;
-
-  let body='';
-  if(settingsSection==='users'){
-    body=`<div class="sec-hdr" style="padding-top:14px">
-      <span class="sec-title">👤 Pengguna & Akses</span>
-      ${isAdmin?`<button class="btn btn-p sm" onclick="openAddUserModal()">+ Tambah Pengguna</button>`:''}
+function renderSettings(){
+  const l=mdeSettingsLabel, esc=mdeAdEsc, isAdmin=currentUser?.role==='Admin';
+  const body=settingsSection==='users'?
+    mdeSettingsPanel(l('Users & access','Pengguna & akses'),l('Manage accounts and module access.','Urus akaun dan akses modul.'),`<div id="userMgmtWrap" class="mde-set-user-list">${renderUserCardsClean()}</div>`,
+      isAdmin?`<button type="button" class="mde-ad-primary" onclick="openAddUserModal()">${mdeAdSvg('plus')}${l('Add user','Tambah pengguna')}</button>`:''):
+    settingsSection==='roles'?renderRolesSettings():settingsSection==='data'?renderDataSettings():settingsSection==='cloud'?renderCloudSettings():renderSystemSettings();
+  return `<section class="fin-wrap mde-ad mde-set" id="settingsRoot">
+    <div class="mde-ad-hero"><div><strong>MDE+</strong><small>${l('Signed in as','Log masuk sebagai')} <b>${esc(currentUser?.username||'—')}</b> · ${esc(currentUser?.role||'—')}</small></div>
+      <div class="mde-ad-actions"><button type="button" onclick="lockApp()">${mdeSettingsIcon('roles')}${l('Lock app','Kunci aplikasi')}</button></div>
     </div>
-    <div style="padding:0 12px 10px;color:var(--t2);font-size:11px">Urus akaun, status dan akses. Perincian modul hanya dipaparkan apabila anda buka pengguna.</div>
-    <div id="userMgmtWrap" style="padding:0 12px 4px">${renderUserCardsClean()}</div>
-    <div style="padding:4px 12px 14px"><button class="btn" style="width:100%;background:var(--red-lt);color:var(--red);font-weight:800;padding:12px;border-radius:var(--r-full)" onclick="lockApp()">🔒 Kunci Aplikasi Sekarang</button></div>`;
-  } else if(settingsSection==='roles'){
-    body=renderRolesSettings();
-  } else if(settingsSection==='data'){
-    body=renderDataSettings();
-  } else if(settingsSection==='cloud'){
-    body=renderCloudSettings();
-  } else {
-    body=renderSystemSettings();
-  }
-
-  return `${hero}
-    <div id="settingsRoot">
-      <div class="sec-hdr" style="padding-top:14px"><span class="sec-title">⚙️ Tetapan</span></div>
-      ${settingsNav()}
-      ${body}
-    </div>
-    <div style="height:16px"></div>
-    <div id="userModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.42);backdrop-filter:blur(10px);z-index:9990;align-items:center;justify-content:center;padding:16px">
-      <div style="background:#fff;border-radius:24px;width:100%;max-width:600px;max-height:92vh;box-shadow:0 24px 64px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column"><div id="userModalContent" style="min-height:0;display:flex;flex-direction:column"></div></div>
-    </div>`;
+    <div class="mde-set-layout">${settingsNav()}<div class="mde-set-content">${body}</div></div>
+    <div id="userModal" class="mde-set-user-modal" style="display:none"><div class="mde-set-user-dialog" role="dialog" aria-modal="true" aria-label="${l('Manage user','Urus pengguna')}"><div id="userModalContent"></div></div></div>
+  </section>`;
 }
-
 function renderUserCardsClean(){
-  const isAdmin=currentUser?.role==='Admin';
+  const l=mdeSettingsLabel, esc=mdeAdEsc, isAdmin=currentUser?.role==='Admin';
   return appUsers.map(u=>{
-    const isMe=u.id===currentUser?.id, admin=u.role==='Admin', perms=getUserPerms(u);
-    const role=admin?{bg:'#fee2e2',fg:'#dc2626',label:'👑 Admin'}:{bg:'#eff6ff',fg:'#1d4ed8',label:'👤 Staff'};
-    const status=(u.active===false)?'Tidak Aktif':'Aktif';
-    return `<div style="background:#fff;border-radius:16px;border:1.5px solid ${isMe?'#5b5bd6':'rgba(0,0,0,.07)'};padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.04)">
-      <div style="display:flex;align-items:center;gap:12px">
-        <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,${u.color||'#5b5bd6'},${u.color||'#5b5bd6'}bb);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff">${(u.username||'?').slice(0,1).toUpperCase()}</div>
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span style="font-size:15px;font-weight:900">${u.username}</span>
-            <span style="background:${role.bg};color:${role.fg};font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px">${role.label}</span>
-            <span style="background:${u.active===false?'#f3f4f6':'#f0fdf4'};color:${u.active===false?'#6b7280':'#16a34a'};font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px">● ${status}</span>
-          </div>
-          <div style="font-size:11px;color:var(--t2);margin-top:4px">${admin?'Akses penuh semua modul':'Akses terhad · '+perms.length+' modul dibenarkan'}</div>
-        </div>
-        ${isAdmin?`<div style="display:flex;gap:6px">
-          <button onclick="openEditUserModal('${u.id}')" class="btn sm" style="color:#5b5bd6;border-color:#dcdcff;background:#f7f7ff">✏️ Edit</button>
-          ${!isMe&&appUsers.length>1?`<button onclick="confirmDeleteUser('${u.id}')" class="btn sm" style="color:#dc2626;border-color:#fecaca;background:#fff5f5">🗑</button>`:''}
-        </div>`:''}
+    const mine=u.id===currentUser?.id, admin=u.role==='Admin', active=u.active!==false;
+    return `<article class="mde-set-user">
+      <span class="mde-set-avatar" aria-hidden="true">${esc((u.username||'?').slice(0,1).toUpperCase())}</span>
+      <div class="mde-set-user-main"><strong>${esc(u.username)}${mine?` <small>(${l('You','Anda')})</small>`:''}</strong>
+        <div class="mde-set-user-tags"><span class="mde-ad-status">${admin?'Admin':l('Staff','Staf')}</span><span class="mde-ad-status" data-tone="${active?'active':'inactive'}">${active?l('Active','Aktif'):l('Inactive','Tidak aktif')}</span></div>
+        <small>${admin?l('All modules','Semua modul'):getUserPerms(u).length+' '+l('modules allowed','modul dibenarkan')}</small>
       </div>
-      ${isAdmin&&!admin?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:10px;color:var(--t2)">${perms.length} modul aktif</span>
-        <button class="btn sm" onclick="openEditUserModal('${u.id}')">🔐 Lihat / ubah akses</button>
+      ${isAdmin?`<div class="mde-ad-actions">
+        <button type="button" data-id="${esc(u.id)}" onclick="openEditUserModal(this.dataset.id)">${l('Edit','Sunting')}</button>
+        ${!mine&&appUsers.length>1?`<button type="button" data-id="${esc(u.id)}" class="mde-set-danger" onclick="confirmDeleteUser(this.dataset.id)">${l('Delete','Padam')}</button>`:''}
       </div>`:''}
-    </div>`;
-  }).join('');
+    </article>`;
+  }).join('')||`<p class="mde-ad-empty">${l('No users.','Tiada pengguna.')}</p>`;
 }
-
 function renderRolesSettings(){
-  const roles=[
-    {name:'Admin',icon:'👑',desc:'Akses penuh dan kawalan sistem',count:appUsers.filter(u=>u.role==='Admin').length},
-    {name:'Staff',icon:'👤',desc:'Akses berdasarkan modul yang dibenarkan',count:appUsers.filter(u=>u.role==='Staff').length}
-  ];
-  return `<div class="sec-hdr"><span class="sec-title">🔐 Peranan & Kebenaran</span></div>
-  <div style="padding:0 12px 16px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px">
-      ${roles.map(r=>`<div style="background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:16px;padding:16px">
-        <div style="font-size:24px">${r.icon}</div><div style="font-size:15px;font-weight:900;margin-top:6px">${r.name}</div>
-        <div style="font-size:11px;color:var(--t2);margin:4px 0 10px">${r.desc}</div>
-        <div style="font-size:11px;font-weight:800">${r.count} pengguna</div>
-      </div>`).join('')}
-    </div>
-    <div class="menu-card" style="margin-top:12px">
-      <div style="padding:14px 16px;font-weight:900;border-bottom:1px solid rgba(0,0,0,.06)">Permission Matrix</div>
-      ${ALL_MODULES.map(m=>{
-        const admin='✓';
-        const staff=DEFAULT_STAFF_PERMS.includes(m.key)?'✓':'—';
-        return `<div class="menu-row" style="cursor:default"><div class="m-icon">${m.icon}</div><div style="flex:1"><div class="m-label">${m.label}</div><div style="font-size:10px;color:var(--t2)">${m.desc}</div></div><div style="display:flex;gap:18px;font-size:12px"><span>Admin <b style="color:#16a34a">${admin}</b></span><span>Staff <b style="color:${staff==='✓'?'#16a34a':'#9ca3af'}">${staff}</b></span></div></div>`;
-      }).join('')}
-    </div>
-  </div>`;
+  const l=mdeSettingsLabel, esc=mdeAdEsc;
+  const cards=[['Admin',l('Full access','Akses penuh')],['Staff',l('Access by assigned module','Akses ikut modul yang diberikan')]];
+  return mdeSettingsPanel(l('Roles & permissions','Peranan & kebenaran'),l('The table shows the default access for each role.','Jadual menunjukkan akses lalai bagi setiap peranan.'),
+    `<div class="mde-set-pair">${cards.map(([role,desc])=>`<div class="mde-set-info"><strong>${role==='Staff'?l('Staff','Staf'):role}</strong><small>${desc}</small><small>${appUsers.filter(u=>u.role===role).length} ${l('users','pengguna')}</small></div>`).join('')}</div>
+    <div class="mde-set-matrix"><table><thead><tr><th scope="col">${l('Module','Modul')}</th><th scope="col">Admin</th><th scope="col">${l('Staff','Staf')}</th></tr></thead>
+    <tbody>${ALL_MODULES.map(m=>`<tr><th scope="row">${esc(m.label)}<small>${esc(m.desc)}</small></th><td aria-label="${l('Allowed','Dibenarkan')}">✓</td><td aria-label="${DEFAULT_STAFF_PERMS.includes(m.key)?l('Allowed','Dibenarkan'):l('Not allowed','Tidak dibenarkan')}">${DEFAULT_STAFF_PERMS.includes(m.key)?'✓':'—'}</td></tr>`).join('')}</tbody></table></div>`);
 }
 
 function mdeOpenOpsReset(){
@@ -8318,48 +8348,34 @@ function mdeOpenOpsReset(){
 }
 
 function renderDataSettings(){
-  return `<div class="sec-hdr"><span class="sec-title">💾 Data & Backup</span></div>
-  <div style="padding:0 12px 16px">
-    <div class="menu-card">
-      <div class="menu-row" onclick="exportAllJSON()" style="background:linear-gradient(135deg,#fef3c7,#fff)"><div class="m-icon ci-or">🗄️</div><div style="flex:1"><div class="m-label">Export Backup Penuh</div><div style="font-size:11px;color:var(--t2)">Semua data + dokumen sistem</div></div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="backupIDB()"><div class="m-icon ci-te">💾</div><div class="m-label">Backup IndexedDB</div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="restoreIDB()"><div class="m-icon ci-in">🔄</div><div class="m-label">Pulihkan Sandaran</div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="importJSON()"><div class="m-icon ci-or">📂</div><div style="flex:1"><div class="m-label">Import / Restore JSON</div><div style="font-size:11px;color:var(--t2)">Backup v3.0, v4.0 & v4.1</div></div><div class="m-arr">›</div></div>
-    </div>
-    <div class="sec-hdr"><span class="sec-title">Reset DEV</span></div>
-    <div class="menu-card">
-      <button type="button" class="menu-row" onclick="mdeOpenOpsReset()" style="display:flex;width:100%;text-align:left;border:0;background:#fff1f2;color:#991b1b">
-        <span class="m-icon ci-re" aria-hidden="true">⚠</span><span style="flex:1"><span class="m-label">Reset Rekod Operasi DEV</span><span style="display:block;font-size:11px">Kosongkan rekod operasi; akaun dan tetapan kekal</span></span><span class="m-arr" aria-hidden="true">›</span>
-      </button>
-    </div>
-    <div class="sec-hdr"><span class="sec-title">📥 Import / Export</span></div>
-    <div class="menu-card">
-      <div class="menu-row" onclick="importExcelFile()"><div class="m-icon ci-gr">📥</div><div style="flex:1"><div class="m-label">Import Data Excel</div><div style="font-size:11px;color:var(--t2)">.xlsx · .xls · .csv</div></div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="exportXLSX()"><div class="m-icon ci-ye">📤</div><div class="m-label">Export Excel (.xlsx)</div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="exportCSV()"><div class="m-icon ci-bl">📎</div><div class="m-label">Export CSV</div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="exportJSON()"><div class="m-icon ci-or">📤</div><div style="flex:1"><div class="m-label">Export Transaksi JSON</div><div style="font-size:11px;color:var(--t2)">Rekod yang ditapis sahaja</div></div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="exportReport()"><div class="m-icon ci-pu">📑</div><div class="m-label">Laporan Bulanan XLSX</div><div class="m-arr">›</div></div>
-    </div>
-    <div style="padding:12px 4px;font-size:11px;color:var(--t2)">Nota: fungsi asal dikekalkan; hanya susunan UI dipecahkan supaya Backup tidak bercampur dengan Export.</div>
-  </div>`;
+  const l=mdeSettingsLabel,a=mdeSettingsAction;
+  return `<div class="mde-set-pair">
+    ${mdeSettingsPanel(l('Backups','Sandaran'),'',mdeSettingsRows(
+      a(l('Export full backup','Eksport sandaran penuh'),l('System records and documents','Rekod dan dokumen sistem'),'exportAllJSON()','download'),
+      a(l('Back up this browser','Sandarkan pelayar ini'),'IndexedDB','backupIDB()','download'),
+      a(l('Restore backup','Pulihkan sandaran'),l('From this browser’s backup','Daripada sandaran pelayar ini'),'restoreIDB()'),
+      a(l('Import or restore JSON','Import atau pulihkan JSON'),'v3.0 · v4.0 · v4.1','importJSON()','doc')))}
+    ${mdeSettingsPanel(l('Import & export','Import & eksport'),'',mdeSettingsRows(
+      a(l('Import Excel data','Import data Excel'),'.xlsx · .xls · .csv','importExcelFile()','doc'),
+      a(l('Export Excel','Eksport Excel'),'.xlsx','exportXLSX()','download'),
+      a(l('Export CSV','Eksport CSV'),'.csv','exportCSV()','download'),
+      a(l('Export transactions as JSON','Eksport transaksi JSON'),l('Filtered records only','Rekod ditapis sahaja'),'exportJSON()','download'),
+      a(l('Monthly Excel report','Laporan bulanan Excel'),'.xlsx','exportReport()','download')))}
+  </div>
+  ${currentUser?.role==='Admin'?mdeSettingsPanel(l('Reset DEV','Reset DEV'),l('This clears operational records only. Accounts and settings are kept.','Ini mengosongkan rekod operasi sahaja. Akaun dan tetapan dikekalkan.'),mdeSettingsRows(
+      a(l('Reset DEV operational records','Reset Rekod Operasi DEV'),l('Admin password and confirmation required','Perlu kata laluan Admin dan pengesahan'),'mdeOpenOpsReset()','remove')),'','danger'):''}`;
 }
-
 function renderCloudSettings(){
-  return `<div class="sec-hdr"><span class="sec-title">☁️ Cloud & Sync</span></div>
-  <div style="padding:0 12px 16px">
-    <div class="menu-card">
-      <div class="menu-row" style="cursor:default"><div class="m-icon ci-bl">☁️</div><div style="flex:1"><div class="m-label">Pelayan Cloud</div><div style="font-size:11px;color:var(--t2)">Penyimpanan & penyegerakan data cloud</div></div><div style="font-size:11px;font-weight:800;color:${navigator.onLine?'#16a34a':'#dc2626'}">● ${navigator.onLine?'ONLINE':'OFFLINE'}</div></div>
-      <div class="menu-row" onclick="pullFromCloud()"><div class="m-icon ci-bl">🔄</div><div style="flex:1"><div class="m-label">Sync dari Cloud</div><div style="font-size:11px;color:var(--t2)">Tarik data terbaru dari pelayan</div></div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="psPaksaSegerak()"><div class="m-icon ci-gr">📤</div><div style="flex:1"><div class="m-label">Paksa Segerak Semua</div><div style="font-size:11px;color:var(--t2)">Hantar semula semua booking + tarik data terkini</div></div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="swBaiki()" style="background:linear-gradient(135deg,#fee2e2,#fff)"><div class="m-icon ci-re">🔧</div><div style="flex:1"><div class="m-label">Baiki Service Worker</div><div style="font-size:11px;color:var(--t2)">Nyahdaftar SW &amp; kosongkan cache PWA (data selamat)</div></div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="fbUjiTerus()"><div class="m-icon ci-re">🔌</div><div style="flex:1"><div class="m-label">Uji Sambungan Terus</div><div style="font-size:11px;color:var(--t2)">Papar respons sebenar dari pelayan</div></div><div class="m-arr">›</div></div>
-      <div class="menu-row" onclick="fbDiagnos()"><div class="m-icon ci-or">🔍</div><div style="flex:1"><div class="m-label">Diagnostik Pelayan</div><div style="font-size:11px;color:var(--t2)">Uji baca/tulis setiap laluan &amp; tunjuk ralat sebenar</div></div><div class="m-arr">›</div></div>
-    </div>
-    <div style="background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:16px;padding:16px">
-      <div style="font-size:14px;font-weight:900">Status penyegerakan</div>
-      <div style="font-size:11px;color:var(--t2);margin-top:5px">Akaun pengguna dan data sistem yang menyokong sync akan menggunakan mekanisme cloud sedia ada.</div>
-      <div style="margin-top:12px;font-size:12px">Internet: <b>${navigator.onLine?'Connected':'Offline'}</b></div>
-    </div>
+  const l=mdeSettingsLabel,a=mdeSettingsAction;
+  const connection=`<span class="mde-ad-status" data-tone="${navigator.onLine?'active':'inactive'}">${navigator.onLine?l('Internet connected','Internet bersambung'):l('Offline','Luar talian')}</span>`;
+  return `<div class="mde-set-pair">
+    ${mdeSettingsPanel(l('Cloud & sync','Cloud & penyegerakan'),l('Manage how this device syncs with DEV.','Urus penyegerakan peranti ini dengan DEV.'),mdeSettingsRows(
+      a(l('Sync from cloud','Segerak dari cloud'),l('Fetch the latest server data','Tarik data terkini daripada pelayan'),'pullFromCloud()'),
+      a(l('Force sync all','Paksa segerak semua'),l('Resend bookings and fetch the latest data','Hantar semula tempahan dan tarik data terkini'),'psPaksaSegerak()')),connection)}
+    ${mdeSettingsPanel(l('Troubleshooting','Penyelesaian masalah'),'',mdeSettingsRows(
+      a(l('Test server connection','Uji sambungan pelayan'),l('Show the server response','Papar respons pelayan'),'fbUjiTerus()'),
+      a(l('Server diagnostics','Diagnostik pelayan'),l('Run read and write checks','Jalankan ujian baca dan tulis'),'fbDiagnos()'),
+      a(l('Repair offline cache','Baiki cache luar talian'),l('Clear the app cache and refresh its service worker','Kosongkan cache aplikasi dan muat semula service worker'),'swBaiki()')))}
   </div>`;
 }
 
@@ -8390,30 +8406,11 @@ function applyLogos(){
   });
 }
 function logoSettingsCard(){
-  const L=getLogos(); const esc=s=>String(s||'').replace(/"/g,'&quot;');
-  return `<div class="menu-card" style="margin-top:12px;padding:14px 16px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-      <div class="m-icon ci-pu">🖼️</div>
-      <div><div class="m-label">Logo & Jenama</div><div style="font-size:11px;color:var(--t2)">Tukar logo guna pautan (URL) gambar</div></div>
-    </div>
-    <label style="font-size:12px;font-weight:700;color:var(--t2)">Logo Aplikasi (MDE Finance)</label>
-    <input id="logoAppUrl" type="url" placeholder="https://...png" value="${esc(L.app)}" style="width:100%;margin:5px 0 6px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;font-size:13px;box-sizing:border-box">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
-      <img src="${esc(L.app)}" onerror="this.style.visibility='hidden'" style="width:34px;height:34px;object-fit:contain;border:1px solid var(--border);border-radius:8px;background:#fff">
-      <span style="font-size:11px;color:var(--t2)">Pratonton logo aplikasi</span>
-    </div>
-    <label style="font-size:12px;font-weight:700;color:var(--t2)">Logo PS Booking</label>
-    <input id="logoPsUrl" type="url" placeholder="https://...png" value="${esc(L.ps)}" style="width:100%;margin:5px 0 6px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;font-size:13px;box-sizing:border-box">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
-      <img src="${esc(L.ps)}" onerror="this.style.visibility='hidden'" style="width:34px;height:34px;object-fit:contain;border:1px solid var(--border);border-radius:8px;background:#fff">
-      <span style="font-size:11px;color:var(--t2)">Pratonton logo PS Booking</span>
-    </div>
-    <div style="display:flex;gap:8px">
-      <button class="btn btn-p sm" style="flex:1" onclick="simpanLogo()">💾 Simpan Logo</button>
-      <button class="btn sm" style="background:var(--red-lt);color:var(--red)" onclick="resetLogo()">Reset</button>
-    </div>
-    <div style="font-size:10.5px;color:var(--t2);margin-top:9px;line-height:1.5">Guna pautan terus ke fail gambar (.png/.jpg/.svg). Cth hos: Imgur, Firebase Storage, atau GitHub (raw). Logo disegerakkan ke semua peranti.</div>
-  </div>`;
+  const L=getLogos(),l=mdeSettingsLabel,esc=mdeAdEsc;
+  const field=(id,title,value)=>`<label for="${id}">${title}<input id="${id}" type="url" inputmode="url" placeholder="https://…" value="${esc(value)}">${value?`<img alt="${l('Current logo','Logo semasa')}" src="${esc(value)}" onerror="this.hidden=true">`:''}</label>`;
+  return mdeSettingsPanel(l('Logo & branding','Logo & jenama'),l('Use a direct link to an image. Logos sync across devices.','Guna pautan terus ke fail imej. Logo disegerakkan antara peranti.'),
+    `<div class="mde-set-pair mde-set-logo-fields">${field('logoAppUrl',l('MDE+ app logo','Logo aplikasi MDE+'),L.app)}${field('logoPsUrl',l('PS Booking logo','Logo PS Booking'),L.ps)}</div>
+    <div class="mde-ad-actions mde-set-logo-actions"><button class="mde-ad-primary" type="button" onclick="simpanLogo()">${l('Save logos','Simpan logo')}</button><button type="button" onclick="resetLogo()">${l('Restore default logos','Pulihkan logo asal')}</button></div>`);
 }
 window.simpanLogo=function(){
   const app=(document.getElementById('logoAppUrl')?.value||'').trim();
@@ -8530,16 +8527,8 @@ window.psPaksaSegerak = async function(){
 };
 
 function renderSystemSettings(){
-  return `<div class="sec-hdr"><span class="sec-title">⚙️ Sistem</span></div>
-  <div style="padding:0 12px 16px">
-    <div class="menu-card">
-      <div class="menu-row" style="cursor:default"><div class="m-icon ci-pu">🧩</div><div style="flex:1"><div class="m-label">Aplikasi</div><div style="font-size:11px;color:var(--t2)">MDE Finance Pro</div></div><b style="font-size:11px">v4.0</b></div>
-      <div class="menu-row" style="cursor:default"><div class="m-icon ci-bl">👤</div><div style="flex:1"><div class="m-label">Pengguna semasa</div><div style="font-size:11px;color:var(--t2)">Akaun yang sedang log masuk</div></div><b style="font-size:11px">${currentUser?.username||'—'}</b></div>
-      <div class="menu-row" style="cursor:default"><div class="m-icon ci-te">🛡️</div><div style="flex:1"><div class="m-label">Peranan</div><div style="font-size:11px;color:var(--t2)">Tahap akses akaun semasa</div></div><b style="font-size:11px">${currentUser?.role||'—'}</b></div>
-      <div class="menu-row" onclick="lockApp()"><div class="m-icon ci-re">🔒</div><div class="m-label">Kunci Aplikasi Sekarang</div><div class="m-arr">›</div></div>
-    </div>
-    ${logoSettingsCard()}
-  </div>`;
+  const l=mdeSettingsLabel,esc=mdeAdEsc;
+  return mdeSettingsPanel(l('System information','Maklumat sistem'),'',`<div class="mde-set-pair"><div class="mde-set-info"><strong>MDE+</strong><small>Maida Legacy DEV</small></div><div class="mde-set-info"><strong>${esc(currentUser?.username||'—')}</strong><small>${l('Current account','Akaun semasa')} · ${esc(currentUser?.role||'—')}</small></div></div>`)+logoSettingsCard();
 }
 // ================================================================
 //  MAIN RENDER & SWITCH
@@ -11565,8 +11554,10 @@ window.selectLockUser = u => { lockSelectedUser=u; renderUserTabs(); document.ge
 
 window.toggleLockEye = () => {
   const inp=document.getElementById('lockPass'), btn=document.getElementById('eyeBtn');
-  if(inp.type==='password'){inp.type='text';btn.textContent='🙈';}
-  else{inp.type='password';btn.textContent='👁️';}
+  const visible=inp.type==='password';
+  inp.type=visible?'text':'password';
+  btn.setAttribute('aria-label',visible?'Hide password':'Show password');
+  btn.setAttribute('aria-pressed',String(visible));
 };
 
 window.tryLogin = () => {
@@ -11589,11 +11580,8 @@ window.tryLogin = () => {
     if(typeof rtStartAll==='function') setTimeout(rtStartAll, 800);
     // Sync PS timers to Service Worker for background notifications
     setTimeout(() => { pwaSyncActiveBookings(); }, 1500);
-    // Buka Transaksi bulan semasa
-    // Staff lands on PS Booking, Admin lands on calendar
-  const defaultTab = (currentUser && currentUser.role !== 'Admin') ? 'ps_booking' : 'calendar';
-  activeTab = defaultTab;
-  if(defaultTab === 'calendar'){const now=new Date();curY=now.getFullYear();curM=now.getMonth();}
+    const defaultTab=canAccess('finance_analytics')?'finance_analytics':canAccess('ps_booking')?'ps_booking':'home';
+    activeTab=defaultTab;
   render();
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===defaultTab));
   } else {
@@ -11969,7 +11957,7 @@ window.saveUserModal = (editId) => {
   closeUserModal();
   // Refresh user cards
   const wrap = document.getElementById('userMgmtWrap');
-  if (wrap) wrap.innerHTML = renderUserCards();
+  if (wrap) wrap.innerHTML = renderUserCardsClean();
 };
 
 window.confirmDeleteUser = (id) => {
@@ -12001,7 +11989,7 @@ window.doDeleteUser = (id) => {
   saveUsers();
   closeUserModal();
   const wrap = document.getElementById('userMgmtWrap');
-  if (wrap) wrap.innerHTML = renderUserCards();
+  if (wrap) wrap.innerHTML = renderUserCardsClean();
 };
 
 // Tab access guard — call before render
@@ -12534,7 +12522,7 @@ th{background:#d4006b;color:#fff;padding:7px 10px;text-align:left;font-size:11px
 <table><thead><tr><th>Kategori</th><th style="text-align:right">Jumlah</th></tr></thead><tbody>${catRows||'<tr><td colspan="2" style="padding:8px;color:#999">Tiada data</td></tr>'}</tbody></table></div>
 <div class="section"><div class="section-title">🎮 Rekod PS Booking (${psSess.length} sesi)</div>
 <table><thead><tr><th>#</th><th>Station</th><th>Tempoh</th><th style="text-align:right">RM</th></tr></thead><tbody>${psRows||'<tr><td colspan="4" style="padding:8px;color:#999">Tiada sesi</td></tr>'}</tbody></table></div>
-<div class="footer">Dijana oleh MDE Finance Pro · ${new Date().toLocaleDateString('ms-MY')} · Laporan ini adalah rekod dalaman sahaja</div>
+<div class="footer">Dijana oleh MDE+ · ${new Date().toLocaleDateString('ms-MY')} · Laporan ini adalah rekod dalaman sahaja</div>
 <script>window.onload=function(){window.print()}<\/script>
 </body></html>`;
   const w=window.open('','_blank','width=800,height=900');
@@ -12737,7 +12725,7 @@ function showPwaInstallBanner() {
     banner.innerHTML = `
       <div style="font-size:32px">📱</div>
       <div style="flex:1">
-        <div style="font-size:14px;font-weight:800;margin-bottom:3px">Pasang MDE Finance</div>
+        <div style="font-size:14px;font-weight:800;margin-bottom:3px">Pasang MDE+</div>
         <div style="font-size:11px;color:rgba(255,255,255,.6)">Install app untuk notifikasi timer PS walaupun browser tutup</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
@@ -12754,7 +12742,7 @@ window.pwaInstall = async () => {
   const { outcome } = await _pwaInstallEvt.userChoice;
   if (outcome === 'accepted') {
     document.getElementById('pwa-install-banner')?.remove();
-    psToast && psToast('✅ MDE Finance berjaya dipasang!', 'g');
+    psToast && psToast('✅ MDE+ berjaya dipasang!', 'g');
   }
   _pwaInstallEvt = null;
 };
