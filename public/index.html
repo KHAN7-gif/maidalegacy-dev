@@ -4542,14 +4542,15 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-rpt-mobile-label{display:none}
 #root .mde-rpt-head h2{margin:0;font-size:17px;letter-spacing:-.027em;line-height:1.2}
 #root .mde-rpt-head>span{color:var(--rpt-muted);font-size:11px}
-#root .mde-rpt-table{overflow:auto;overscroll-behavior-inline:contain;border-radius:10px;background:var(--rpt-inner);max-height:350px}
+#root .mde-rpt-table{overflow:auto;overscroll-behavior-inline:contain;border-radius:10px;background:var(--rpt-inner)}
+#root .mde-rpt-table[data-all-years=true]{max-height:350px}
 #root .mde-rpt-table table{min-width:410px;margin:0;table-layout:auto;white-space:nowrap}
 #root .mde-rpt-table :is(th,td){font-size:12px;padding:7px 8px;text-align:right}
 #root .mde-rpt-table tr>*:first-child{text-align:left}
 #root .mde-rpt-table thead th{position:sticky;top:0;background:#eef0f2;z-index:1}
 #root .mde-rpt-table tfoot :is(th,td){background:#eceef2;font-weight:800}
 #root .mde-rpt-switch{display:flex;gap:4px;width:max-content;max-width:100%;padding:3px;margin:0 0 9px;background:var(--rpt-inner);border-radius:50px}
-#root .mde-rpt-switch button,#root .mde-rpt-more,#root .mde-rpt-active-cat button{border:0;border-radius:30px;background:transparent;font:700 12px system-ui;color:var(--rpt-ink);padding:7px 11px;min-height:36px;cursor:pointer}
+#root .mde-rpt-switch button,#root .mde-rpt-active-cat button{border:0;border-radius:30px;background:transparent;font:700 12px system-ui;color:var(--rpt-ink);padding:7px 11px;min-height:36px;cursor:pointer}
 #root .mde-rpt-switch button[aria-pressed=true]{background:#252529;color:#fff}
 #root .mde-rpt-cats{display:grid;gap:5px}
 #root .mde-rpt-category,#root .mde-rpt-txrow{min-width:0;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:8px 9px;border-radius:9px;background:var(--rpt-inner);font:700 13px system-ui;text-align:left;color:var(--rpt-ink)}
@@ -4560,7 +4561,7 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-rpt-category>i{display:block;grid-column:1/-1;background:#dddee3;border-radius:8px;height:4px;overflow:hidden}
 #root .mde-rpt-category>i>i{display:block;border-radius:inherit;background:var(--rpt-balance);height:100%}
 #root .mde-rpt-txrow{margin-bottom:5px}
-#root .mde-rpt-more,#root .mde-rpt-active-cat button{background:var(--rpt-inner)}
+#root .mde-rpt-active-cat button{background:var(--rpt-inner)}
 #root .mde-rpt-active-cat{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 7px;color:var(--rpt-balance);font-size:12px;font-weight:750}
 #root .mde-rpt-empty{font-size:12px;margin:0;padding:12px;border-radius:9px;background:var(--rpt-inner);color:var(--rpt-muted)}
 #root .mde-rpt-change{display:flex;flex-wrap:wrap;gap:5px 9px;margin-top:8px;font-size:11px;color:var(--rpt-muted)}
@@ -4574,6 +4575,14 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-rpt-barset i.out{background:var(--rpt-out)}
 #root .mde-rpt-stack{display:grid;min-width:0;gap:10px}
 #root #mde-report-transactions{grid-column:1/-1}
+#root .mde-rpt-tx-toggle{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;border-radius:9px}
+#root .mde-rpt-tx-toggle::-webkit-details-marker{display:none}
+#root .mde-rpt-tx-toggle>strong{font-size:17px;letter-spacing:-.027em}
+#root .mde-rpt-tx-count{margin-inline-start:auto;padding:4px 8px;border-radius:30px;background:var(--rpt-inner);color:var(--rpt-muted);font-size:11px;white-space:nowrap}
+#root .mde-rpt-tx-arrow{width:16px;height:16px;flex:none;color:var(--rpt-muted)}
+#root #mde-report-transactions[open] .mde-rpt-tx-arrow{transform:rotate(90deg)}
+#root .mde-rpt-tx-body{margin-top:8px}
+#root .mde-rpt-txlist{max-height:min(60vh,520px);overflow:auto;align-content:start}
 #root .mde-rpt-txlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin-bottom:5px}
 #root .mde-rpt-txlist .mde-rpt-txrow{margin:0}
 #root .mde-rpt-txlist>.mde-rpt-empty{grid-column:1/-1}
@@ -14388,7 +14397,7 @@ function buildDesktopCashBreakdown(totals,incoming){
 }
 
 function openMdeReport(kind){
-  if(kind==='expenses'){mdeReportSide='expense';mdeReportCategory=null;mdeReportLimit=20;}
+  if(kind==='expenses'){mdeReportSide='expense';mdeReportCategory=null;}
   switchTab('analytic');
   const section=document.getElementById(kind==='monthly'?'mde-report-monthly':'mde-report-expenses');
   if(section)section.scrollIntoView({block:'start'});
@@ -14447,13 +14456,12 @@ function mdeMonthlyCalendar(now=new Date()){
   return {year:Number(parts.year),month:Number(parts.month)};
 }
 function mdeMonthlyData(requestYear,requestMonth,list,clock){
-  const {year,month}=clock;
+  const {year}=clock;
   const recordedYears=new Set(), map=new Map();
   for(const t of list){
     const date=String(t?.date||'').match(/^(\d{4})-(0[1-9]|1[0-2])-\d{2}(?:$|T| )/);
     if(!date||(t.type!=='income'&&t.type!=='expense'))continue;
     const y=Number(date[1]),m=Number(date[2]);
-    if(y>year||(y===year&&m>month))continue;
     recordedYears.add(y);
     const idx=y+'-'+m,row=map.get(idx)||{inc:0,exp:0,count:0};
     const amt=Number(t.amount)||0;
@@ -14463,13 +14471,12 @@ function mdeMonthlyData(requestYear,requestMonth,list,clock){
   }
   const available=mdePickerYears();
   const selectedYear=requestYear==='all'?'all':available.includes(+requestYear)?+requestYear:mdeClampPickerYear(year);
-  const monthCap=selectedYear===year?month:12;
+  const monthCap=12;
   const selectedMonth=requestMonth==='all'?'all':Number.isInteger(+requestMonth)&&+requestMonth>=1&&+requestMonth<=monthCap?+requestMonth:'all';
   const rows=[];
-  const rowYears=selectedYear==='all'?[...recordedYears].sort((a,b)=>b-a):recordedYears.has(selectedYear)?[selectedYear]:[];
+  const rowYears=selectedYear==='all'?[...recordedYears].sort((a,b)=>b-a):[selectedYear];
   for(const y of rowYears){
-    const end=y===year?month:12;
-    for(let m=1;m<=end;m++){
+    for(let m=1;m<=monthCap;m++){
       if(selectedMonth!=='all'&&m!==selectedMonth)continue;
       if(selectedYear==='all'&&selectedMonth!=='all'&&!map.has(y+'-'+m))continue;
       const r=map.get(y+'-'+m)||{inc:0,exp:0,count:0};
@@ -14488,7 +14495,7 @@ function setMdeMonthlyFilter(kind,value){
 }
 function buildMdeMonthlyReport(){
   const bm=mdeFinanceLang==='ms', l=(en,ms)=>bm?ms:en;
-  const d=mdeMonthlyData(mdeMonthlyYear??(typeof curY==='number'?curY:null),mdeMonthlyMonth,typeof tx!=='undefined'&&Array.isArray(tx)?tx:[],mdeMonthlyCalendar());
+  const d=mdeMonthlyData(mdeMonthlyYear,mdeMonthlyMonth,typeof tx!=='undefined'&&Array.isArray(tx)?tx:[],mdeMonthlyCalendar());
   const months=new Intl.DateTimeFormat(bm?'ms-MY':'en-MY',{month:'long',timeZone:'UTC'});
   const name=m=>months.format(new Date(Date.UTC(2000,m-1,1)));
   const opt=(v,label,selected)=>'<option value="'+v+'"'+(String(v)===String(selected)?' selected':'')+'>'+label+'</option>';
@@ -14512,21 +14519,22 @@ function buildMdeMonthlyReportSection(){
 function buildMdeMovedReports(){
   return '<section class="fin-wrap mde-moved-reports"><section id="mde-report-expenses" aria-label="Pecahan Perbelanjaan"><p>Tempoh: '+periodRange().label+'</p>'+buildExpenseDonut()+'</section></section>';
 }
-let mdeReportCategory=null,mdeReportSide='expense',mdeReportLimit=20;
+let mdeReportCategory=null,mdeReportSide='expense';
 function mdeReportChange(field,value){
-  if(field==='year')mdeMonthlyYear=value;
+  if(field==='year'){mdeMonthlyYear=value;mdeMonthlyMonth='all';}
   else if(field==='month')mdeMonthlyMonth=value;
   else if(field==='side'&&['income','expense'].includes(value))mdeReportSide=value;
   else if(field==='category')mdeReportCategory={side:mdeReportSide,name:value};
   else if(field==='clear')mdeReportCategory=null;
-  else if(field==='more')mdeReportLimit+=20;
   else return;
   if(['year','month','side'].includes(field))mdeReportCategory=null;
-  if(field!=='more')mdeReportLimit=20;
+  const transactionsOpen=document.getElementById('mde-report-transactions')?.open;
   const y=window.scrollY;
   render();
+  const panel=document.getElementById('mde-report-transactions');
+  if(panel&&(transactionsOpen||field==='category'))panel.open=true;
   if(field==='category'||field==='clear'){
-    document.getElementById('mde-report-transactions')?.scrollIntoView({block:'start'});
+    panel?.scrollIntoView({block:'start'});
   }else{
     window.scrollTo(0,y);
     if(field==='year'||field==='month')document.querySelector('[data-mde-report="'+field+'"]')?.focus({preventScroll:true});
@@ -14539,7 +14547,7 @@ function renderMdeReportsDashboard(){
   const pct=x=>new Intl.NumberFormat(en?'en-MY':'ms-MY',{maximumFractionDigits:1}).format(x)+'%';
   const formatMonth=new Intl.DateTimeFormat(en?'en-MY':'ms-MY',{month:'long',timeZone:'UTC'});
   const monthName=m=>formatMonth.format(new Date(Date.UTC(2000,m-1,1)));
-  const d=mdeMonthlyData(mdeMonthlyYear??curY,mdeMonthlyMonth,tx,mdeMonthlyCalendar());
+  const d=mdeMonthlyData(mdeMonthlyYear,mdeMonthlyMonth,tx,mdeMonthlyCalendar());
   const id=(y,m)=>y+'-'+String(m).padStart(2,'0');
   const keys=new Set(d.rows.map(r=>id(r.year,r.month)));
   const list=tx.filter(t=>keys.has(String(t.date||'').slice(0,7))&&['income','expense'].includes(t.type));
@@ -14604,7 +14612,7 @@ function renderMdeReportsDashboard(){
   const max=Math.max(1,...series.flatMap(r=>[r.inc,r.exp]));
   const trend=series.map(r=>`<div class="mde-rpt-barset" aria-label="${r.label}: ${kinds.income} ${money(r.inc)}, ${kinds.expense} ${money(r.exp)}" title="${r.label} · ${money(r.inc)} / ${money(r.exp)}"><div>${r.inc>0?`<i class="in" style="height:${r.inc/max*100}%"></i>`:''}${r.exp>0?`<i class="out" style="height:${r.exp/max*100}%"></i>`:''}</div><span>${r.label}</span></div>`).join('');
   const txRows=list.filter(t=>!mdeReportCategory||(t.type===mdeReportCategory.side&&String(t.category||'')===mdeReportCategory.name)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  const transactions=txRows.slice(0,mdeReportLimit).map(t=>`<div class="mde-rpt-txrow"><span>${esc(t.desc||t.category||kinds[t.type])}<small>${esc(String(t.date).slice(0,10))} · ${catName(t.category||'')}</small></span><strong class="${t.type==='income'?'mde-rpt-in':'mde-rpt-out'}">${t.type==='income'?'+':'−'}${money(Math.abs(Number(t.amount)||0))}</strong></div>`).join('');
+  const transactions=txRows.map(t=>`<div class="mde-rpt-txrow"><span>${esc(t.desc||t.category||kinds[t.type])}<small>${esc(String(t.date).slice(0,10))} · ${catName(t.category||'')}</small></span><strong class="${t.type==='income'?'mde-rpt-in':'mde-rpt-out'}">${t.type==='income'?'+':'−'}${money(Math.abs(Number(t.amount)||0))}</strong></div>`).join('');
   return `<div class="fin-wrap mde-rpt">
     <section class="mde-rpt-panel mde-rpt-filters" aria-label="${l('Report filters','Penapis laporan')}">
       <div><strong>${l('Reporting period','Tempoh laporan')}</strong><small>${caption} · ${counts(totals.count)}</small></div>
@@ -14615,7 +14623,7 @@ function renderMdeReportsDashboard(){
     <div class="mde-rpt-columns">
       <div class="mde-rpt-stack">
       <section class="mde-rpt-panel" id="mde-report-monthly">${title(l('Monthly Summary','Ringkasan Bulanan'),'<span class="mde-rpt-mobile-label">MYR</span>')}
-        <div class="mde-rpt-table" tabindex="0" role="region" aria-label="${l('Monthly summary table, scroll for all columns','Jadual ringkasan bulanan, tatal untuk semua lajur')}"><table class="fin-tbl"><thead><tr>${cols.map((c,i)=>`<th scope="col" aria-label="${c}">${dual(c,shortCols[i])}</th>`).join('')}</tr></thead><tbody>${monthlyRows||`<tr><td colspan="5">${noData}</td></tr>`}</tbody><tfoot><tr><th scope="row">${l('Total','Jumlah')}</th><td class="mde-rpt-in">${tableMoney(totals.inc)}</td><td class="mde-rpt-out">${tableMoney(totals.exp)}</td><td class="mde-rpt-bal">${tableMoney(totals.inc-totals.exp)}</td><td>${margin(totals.inc,totals.exp)}</td></tr></tfoot></table></div>
+        <div class="mde-rpt-table" data-all-years="${d.selectedYear==='all'}" tabindex="0" role="region" aria-label="${l('Monthly summary table, scroll for all columns','Jadual ringkasan bulanan, tatal untuk semua lajur')}"><table class="fin-tbl"><thead><tr>${cols.map((c,i)=>`<th scope="col" aria-label="${c}">${dual(c,shortCols[i])}</th>`).join('')}</tr></thead><tbody>${monthlyRows||`<tr><td colspan="5">${noData}</td></tr>`}</tbody><tfoot><tr><th scope="row">${l('Total','Jumlah')}</th><td class="mde-rpt-in">${tableMoney(totals.inc)}</td><td class="mde-rpt-out">${tableMoney(totals.exp)}</td><td class="mde-rpt-bal">${tableMoney(totals.inc-totals.exp)}</td><td>${margin(totals.inc,totals.exp)}</td></tr></tfoot></table></div>
       </section>
       <section class="mde-rpt-panel" id="mde-report-trend">${title(specific?l('Weekly Trend','Trend Mingguan'):d.selectedYear==='all'?l('Yearly Trend','Trend Tahunan'):l('Monthly Trend','Trend Bulanan'),specific?monthName(d.selectedMonth)+' '+d.selectedYear:caption)}
         ${totals.count?`<div class="mde-rpt-legend"><span>${kinds.income}</span><span>${kinds.expense}</span></div><div class="mde-rpt-trend" data-wide="${series.length>12}" tabindex="${series.length>12?'0':'-1'}" style="--rpt-cols:${Math.max(1,series.length)}" role="img" aria-label="${l('Income and expenses by period','Pendapatan dan perbelanjaan mengikut tempoh')}">${trend}</div>`:`<p class="mde-rpt-empty">${noData}</p>`}${comparison}
@@ -14626,11 +14634,13 @@ function renderMdeReportsDashboard(){
         <div class="mde-rpt-cats">${categories}</div>
         ${moreCats.length?`<details class="mde-rpt-more-cats"${showSelected?' open':''}><summary>${l('More categories','Kategori lain')} (${moreCats.length})</summary><div class="mde-rpt-cats">${moreCats.join('')}</div></details>`:''}
       </section>
-      <section class="mde-rpt-panel" id="mde-report-transactions">${title(l('Transactions','Transaksi'),counts(txRows.length))}
-        ${mdeReportCategory?`<div class="mde-rpt-active-cat"><span>${catName(mdeReportCategory.name)}</span><button type="button" onclick="mdeReportChange('clear')">${l('Clear category','Buang penapis kategori')}</button></div>`:''}
-        <div class="mde-rpt-txlist">${transactions||`<p class="mde-rpt-empty">${noData}</p>`}</div>
-        ${txRows.length>mdeReportLimit?`<button type="button" class="mde-rpt-more" onclick="mdeReportChange('more')">${l('Show more transactions','Lihat lagi transaksi')}</button>`:''}
-      </section>
+      <details class="mde-rpt-panel" id="mde-report-transactions"${mdeReportCategory?' open':''}>
+        <summary class="mde-rpt-tx-toggle"><strong>${l('Transactions','Transaksi')}</strong><span class="mde-rpt-tx-count">${counts(txRows.length)}</span><svg class="mde-rpt-tx-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+        <div class="mde-rpt-tx-body">
+          ${mdeReportCategory?`<div class="mde-rpt-active-cat"><span>${catName(mdeReportCategory.name)}</span><button type="button" onclick="mdeReportChange('clear')">${l('Clear category','Buang penapis kategori')}</button></div>`:''}
+          <div class="mde-rpt-txlist" role="region" tabindex="0" aria-label="${l('Filtered transactions','Transaksi ditapis')}">${transactions||`<p class="mde-rpt-empty">${noData}</p>`}</div>
+        </div>
+      </details>
     </div>
   </div>`;
 }
