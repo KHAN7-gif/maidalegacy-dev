@@ -3535,6 +3535,7 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #root .mde-calendar-top .nav-pill{background:#e2e4e7;gap:3px;padding:3px 6px}
 .mde-calendar-top .nav-pill select{min-height:31px;min-width:0;border:0;border-radius:99px;padding:0 3px;background:transparent;color:#22242a;font:750 12px system-ui;cursor:pointer}
 #root .mde-calendar-top .nav-arr{width:34px;height:34px;border-radius:50%;background:#fafafa;color:#23252a;font-size:20px;font-weight:700}
+#root .mde-calendar-top .nav-arr:disabled{opacity:.42;cursor:default;pointer-events:none}
 #root .mde-calendar-top .nav-arr:hover{background:#dbe8e4}
 #root .mde-cal-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px;border:0;padding:0}
 #root .mde-cal-kpis .tb-stat{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;min-height:65px;border:0;border-radius:14px;padding:9px 10px;box-shadow:none;text-align:left}
@@ -6224,13 +6225,13 @@ function renderCatList() {
 // ================================================================
 //  CALENDAR STATE
 // ================================================================
-const MDE_FIRST_PICKER_YEAR=2010;
-function mdePickerYears(lastYear){
-  const end=Math.max(MDE_FIRST_PICKER_YEAR,Number(lastYear)||new Date().getFullYear());
-  return Array.from({length:end-MDE_FIRST_PICKER_YEAR+1},(_,i)=>end-i);
+const MDE_FIRST_PICKER_YEAR=2024;
+const MDE_LAST_PICKER_YEAR=2030;
+function mdePickerYears(){
+  return Array.from({length:MDE_LAST_PICKER_YEAR-MDE_FIRST_PICKER_YEAR+1},(_,i)=>MDE_LAST_PICKER_YEAR-i);
 }
-function mdeCalendarLastYear(){return Math.max(2030,new Date().getFullYear());}
-let curY = new Date().getFullYear();
+function mdeClampPickerYear(year){return Math.min(MDE_LAST_PICKER_YEAR,Math.max(MDE_FIRST_PICKER_YEAR,year));}
+let curY = mdeClampPickerYear(new Date().getFullYear());
 let curM = new Date().getMonth(); // 0=Jan ... 5=Jun ... 11=Dis
 
 // ================================================================
@@ -6306,7 +6307,7 @@ function renderCalendar() {
   }
   let monthSel='', yearSel='';
   MS.forEach((m,i)=>monthSel+=`<option value="${i}"${i===curM?' selected':''}>${m}</option>`);
-  for(const y of mdePickerYears(mdeCalendarLastYear())) yearSel+=`<option value="${y}"${y===curY?' selected':''}>${y}</option>`;
+  for(const y of mdePickerYears()) yearSel+=`<option value="${y}"${y===curY?' selected':''}>${y}</option>`;
 
   const monthKey=`${curY}-${String(curM+1).padStart(2,'0')}`, todayMY=psMyToday();
   const current=monthKey===todayMY.slice(0,7), elapsed=current?+todayMY.slice(8,10):monthKey<todayMY.slice(0,7)?dim:0;
@@ -6355,12 +6356,12 @@ function renderCalendar() {
           <span>${label('Select a day to view or add a transaction','Pilih tarikh untuk semak atau tambah transaksi')}</span>
         </div>
         <div class="top-month-nav mde-cal-month-nav">
-          <button type="button" class="nav-arr" id="prevM" aria-label="${label('Previous month','Bulan lepas')}">‹</button>
+          <button type="button" class="nav-arr" id="prevM" ${curY===MDE_FIRST_PICKER_YEAR&&curM===0?'disabled':''} aria-label="${label('Previous month','Bulan lepas')}">‹</button>
           <div class="nav-pill">
             <select id="mSel" aria-label="${label('Month','Bulan')}">${monthSel}</select>
             <select id="ySel" aria-label="${label('Year','Tahun')}">${yearSel}</select>
           </div>
-          <button type="button" class="nav-arr" id="nextM" aria-label="${label('Next month','Bulan depan')}">›</button>
+          <button type="button" class="nav-arr" id="nextM" ${curY===MDE_LAST_PICKER_YEAR&&curM===11?'disabled':''} aria-label="${label('Next month','Bulan depan')}">›</button>
         </div>
       </div>
       <div class="tb-row2 mde-cal-kpis">
@@ -6475,7 +6476,7 @@ function renderAnalytic() {
   const MS2=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
   let mSel2='', ySel2='';
   MS2.forEach((m,i)=>mSel2+=`<option value="${i}"${i===tM?' selected':''}>${m}</option>`);
-  for(const y of mdePickerYears(mdeCalendarLastYear())) ySel2+=`<option value="${y}"${y===tY?' selected':''}>${y}</option>`;
+  for(const y of mdePickerYears()) ySel2+=`<option value="${y}"${y===tY?' selected':''}>${y}</option>`;
 
   const ms=`${tY}-${String(tM+1).padStart(2,'0')}`;
   const incByCat={}, expByCat={};
@@ -6682,7 +6683,7 @@ function renderRecord() {
     </tr>`).join('');
 
   let yearOpts=`<option value="">${all}</option>`;
-  for(const y of mdePickerYears(mdeCalendarLastYear())) yearOpts+=`<option value="${y}"${recF.year===String(y)?' selected':''}>${y}</option>`;
+  for(const y of mdePickerYears()) yearOpts+=`<option value="${y}"${recF.year===String(y)?' selected':''}>${y}</option>`;
   const months=name(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']);
   const opt=(v,l,selected)=>`<option value="${esc(v)}"${selected?' selected':''}>${esc(l)}</option>`;
   const field=(id,label,inner)=>`<div class="fi"><label for="${id}">${label}</label>${inner}</div>`;
@@ -6694,8 +6695,8 @@ function renderRecord() {
       <div class="rsb-item mde-rec-net"><div class="rsb-lbl">${name('Balance','Baki')}</div><div class="rsb-val">${fmtFull(totIn-totEx)}</div></div>
     </div>
     <div class="filter-card mde-rec-filters">
-      ${field('fFrom',name('From','Dari'),`<input type="date" id="fFrom" class="fi-in" value="${esc(recF.from)}">`)}
-      ${field('fTo',name('To','Hingga'),`<input type="date" id="fTo" class="fi-in" value="${esc(recF.to)}">`)}
+      ${field('fFrom',name('From','Dari'),`<input type="date" min="2024-01-01" max="2030-12-31" id="fFrom" class="fi-in" value="${esc(recF.from)}">`)}
+      ${field('fTo',name('To','Hingga'),`<input type="date" min="2024-01-01" max="2030-12-31" id="fTo" class="fi-in" value="${esc(recF.to)}">`)}
       ${field('fType',name('Type','Jenis'),select('fType',opt('',all)+opt('income',name('Income','Pendapatan'),recF.type==='income')+opt('expense',name('Expenses','Perbelanjaan'),recF.type==='expense')))}
       ${field('fCat',name('Category','Kategori'),select('fCat',opt('',all)+allCats.map(c=>opt(c,c,recF.cat===c)).join('')))}
       ${field('fMonth',name('Month','Bulan'),select('fMonth',opt('',all)+months.map((m,k)=>opt(k,m,recF.month===String(k))).join('')))}
@@ -7534,11 +7535,11 @@ function renderDocForm() {
         <div class="dok-card-title">${t.icon} Maklumat Dokumen <span class="num-badge">${num}</span></div>
         <div class="dok-input-row">
           <div class="dok-field"><label>${isGaji?'Nama Pekerja':'Kepada'}</label><input class="dok-input" id="dkRecip" value="${vals.recipient||''}" placeholder="Nama syarikat/individu..."></div>
-          <div class="dok-field" style="flex:0 0 130px"><label>Tarikh</label><input type="date" class="dok-input" id="dkDate" value="${vals.date||today}"></div>
+          <div class="dok-field" style="flex:0 0 130px"><label>Tarikh</label><input type="date" min="2024-01-01" max="2030-12-31" class="dok-input" id="dkDate" value="${vals.date||today}"></div>
         </div>
         ${!isGaji?`<div class="dok-input-row">
           <div class="dok-field"><label>Alamat</label><input class="dok-input" id="dkAddr" value="${vals.recipientAddr||''}" placeholder="Alamat penerima..."></div>
-          <div class="dok-field" style="flex:0 0 130px"><label>${type==='sebutharga'?'Sah Hingga':type==='invois'?'Tarikh Bayar':'Ref'}</label><input type="date" class="dok-input" id="dkUntil" value="${vals.validUntil||''}"></div>
+          <div class="dok-field" style="flex:0 0 130px"><label>${type==='sebutharga'?'Sah Hingga':type==='invois'?'Tarikh Bayar':'Ref'}</label><input type="date" min="2024-01-01" max="2030-12-31" class="dok-input" id="dkUntil" value="${vals.validUntil||''}"></div>
         </div>
         <div class="dok-input-row">
           <div class="dok-field"><label>Rujukan</label><input class="dok-input" id="dkRef" value="${vals.ref||''}" placeholder="No. rujukan"></div>
@@ -7547,7 +7548,7 @@ function renderDocForm() {
         <div class="dok-field"><label>Subjek</label><input class="dok-input" id="dkSubject" value="${vals.subject||''}" placeholder="Tajuk/projek..."></div>`
         :`<div class="dok-input-row">
           <div class="dok-field"><label>Jawatan</label><input class="dok-input" id="dkAddr" value="${vals.recipientAddr||''}" placeholder="Jawatan pekerja..."></div>
-          <div class="dok-field"><label>Bulan Gaji</label><input type="month" class="dok-input" id="dkUntil" value="${vals.validUntil||today.slice(0,7)}"></div>
+          <div class="dok-field"><label>Bulan Gaji</label><input type="month" min="2024-01" max="2030-12" class="dok-input" id="dkUntil" value="${vals.validUntil||today.slice(0,7)}"></div>
         </div><div class="dok-field"><label>Subjek</label><input class="dok-input" id="dkSubject" value="${vals.subject||''}" placeholder="Tajuk..."></div><input type="hidden" id="dkRef" value="${vals.ref||''}"><input type="hidden" id="dkTerms" value="${vals.payTerms||''}">`}
       </div>
       <div class="dok-card">
@@ -8385,7 +8386,7 @@ function renderStockForm() {
         </div>
         <div class="dok-input-row">
           <div class="dok-field"><label>Kondisi</label><input class="dok-input" id="skCond" value="${v.condition||'Baik'}" placeholder="cth: Baik, Rosak sedikit"></div>
-          <div class="dok-field"><label>Tarikh Selenggara</label><input type="date" class="dok-input" id="skMaint" value="${v.lastMaint||''}"></div>
+          <div class="dok-field"><label>Tarikh Selenggara</label><input type="date" min="2024-01-01" max="2030-12-31" class="dok-input" id="skMaint" value="${v.lastMaint||''}"></div>
         </div>
         <div class="dok-field"><label>Catatan Kerosakan / Nota</label><textarea class="dok-input dok-textarea" id="skNotes" rows="3" placeholder="Catatan kerosakan, servis, dll...">${v.notes||''}</textarea></div>
       </div>
@@ -8786,8 +8787,8 @@ function switchTab(tab) {
   // Auto-set current month setiap kali buka Transaksi
   if(tab==='calendar'){
     const now=new Date();
-    curY=now.getFullYear();
-    curM=now.getMonth();
+    curY=mdeClampPickerYear(now.getFullYear());
+    curM=curY<now.getFullYear()?11:curY>now.getFullYear()?0:now.getMonth();
   }
   activeTab = tab; render();
   document.querySelectorAll('.tab').forEach(t => {
@@ -8841,10 +8842,10 @@ window.switchTabFromMore = function(tab) {
 // ================================================================
 function attachCalEvents() {
   const pM=$('prevM'),nM=$('nextM'),ms=$('mSel'),ys=$('ySel');
-  if(pM) pM.onclick=()=>{let m=curM-1,y=curY;if(m<0){m=11;y--;}if(y>=MDE_FIRST_PICKER_YEAR&&y<=mdeCalendarLastYear()){curM=m;curY=y;render();}};
-  if(nM) nM.onclick=()=>{let m=curM+1,y=curY;if(m>11){m=0;y++;}if(y>=MDE_FIRST_PICKER_YEAR&&y<=mdeCalendarLastYear()){curM=m;curY=y;render();}};
+  if(pM) pM.onclick=()=>{let m=curM-1,y=curY;if(m<0){m=11;y--;}if(y>=MDE_FIRST_PICKER_YEAR&&y<=MDE_LAST_PICKER_YEAR){curM=m;curY=y;render();}};
+  if(nM) nM.onclick=()=>{let m=curM+1,y=curY;if(m>11){m=0;y++;}if(y>=MDE_FIRST_PICKER_YEAR&&y<=MDE_LAST_PICKER_YEAR){curM=m;curY=y;render();}};
   if(ms) ms.onchange=()=>{curM=+ms.value;render();};
-  if(ys) ys.onchange=()=>{curY=+ys.value;render();};
+  if(ys) ys.onchange=()=>{curY=mdeClampPickerYear(+ys.value);render();};
 }
 
 function attachRecEvents() {
@@ -8970,7 +8971,7 @@ function mdePayrollFilterForm(form){
 }
 function renderGaji(){
   const l=mdeAdL,h=mdeAdEsc,m=mdeAdMoney;
-  const months=[...new Set(gajiList.map(g=>String(g.date||'').slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
+  const payrollMonths=mdePickerYears().map(y=>[y,Array.from({length:12},(_,i)=>y+'-'+String(12-i).padStart(2,'0'))]);
   const monthName=y=>new Intl.DateTimeFormat(mdeFinanceLang==='en'?'en-MY':'ms-MY',{year:'numeric',month:'short',timeZone:'UTC'}).format(new Date(y+'-01T00:00:00Z'));
   const search=String(gajiFilter.search||'').toLowerCase();
   const filtered=gajiList.filter(g=>{
@@ -8993,9 +8994,9 @@ function renderGaji(){
       <form class="mde-ad-pay-filters" onsubmit="event.preventDefault();mdePayrollFilterForm(this)">
         <label>${l('Search','Carian')}<input type="search" name="search" value="${h(gajiFilter.search)}" placeholder="${l('Name or notes','Nama atau catatan')}"></label>
         <label>${l('Type','Jenis')}<select name="type">${Object.entries(categories).map(([k,v])=>option(k,v,gajiFilter.type)).join('')}</select></label>
-        <label>${l('Month','Bulan')}<select name="month">${option('',l('All months','Semua bulan'),gajiFilter.month)}${months.map(k=>option(k,monthName(k),gajiFilter.month)).join('')}</select></label>
-        <label>${l('From','Dari')}<input type="date" name="from" value="${h(gajiFilter.from)}"></label>
-        <label>${l('To','Hingga')}<input type="date" name="to" value="${h(gajiFilter.to)}"></label>
+        <label>${l('Month','Bulan')}<select name="month">${option('',l('All months','Semua bulan'),gajiFilter.month)}${payrollMonths.map(([y,items])=>`<optgroup label="${y}">${items.map(k=>option(k,monthName(k),gajiFilter.month)).join('')}</optgroup>`).join('')}</select></label>
+        <label>${l('From','Dari')}<input type="date" min="2024-01-01" max="2030-12-31" name="from" value="${h(gajiFilter.from)}"></label>
+        <label>${l('To','Hingga')}<input type="date" min="2024-01-01" max="2030-12-31" name="to" value="${h(gajiFilter.to)}"></label>
         <div class="mde-ad-actions"><button type="submit">${l('Apply','Tapis')}</button><button type="button" onclick="resetGajiFilter()">${l('Reset','Set semula')}</button></div>
         <span role="status" class="mde-ad-filter-status"></span>
       </form>
@@ -9040,7 +9041,7 @@ function showGajiModal(vals){
    +'<div class="modal-title">'+(isEdit?'✏️ Edit':'➕ Tambah')+' Rekod Gaji</div>'
    // Row 1: Date + Type
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">'
-   +'<div class="dok-field"><label>Tarikh *</label><input type="date" class="dok-input" id="gfDate" value="'+vals.date+'"></div>'
+   +'<div class="dok-field"><label>Tarikh *</label><input type="date" min="2024-01-01" max="2030-12-31" class="dok-input" id="gfDate" value="'+vals.date+'"></div>'
    +'<div class="dok-field"><label>Jenis *</label><select class="dok-input" id="gfType">'
    +'<option value="staff"'+(vals.type==='staff'?' selected':'')+'>👔 Staff</option>'
    +'<option value="parttime"'+(vals.type==='parttime'?' selected':'')+'>⏰ Part Time</option>'
@@ -9243,7 +9244,7 @@ function renderSyer(){
     <section class="mde-ad-panel">
       ${title(l('Distribution by month','Pembahagian mengikut bulan'))}
       <div class="mde-share-toolbar">
-        <label>${l('Month','Bulan')}<input type="month" value="${esc(syerMonth)}" onchange="if(this.value){syerMonth=this.value;render();}else{this.value=syerMonth;}"></label>
+        <label>${l('Month','Bulan')}<input type="month" min="2024-01" max="2030-12" value="${esc(syerMonth)}" onchange="if(this.value){syerMonth=this.value;render();}else{this.value=syerMonth;}"></label>
         <div class="mde-ad-actions">${button(l('Process &amp; record','Proses &amp; rekod'),'syerConfirmProcess()',true)}${button(l('Recalculate','Kira semula'),'render()')}</div>
       </div>
     </section>
@@ -9510,7 +9511,7 @@ window.syerManualAdd=function(){
         <input type="number" id="smAmt" value="0" min="0" step="0.01" inputmode="decimal">
       </label>
     </div>
-    <label for="smDate">${l('Payment date *','Tarikh bayaran *')}<input type="date" id="smDate" value="${esc(defaultDate)}"></label>
+    <label for="smDate">${l('Payment date *','Tarikh bayaran *')}<input type="date" min="2024-01-01" max="2030-12-31" id="smDate" value="${esc(defaultDate)}"></label>
     <label for="smNotes">${l('Notes','Catatan')}<input id="smNotes" placeholder="${l('Optional','Pilihan')}"></label>
     <label for="smLinkTx" class="mde-share-dialog-check">
       <input type="checkbox" id="smLinkTx" checked>
@@ -10147,7 +10148,7 @@ function psRPanel(){
   const panel=document.getElementById('ps-vPanel');
   if(!panel)return;
   panel.innerHTML=`<div class="mde-book-panel">
-    ${mdePsSectionHeader('panel','Station Panel','Panel Stesen',`<label class="mde-ps-head-date"><span>${l('Date','Tarikh')}</span><input type="date" class="ps-fb" value="${esc(ps_pDate)}" onchange="ps_pDate=this.value;psRPanel()"></label>`)}
+    ${mdePsSectionHeader('panel','Station Panel','Panel Stesen',`<label class="mde-ps-head-date"><span>${l('Date','Tarikh')}</span><input type="date" min="2024-01-01" max="2030-12-31" class="ps-fb" value="${esc(ps_pDate)}" onchange="ps_pDate=this.value;psRPanel()"></label>`)}
     <section class="mde-book-kpis" aria-label="${l('Booking summary','Ringkasan tempahan')}">
       ${stats.map(([k,label,v])=>`<div class="mde-book-kpi mde-book-${k}"><span>${label}</span><strong>${v}</strong></div>`).join('')}
     </section>
@@ -10312,7 +10313,7 @@ function psRBook(openDetails=false){
               ${line(l('Duration','Tempoh'),[1,2,3].map(v=>btn(ps_bF.dur===v,"psSetBF('dur',"+v+")",v+' '+l('h','jam'))).join(''))}
               ${isSim?'':line(l('Extra controllers','Alat kawalan tambahan'),[['xDS4','+DS4 (RM5)'],['xDS5','+DS5 (RM8)']].map(([k,label])=>btn(!!ps_bF[k],"psTExt('"+k+"')",label)).join(''))}
               <div class="mde-new-field mde-new-wide"><label class="ps-fl" for="ps-bfSt">${l('Start time (Malaysia)','Masa mula (Malaysia)')}</label>
-                <div class="mde-new-start"><input type="datetime-local" class="ps-fi" id="ps-bfSt" value="${esc(ps_bF.st)}" onchange="psSetBF('st',this.value)">
+                <div class="mde-new-start"><input type="datetime-local" min="2024-01-01T00:00" max="2030-12-31T23:59" class="ps-fi" id="ps-bfSt" value="${esc(ps_bF.st)}" onchange="psSetBF('st',this.value)">
                 <button type="button" class="ps-tb" onclick="psSetNow()" title="${esc(psFmtT(new Date()))}">${l('Now','Sekarang')}</button></div>
                 ${isPeak?`<small class="mde-new-peak">${l('Peak rate applies','Kadar waktu puncak dikenakan')}</small>`:''}
               </div>
@@ -10557,7 +10558,7 @@ function psRList(){
   const filter=(name,items,extra='')=>`<div class="mde-psr-filter" role="group" aria-label="${name}"><b>${name}</b><div>${items}${extra}</div></div>`;
   const all=l('All','Semua');
   const opts=(g,items)=>items.map(([k,v])=>chip(g,k,v)).join('');
-  const date=`<label class="mde-psr-date${ps_lFilt.period==='custom'?' is-current':''}"><span>${l('Date','Tarikh')}</span><input type="date" aria-label="${l('Booking date','Tarikh tempahan')}" value="${esc(ps_lDate)}" onchange="if(this.value){ps_lDate=this.value;ps_lFilt.period='custom';psRList();}"></label>`;
+  const date=`<label class="mde-psr-date${ps_lFilt.period==='custom'?' is-current':''}"><span>${l('Date','Tarikh')}</span><input type="date" min="2024-01-01" max="2030-12-31" aria-label="${l('Booking date','Tarikh tempahan')}" value="${esc(ps_lDate)}" onchange="if(this.value){ps_lDate=this.value;ps_lFilt.period='custom';psRList();}"></label>`;
   document.getElementById('ps-vList').innerHTML=`<section class="mde-psr">
     ${mdePsSectionHeader('senarai','Booking Records','Senarai Tempahan')}
     <div class="mde-psr-summary">
@@ -10761,7 +10762,7 @@ function psRAnalFull(){
       <div style="padding:0 22px">
         <div class="ps-anal-section-title" style="margin-bottom:14px">
           📅 Analisis Harian
-          <input type="date" class="ps-fb" value="${ps_aDate}" style="font-size:12px;padding:5px 10px" onchange="ps_aDate=this.value;psRAnalFull()">
+          <input type="date" min="2024-01-01" max="2030-12-31" class="ps-fb" value="${ps_aDate}" style="font-size:12px;padding:5px 10px" onchange="ps_aDate=this.value;psRAnalFull()">
           <span style="font-size:12px;color:var(--t2);font-weight:600">${psFmtDate(ps_aDate)}</span>
         </div>
 
@@ -10809,7 +10810,7 @@ function psRAnalFull(){
       <div style="padding:0 22px 22px">
         <div class="ps-anal-section-title" style="margin-bottom:14px">
           📆 Analisis Bulanan / Tahunan
-          <input type="month" class="ps-fb" value="${ps_aMonth}" style="font-size:12px;padding:5px 10px" onchange="ps_aMonth=this.value;psRAnalFull()">
+          <input type="month" min="2024-01" max="2030-12" class="ps-fb" value="${ps_aMonth}" style="font-size:12px;padding:5px 10px" onchange="ps_aMonth=this.value;psRAnalFull()">
           <span style="font-size:12px;color:var(--t2);font-weight:600">12 bulan terakhir</span>
         </div>
 
@@ -12549,12 +12550,12 @@ function renderAchievement(){
 let mdeSelectedSstYear=null;
 const MDE_SST_RATE=0.06; // existing DEV estimate; this change only adds year filtering
 function mdeSstYearOptions(currentYear){
-  return mdePickerYears(currentYear);
+  return mdePickerYears();
 }
 function mdeSstContext(){
   const [year,month]=psMyToday().split('-').map(Number);
   const years=mdeSstYearOptions(year);
-  return {year,month,years,selected:years.includes(mdeSelectedSstYear)?mdeSelectedSstYear:years[0]};
+  return {year,month,years,selected:years.includes(mdeSelectedSstYear)?mdeSelectedSstYear:mdeClampPickerYear(year)};
 }
 function mdeSstRows(year,monthLimit,trs,bookings){
   const money=x=>Number.isFinite(Number(x))?Number(x):0;
@@ -14422,8 +14423,8 @@ function mdeMonthlyData(requestYear,requestMonth,list,clock){
     row.count++;
     map.set(idx,row);
   }
-  const available=mdePickerYears(year);
-  const selectedYear=requestYear==='all'?'all':available.includes(+requestYear)?+requestYear:year;
+  const available=mdePickerYears();
+  const selectedYear=requestYear==='all'?'all':available.includes(+requestYear)?+requestYear:mdeClampPickerYear(year);
   const monthCap=selectedYear===year?month:12;
   const selectedMonth=requestMonth==='all'?'all':Number.isInteger(+requestMonth)&&+requestMonth>=1&&+requestMonth<=monthCap?+requestMonth:'all';
   const rows=[];
