@@ -2923,9 +2923,9 @@ body.amenu-open .ps-mob-nav{ display:none !important }
   <div class="app-bar-logo"><span class="ico" aria-hidden="true"><i></i><i></i><i></i></span><span>MDE+</span></div>
   <div class="app-bar-acts">
     <div class="mde-app-lang" data-mde-app-lang role="group" aria-label="Language"><button type="button" lang="ms" aria-label="Bahasa Melayu" aria-pressed="false" onclick="setMdeFinanceLang('ms',this)">BM</button><button type="button" lang="en" aria-label="English" aria-pressed="true" onclick="setMdeFinanceLang('en',this)">EN</button></div>
-    <button class="ab-btn" onclick="switchTab('ringkasan')" aria-label="Notifikasi">
+    <button type="button" class="ab-btn" id="mde-notify-button" onclick="mdeOpenNotifications()" aria-label="Notifications" aria-haspopup="dialog" aria-controls="mde-notify-dialog" aria-expanded="false">
       <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-      <span class="ab-dot" id="abDot"></span>
+      <span class="ab-dot" id="abDot" aria-hidden="true" style="display:none"></span>
     </button>
     <button class="ab-btn" onclick="toggleAppMenu()" aria-label="Menu">
       <span class="burger" id="burger"><i></i><i></i><i></i></span>
@@ -4791,6 +4791,24 @@ h1.mde-page-title{margin:0;padding:0;min-width:0}
 #psActSheet .ps-act-cancel-btn{margin-top:7px;background:#f7f7f9;border:1px solid #d7d9e0;border-radius:9px;min-height:42px;padding:7px;color:#26272e}
 #psActSheet .mde-psa-empty{margin:0;padding:9px;font-size:12px}
 @media(max-width:540px){#psActSheet{align-items:flex-end;padding-bottom:max(8px,env(safe-area-inset-bottom))}}
+</style>
+<style id="mde-notification-workspace">
+#mde-notify-dialog{width:min(100% - 24px,480px);max-width:none;max-height:89vh;max-height:89dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;border:1px solid #d7d9e0;border-radius:17px;background:#e4e5e8;color:#26272e;margin:auto;padding:clamp(12px,3vw,19px);box-shadow:0 16px 46px #25252d40}
+#mde-notify-dialog::backdrop{background:#26263082}
+#mde-notify-dialog .mde-notify-head{display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:10px}
+#mde-notify-dialog h2{font-size:clamp(18px,4.6vw,22px);letter-spacing:-.025em;margin:0}
+#mde-notify-dialog h3{font-size:14px;margin:3px 0;overflow-wrap:anywhere}
+#mde-notify-dialog p{font-size:12px;line-height:1.45;color:#555963;margin:0;overflow-wrap:anywhere}
+#mde-notify-dialog .mde-notify-list{display:grid;gap:6px}
+#mde-notify-dialog :is(.mde-notify-item,.mde-notify-empty){background:#f7f7f9;border:1px solid #d7d9e0;border-radius:9px;padding:9px;min-width:0}
+#mde-notify-dialog .mde-notify-item{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+#mde-notify-dialog .mde-notify-item>div{min-width:0;flex:1 1 210px}
+#mde-notify-dialog .mde-notify-tone{display:inline-block;border-radius:99px;padding:2px 6px;font-size:10px;font-weight:750;background:#f4e3ef;color:#772456}
+#mde-notify-dialog [data-tone=danger] .mde-notify-tone{background:#f9e9eb;color:#9b273d}
+#mde-notify-dialog [data-tone=warn] .mde-notify-tone{background:#f8edcf;color:#795713}
+#mde-notify-dialog [data-tone=ok] .mde-notify-tone{background:#d8efe4;color:#17623e}
+#mde-notify-dialog button{min-height:40px;padding:6px 9px;border:1px solid #d7d9e0;border-radius:9px;background:#fff;color:#26272e;font:750 12px system-ui;cursor:pointer}
+#mde-notify-dialog button:focus-visible,#mde-notify-button:focus-visible{outline:2px solid #93216a;outline-offset:2px}
 </style>
 <style id="mde-admin-workspaces">
 #root .mde-ad{--ad-ink:#26272e;--ad-muted:#555963;--ad-surface:#e4e5e8;--ad-field:#f7f7f9;--ad-line:#d7d9e0;--ad-accent:#93216a;display:grid;gap:10px;min-width:0;color:var(--ad-ink);font-variant-numeric:tabular-nums}
@@ -7719,7 +7737,7 @@ ${subj?`<div class="subj-bar"><span>Subject:</span>${subj}</div>`:''}
 //  NOTIFICATIONS ENGINE
 // ================================================================
 function getNotifications() {
-  const notifs = [];
+  const notifs = [], l=mdeAdL;
   const today = new Date(), curMStr = `${curY}-${String(curM+1).padStart(2,'0')}`;
   const totInc = getMonthTotal('income',curY,curM);
   const totExp = getMonthTotal('expense',curY,curM);
@@ -7729,20 +7747,20 @@ function getNotifications() {
   // Revenue drop alert
   if(prevInc>0 && totInc>0) {
     const drop = ((prevInc-totInc)/prevInc)*100;
-    if(drop>20) notifs.push({type:'danger',icon:'📉',title:`Pendapatan Turun ${drop.toFixed(0)}%`,msg:`Bulan ini RM${totInc.toFixed(0)} vs bulan lalu RM${prevInc.toFixed(0)}. Semak operasi.`});
+    if(drop>20) notifs.push({module:'finance_analytics',type:'danger',icon:'📉',title:l(`Income down ${drop.toFixed(0)}%`,`Pendapatan turun ${drop.toFixed(0)}%`),msg:l(`This month: RM${totInc.toFixed(0)}. Last month: RM${prevInc.toFixed(0)}.`,`Bulan ini: RM${totInc.toFixed(0)}. Bulan lalu: RM${prevInc.toFixed(0)}.`)});
   }
 
   // Expense ratio alert
   if(totInc>0) {
     const ratio = (totExp/totInc)*100;
-    if(ratio>60) notifs.push({type:'warn',icon:'💸',title:`Perbelanjaan Tinggi (${ratio.toFixed(0)}%)`,msg:`Perbelanjaan melebihi 60% pendapatan bulan ini. Kawal kos operasi.`});
+    if(ratio>60) notifs.push({module:'finance_analytics',type:'warn',icon:'💸',title:l(`High spending (${ratio.toFixed(0)}%)`,`Perbelanjaan tinggi (${ratio.toFixed(0)}%)`),msg:l('Spending is more than 60% of this month’s income.','Perbelanjaan melebihi 60% pendapatan bulan ini.')});
   }
 
   // Target progress
   if(targets[curMStr]) {
     const pct = (totInc/targets[curMStr])*100;
-    if(pct<50 && today.getDate()>15) notifs.push({type:'warn',icon:'🎯',title:`Target Separuh Jalan — ${pct.toFixed(0)}%`,msg:`Baru capai RM${totInc.toFixed(0)} dari target RM${targets[curMStr].toFixed(0)}. Perlu tingkatkan usaha.`});
-    else if(pct>=100) notifs.push({type:'ok',icon:'🏆',title:'Target Bulanan Dicapai!',msg:`Tahniah! Pendapatan RM${totInc.toFixed(0)} melebihi target RM${targets[curMStr].toFixed(0)}.`});
+    if(pct<50 && today.getDate()>15) notifs.push({module:'finance_analytics',type:'warn',icon:'🎯',title:l(`Monthly target: ${pct.toFixed(0)}% reached`,`Sasaran bulanan: ${pct.toFixed(0)}% dicapai`),msg:l(`Income is RM${totInc.toFixed(0)} against a target of RM${targets[curMStr].toFixed(0)}.`,`Pendapatan RM${totInc.toFixed(0)} berbanding sasaran RM${targets[curMStr].toFixed(0)}.`)});
+    else if(pct>=100) notifs.push({module:'finance_analytics',type:'ok',icon:'🏆',title:l('Monthly target reached','Sasaran bulanan dicapai'),msg:l(`Income: RM${totInc.toFixed(0)}. Target: RM${targets[curMStr].toFixed(0)}.`,`Pendapatan: RM${totInc.toFixed(0)}. Sasaran: RM${targets[curMStr].toFixed(0)}.`)});
   }
 
   // Monthly reminders
@@ -7750,19 +7768,60 @@ function getNotifications() {
     const paid = tx.some(t=>t.type==='expense'&&t.category===r.cat&&t.date.startsWith(curMStr));
     if(!paid && !dismissedNotifs.has(r.id+curMStr)) {
       const isOverdue = today.getDate() > r.day;
-      notifs.push({type:isOverdue?'danger':'info',icon:'🔔',title:(isOverdue?'⚠️ Tertunggak: ':'Peringatan: ')+r.title,msg:`RM${r.amount.toFixed(2)} perlu dibayar (setiap ${r.day} haribulan). ${isOverdue?'Sudah LEWAT!':''}`,dismissId:r.id+curMStr});
+      notifs.push({module:'finance_analytics',type:isOverdue?'danger':'info',icon:'🔔',title:(isOverdue?l('Overdue: ','Tertunggak: '):l('Reminder: ','Peringatan: '))+r.title,msg:l(`RM${r.amount.toFixed(2)} due on day ${r.day} of each month.`,`RM${r.amount.toFixed(2)} perlu dibayar setiap ${r.day} haribulan.`),dismissId:r.id+curMStr});
     }
   });
 
   // Debt clients
   const totalDebt = clients.reduce((s,cl)=>s+(cl.debt||0),0);
-  if(totalDebt>0) notifs.push({type:'warn',icon:'🧾',title:`Hutang Belum Bayar: RM${totalDebt.toFixed(2)}`,msg:`${clients.filter(cl=>cl.debt>0).length} pelanggan mempunyai baki hutang.`});
+  if(totalDebt>0) notifs.push({module:'pelanggan',type:'warn',icon:'🧾',title:l(`Outstanding customer debt: RM${totalDebt.toFixed(2)}`,`Hutang pelanggan belum bayar: RM${totalDebt.toFixed(2)}`),msg:l(`${clients.filter(cl=>cl.debt>0).length} customers have a balance due.`,`${clients.filter(cl=>cl.debt>0).length} pelanggan mempunyai baki hutang.`)});
 
   // Stock maintenance
   const maint = stock.filter(s=>s.status==='maintenance');
-  if(maint.length) notifs.push({type:'warn',icon:'🔧',title:`${maint.length} Peralatan Memerlukan Penyelenggaraan`,msg:maint.map(s=>s.name).join(', ')});
+  if(maint.length) notifs.push({module:'stok',type:'warn',icon:'🔧',title:l(`${maint.length} equipment items need maintenance`,`${maint.length} peralatan memerlukan penyelenggaraan`),msg:maint.map(s=>s.name).join(', ')});
 
   return notifs.filter(n=>!dismissedNotifs.has(n.dismissId||''));
+}
+
+function mdeVisibleNotifications(){
+  if(!currentUser||currentUser.active===false)return [];
+  return getNotifications().filter(n=>canAccess(n.module));
+}
+function mdeNotifyContents(dialog){
+  const l=mdeAdL,esc=mdeAdEsc,items=mdeVisibleNotifications();
+  const toneNames={danger:l('Needs attention','Perlu perhatian'),warn:l('Alert','Makluman'),ok:l('On track','Baik'),info:l('Reminder','Peringatan')};
+  dialog.querySelector('#mde-notify-title').textContent=l('Notifications','Notifikasi');
+  dialog.querySelector('#mde-notify-count').textContent=l(items.length+' '+(items.length===1?'notification':'notifications'),items.length+' notifikasi');
+  dialog.querySelector('#mde-notify-close').textContent=l('Close','Tutup');
+  const list=dialog.querySelector('#mde-notify-list');
+  list.innerHTML=items.length?items.map(n=>`<article class="mde-notify-item" data-tone="${n.type}">
+      <div><span class="mde-notify-tone">${toneNames[n.type]||toneNames.info}</span><h3>${esc(n.title)}</h3><p>${esc(n.msg)}</p></div>
+      ${n.dismissId?`<button type="button" class="mde-notify-dismiss" data-id="${esc(n.dismissId)}">${l('Dismiss','Sembunyikan')}</button>`:''}
+    </article>`).join(''):`<div class="mde-notify-empty"><strong>${l('No notifications','Tiada notifikasi')}</strong><p>${l('You’re all caught up.','Tiada makluman untuk disemak.')}</p></div>`;
+}
+function mdeOpenNotifications(){
+  if(!currentUser||document.getElementById('mde-notify-dialog'))return;
+  const button=document.getElementById('mde-notify-button');
+  const dialog=document.createElement('dialog');
+  dialog.id='mde-notify-dialog';
+  dialog.setAttribute('aria-labelledby','mde-notify-title');
+  dialog.innerHTML=`<header class="mde-notify-head"><div><h2 id="mde-notify-title"></h2><p id="mde-notify-count" aria-live="polite"></p></div><button id="mde-notify-close" type="button" autofocus></button></header>
+    <div id="mde-notify-list" class="mde-notify-list"></div>`;
+  dialog.querySelector('#mde-notify-close').onclick=()=>dialog.close();
+  dialog.addEventListener('click',e=>{
+    if(e.target===dialog){const box=dialog.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dialog.close();return;}
+    const dismiss=e.target.closest('.mde-notify-dismiss');
+    if(!dismiss||!mdeVisibleNotifications().some(n=>n.dismissId===dismiss.dataset.id))return;
+    dismissedNotifs.add(dismiss.dataset.id);
+    mdeNotifyContents(dialog);
+    updateAppBarDot();
+    dialog.querySelector('.mde-notify-dismiss,#mde-notify-close')?.focus();
+  });
+  dialog.addEventListener('close',()=>{dialog.remove();button?.setAttribute('aria-expanded','false');if(button?.isConnected&&currentUser)button.focus({preventScroll:true});},{once:true});
+  mdeNotifyContents(dialog);
+  document.body.append(dialog);
+  button?.setAttribute('aria-expanded','true');
+  dialog.showModal();
 }
 
 // ================================================================
@@ -12110,7 +12169,9 @@ window.addUser = window.openAddUserModal;
 window.editUserPwd = window.openEditUserModal;
 window.deleteUser = window.confirmDeleteUser;
 window.lockApp=()=>{
+  document.getElementById('mde-notify-dialog')?.close();
   currentUser=null;showLock(false);
+  updateAppBarDot();
   setTimeout(()=>{
     const u=document.getElementById('lockUser');if(u)u.value='';
     const p=document.getElementById('lockPass');if(p)p.value='';
@@ -15092,7 +15153,7 @@ function updateAppBarDot(){
   const d = document.getElementById('abDot');
   if(!d) return;
   let n = 0;
-  try{ n = (typeof getNotifications==='function') ? getNotifications().length : 0; }catch(e){}
+  try{ n = mdeVisibleNotifications().length; }catch(e){}
   d.style.display = n>0 ? 'block' : 'none';
 }
 setInterval(updateAppBarDot, 5000);
